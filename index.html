@@ -105,6 +105,53 @@ document.getElementById("searchResult").textContent=
 "クラブデータはまだ登録されていません。";
 }
 render();
+
+let teamData = [];
+let matchData = [];
+
+async function loadData() {
+  try {
+    const [teamResponse, matchResponse] = await Promise.all([
+      fetch("./teams.json?v=2"),
+      fetch("./matches.json?v=2")
+    ]);
+
+    const teamJson = await teamResponse.json();
+    const matchJson = await matchResponse.json();
+
+    teamData = teamJson.teams || [];
+    matchData = matchJson.matches || [];
+
+    render();
+  } catch (error) {
+    document.getElementById("empty").textContent =
+      "データの読み込みに失敗しました。";
+  }
+}
+
+render = function() {
+  const list = teamData.filter(team =>
+    currentLeague === "all" ||
+    team.league === currentLeague
+  );
+
+  list.sort((a,b) => (b.elo || 1500) - (a.elo || 1500));
+
+  document.getElementById("ranking").innerHTML =
+    list.map((team,index) => `
+      <tr>
+        <td>${index + 1}</td>
+        <td>${team.name}</td>
+        <td>${team.league}</td>
+        <td class="num">${team.elo || 1500}</td>
+      </tr>
+    `).join("");
+
+  document.getElementById("empty").style.display =
+    list.length ? "none" : "block";
+};
+
+loadData();
 </script>
 </body>
 </html>
