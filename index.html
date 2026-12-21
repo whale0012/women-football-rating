@@ -108,19 +108,23 @@ render();
 
 let teamData = [];
 let matchData = [];
+let participationData = [];
 
 async function loadData() {
   try {
-    const [teamResponse, matchResponse] = await Promise.all([
-      fetch("./teams.json?v=2"),
-      fetch("./matches.json?v=2")
-    ]);
+    const [teamResponse, matchResponse, participationResponse] = await Promise.all([
+  fetch("./teams.json?v=3"),
+  fetch("./matches.json?v=3"),
+  fetch("./participations.json?v=3")
+]);
 
     const teamJson = await teamResponse.json();
     const matchJson = await matchResponse.json();
+const participationJson = await participationResponse.json();
 
     teamData = teamJson.teams || [];
     matchData = matchJson.matches || [];
+    participationData = participationJson.participations || [];
 
     render();
   } catch (error) {
@@ -131,9 +135,11 @@ async function loadData() {
 
 render = function() {
   const list = teamData.filter(team =>
-    currentLeague === "all" ||
-    team.league === currentLeague
-  );
+  currentLeague === "all" ||
+  participationData.some(p =>
+    p.teamId === team.id && p.league === currentLeague
+  )
+);
 
   list.sort((a,b) => (b.elo || 1500) - (a.elo || 1500));
 
