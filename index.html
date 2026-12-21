@@ -7,81 +7,102 @@
 <title>女子サッカー Eloランキング</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f5f8;color:#17243a;font-family:Arial,sans-serif}
-header{background:#142b4a;color:white;padding:25px 16px}
+body{margin:0;background:#f2f5f9;color:#172b45;font-family:Arial,sans-serif}
+header{background:#142b4a;color:white;padding:25px 18px}
 header h1{font-size:23px;margin:0 0 8px}
-header p{margin:0;color:#d4dfed;font-size:13px}
-main{max-width:850px;margin:auto;padding:16px}
-.panel{background:white;border-radius:12px;padding:16px;margin-bottom:15px}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
-button{border:0;border-radius:8px;padding:10px 13px;background:#e8edf4;color:#20334c;font-weight:bold}
-button.active{background:#1d4777;color:white}
-select{padding:10px;border:1px solid #ccd4df;border-radius:8px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:12px 7px;border-bottom:1px solid #e8edf2;text-align:left}
-th{color:#66758a;font-size:12px}
+header p{margin:0;color:#cbd8e8;font-size:13px}
+main{max-width:900px;margin:auto;padding:16px}
+.card{background:white;border-radius:12px;padding:17px;margin-bottom:15px}
+h2{font-size:19px;margin:0 0 15px}
+h3{font-size:16px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+button,select,input{padding:11px;border:1px solid #ccd5e0;border-radius:8px;background:white;color:#172b45}
+button{cursor:pointer;font-weight:bold}
+button.active{background:#1c4778;color:white}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:12px 6px;border-bottom:1px solid #e8edf2;text-align:left}
+th{color:#66758a}
 .num{text-align:right}
-.note{font-size:12px;color:#758195}
+.note{font-size:12px;color:#78869a;line-height:1.6}
+.empty{text-align:center;padding:30px 10px;color:#718096;font-size:14px}
+.stat{background:#f2f5f9;border-radius:9px;padding:13px;margin-top:12px}
 </style>
 </head>
 <body>
 <header>
 <h1>女子サッカー Eloランキング</h1>
-<p>日本女子サッカー・歴代クラブランキング</p>
+<p>日本女子サッカー・歴代クラブレーティング</p>
 </header>
 <main>
-<section class="panel">
+<section class="card">
 <h2>クラブランキング</h2>
-<p class="note">※現在は表示確認用のサンプルです。実際のレーティングではありません。</p>
 <div class="tabs">
 <button class="active" onclick="setLeague('all',this)">総合</button>
 <button onclick="setLeague('WEリーグ',this)">WEリーグ</button>
 <button onclick="setLeague('1部',this)">なでしこ1部</button>
 <button onclick="setLeague('2部',this)">なでしこ2部</button>
 </div>
-<label>集計期間：</label>
+<div class="filters">
 <select id="period" onchange="render()">
-<option>最新</option>
-<option>2026年</option>
-<option>2025年</option>
-<option>2024年</option>
-<option>2023年</option>
+<option value="latest">最新</option>
+<option value="year">年単位</option>
+<option value="month">月単位</option>
+<option value="season">シーズン単位</option>
 </select>
+<select id="year" onchange="render()">
+<option>2026</option>
+<option>2025</option>
+<option>2024</option>
+<option>2023</option>
+<option>2022</option>
+</select>
+</div>
 <table>
-<thead><tr><th>順位</th><th>クラブ</th><th>リーグ</th><th class="num">Elo</th></tr></thead>
+<thead>
+<tr><th>順位</th><th>クラブ</th><th>リーグ</th><th class="num">Elo</th></tr>
+</thead>
 <tbody id="ranking"></tbody>
 </table>
+<div class="empty" id="empty">
+まだ試合データが登録されていません。<br>
+歴代の試合結果を登録するとランキングが表示されます。
+</div>
 </section>
-<section class="panel">
-<h3>今後追加する機能</h3>
-<ul>
-<li>全国リーグ創設時からの歴代試合データ</li>
-<li>年別・月別ランキング</li>
-<li>クラブ別レーティング推移グラフ</li>
-<li>試合結果からのElo自動計算</li>
-<li>対戦勝率・大会優勝確率シミュレーション</li>
-</ul>
+
+<section class="card">
+<h2>クラブ検索</h2>
+<input id="search" placeholder="クラブ名で検索" style="width:100%" oninput="searchTeam()">
+<div id="searchResult" class="empty">クラブデータはまだありません。</div>
 </section>
+
+<section class="card">
+<h2>今後実装する機能</h2>
+<div class="stat">📊 年別・月別・シーズン別ランキング</div>
+<div class="stat">📈 クラブ別レーティング推移グラフ</div>
+<div class="stat">⚽ 試合結果からElo自動計算</div>
+<div class="stat">🏆 トーナメント優勝確率シミュレーション</div>
+<div class="stat">🤝 クラブ間の対戦勝率予測</div>
+</section>
+<p class="note">
+データ未登録のため、現在のランキングは空欄です。実際の試合結果に基づいてレーティングを算出します。
+</p>
 </main>
 <script>
-const teams=[
-{name:"サンプルクラブA",league:"WEリーグ",elo:1700},
-{name:"サンプルクラブB",league:"1部",elo:1650},
-{name:"サンプルクラブC",league:"2部",elo:1500}
-];
-let current="all";
-function setLeague(v,b){
-current=v;
-document.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");
+let currentLeague="all";
+function setLeague(value,button){
+currentLeague=value;
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
 render();
 }
 function render(){
-let list=teams.filter(t=>current==="all"||t.league===current);
-list.sort((a,b)=>b.elo-a.elo);
-document.getElementById("ranking").innerHTML=list.map((t,i)=>
-`<tr><td>${i+1}</td><td>${t.name}</td><td>${t.league}</td><td class="num">${t.elo}</td></tr>`
-).join("");
+document.getElementById("ranking").innerHTML="";
+document.getElementById("empty").style.display="block";
+}
+function searchTeam(){
+document.getElementById("searchResult").textContent=
+"クラブデータはまだ登録されていません。";
 }
 render();
 </script>
