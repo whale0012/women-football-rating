@@ -1,12 +1,50 @@
 
 {
-  "teams": [],
-  "leagues": [
-    "WEリーグ",
-    "なでしこリーグ1部",
-    "なでしこリーグ2部",
-    "L・リーグ"
+  "teams": [
+    {
+      "id": "beleza",
+      "name": "読売サッカークラブ女子・ベレーザ",
+      "aliases": ["読売日本サッカークラブ女子ベレーザ", "読売ベレーザ"],
+      "firstSeason": 1989,
+      "elo": null
+    },
+    {
+      "id": "shimizu",
+      "name": "清水フットボールクラブ",
+      "aliases": ["鈴与清水FCラブリーレディース"],
+      "firstSeason": 1989,
+      "elo": null
+    },
+    {
+      "id": "tasaki",
+      "name": "田崎真珠神戸フットボールクラブ・レディース",
+      "aliases": ["田崎神戸レディース", "田崎ペルーレFC", "TASAKIペルーレFC"],
+      "firstSeason": 1989,
+      "elo": null
+    },
+    {
+      "id": "nissan",
+      "name": "日産FCレディース",
+      "aliases": [],
+      "firstSeason": 1989,
+      "elo": null
+    },
+    {
+      "id": "shinko",
+      "name": "新光精工FCクレール",
+      "aliases": ["TOKYO SHIDAX LSC"],
+      "firstSeason": 1989,
+      "elo": null
+    },
+    {
+      "id": "kunoichi",
+      "name": "プリマハムFCくノ一",
+      "aliases": ["伊賀フットボールクラブくノ一", "伊賀FCくノ一三重"],
+      "firstSeason": 1989,
+      "elo": null
+    }
   ],
+  "leagues": ["WEリーグ", "なでしこリーグ1部", "なでしこリーグ2部", "L・リーグ"],
   "seasons": [],
   "lastUpdated": null
 }
