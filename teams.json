@@ -13,7 +13,8 @@
     {"id":"shiroki","name":"シロキFC セレーナ","aliases":[],"firstSeason":1993,"elo":null},
     {"id":"urawa","name":"浦和レディースフットボールクラブ","aliases":["浦和本太レディースFC","浦和本太レディース"],"firstSeason":1992,"elo":null},
     {"id":"oki","name":"OKI FC Winds","aliases":["OKIレディーサンダース"],"firstSeason":1992,"elo":null},
-{"id":"shimizu_daihachi","name":"清水第八スポーツクラブ","aliases":[],"firstSeason":1992,"elo":null}
+    {"id":"shimizu_daihachi","name":"清水第八スポーツクラブ","aliases":[],"firstSeason":1992,"elo":null},
+    {"id":"nittai","name":"日本体育大学女子サッカー部","aliases":[],"firstSeason":1999,"elo":null}
   ],
   "leagues": ["WEリーグ","なでしこリーグ1部","なでしこリーグ2部","L・リーグ"],
   "seasons": [],
