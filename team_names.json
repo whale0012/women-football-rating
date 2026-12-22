@@ -1,10 +1,12 @@
 {
     "names": [
-    {"teamId":"marieze","from":2000,"to":2004,"name":"YKK AP東北女子サッカー部フラッパーズ"},
+    {"teamId":"marieze","from":2000,"to":2003,"name":"YKK東北女子サッカー部フラッパーズ"},
+    {"teamId":"marieze","from":2004,"to":2004,"name":"YKK AP東北女子サッカー部フラッパーズ"},
     {"teamId":"marieze","from":2005,"to":2011,"name":"東京電力女子サッカー部マリーゼ"},
     {"teamId":"marieze","from":2012,"to":2019,"name":"ベガルタ仙台レディース"},
     {"teamId":"marieze","from":2020,"to":2021,"name":"マイナビベガルタ仙台レディース"},
-    {"teamId":"marieze","from":2022,"to":2026,"name":"マイナビ仙台レディース"},
+    {"teamId":"marieze","from":2022,"to":2025,"name":"マイナビ仙台レディース"},
+    {"teamId":"marieze","from":2026,"to":2026,"name":"マイナビ仙台"},
     {"teamId":"beleza","from":1989,"to":1993,"name":"読売サッカークラブ女子・ベレーザ"},
     {"teamId":"beleza","from":1994,"to":1997,"name":"読売西友ベレーザ"},
     {"teamId":"beleza","from":1998,"to":1998,"name":"読売ベレーザ"},
@@ -22,7 +24,6 @@
     {"teamId":"as_elfen","from":2002,"to":2013,"name":"ASエルフェン狭山FC"},
     {"teamId":"as_elfen","from":2014,"to":2015,"name":"ASエルフェン埼玉"},
     {"teamId":"as_elfen","from":2016,"to":2026,"name":"ちふれASエルフェン埼玉"},
-    {"teamId":"marieze","from":2000,"to":2003,"name":"YKK東北女子サッカー部フラッパーズ"},
     {"teamId":"jef_chiba","from":2000,"to":2004,"name":"ジェフユナイテッド市原レディース"},
     {"teamId":"jef_chiba","from":2005,"to":2026,"name":"ジェフユナイテッド市原・千葉レディース"},
     {"teamId":"shimizu","from":1990,"to":1999,"name":"鈴与清水FCラブリーレディース"},
