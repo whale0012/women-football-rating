@@ -661,6 +661,11 @@
     {"teamId":"urawa_reinas","season":2022,"league":"WEリーグ"},
     {"teamId":"omiya_ventus","season":2022,"league":"WEリーグ"},
     {"teamId":"as_elfen","season":2022,"league":"WEリーグ"},
+    {"teamId":"jef_chiba","season":2022,"league":"WEリーグ"},
+    {"teamId":"beleza","season":2022,"league":"WEリーグ"},
+    {"teamId":"nojima","season":2022,"league":"WEリーグ"},
+    {"teamId":"ohara_jasra","season":2022,"league":"WEリーグ"},
+    {"teamId":"cerezo","season":2022,"league":"WEリーグ"},
     {"teamId":"albirex","season":2022,"league":"WEリーグ"},
     {"teamId":"inac","season":2022,"league":"WEリーグ"},
     {"teamId":"sanfrecce_regina","season":2022,"league":"WEリーグ"},
@@ -845,7 +850,7 @@
     {"teamId":"jef_chiba","season":2022,"league":"WEリーグ"},
     {"teamId":"beleza","season":2022,"league":"WEリーグ"},
     {"teamId":"nojima","season":2022,"league":"WEリーグ"},
-    {"teamId":"ohara_jasra","season":2022,"league":"WEリーグ"},
+    {"teamId":"ohara_jasra","season":2022,"league":"WEリーグ"}
   
 
     
