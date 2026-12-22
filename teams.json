@@ -56,7 +56,8 @@
     {"id":"diosa_izumo","name":"ディオッサ出雲FC","aliases":[],"firstSeason":2024,"elo":null},
     {"id":"vonds_ichihara","name":"VONDS市原FCレディース","aliases":[],"firstSeason":2025,"elo":null},
     {"id":"nankatsu","name":"南葛SC WINGS","aliases":[],"firstSeason":2025,"elo":null},
-    {"id":"renofa_yamaguchi","name":"レノファ山口FCレディース","aliases":[],"firstSeason":2026,"elo":null}
+    {"id":"renofa_yamaguchi","name":"レノファ山口FCレディース","aliases":[],"firstSeason":2026,"elo":null},
+    {"id":"kagoshima_asahina","name":"鹿児島鴨池フットボールクラブアサヒナ","aliases":["ジュ ブリーレ鹿児島"],"firstSeason":2008,"elo":null}
   ],
   "leagues": ["WEリーグ","なでしこリーグ1部","なでしこリーグ2部","L・リーグ"],
   "seasons": [],
