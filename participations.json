@@ -79,6 +79,9 @@
     {"teamId":"matsushita","season":1995,"league":"L・リーグ"},
     {"teamId":"asahi","season":1995,"league":"L・リーグ"},
     {"teamId":"shiroki","season":1995,"league":"L・リーグ"},
+    {"teamId":"oki","season":1995,"league":"チャレンジリーグ"},
+    {"teamId":"urawa","season":1995,"league":"チャレンジリーグ"},
+    {"teamId":"shimizu_daihachi","season":1995,"league":"チャレンジリーグ"},
 
     {"teamId":"beleza","season":1996,"league":"L・リーグ"},
     {"teamId":"shimizu","season":1996,"league":"L・リーグ"},
