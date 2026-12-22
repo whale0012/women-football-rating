@@ -12,6 +12,17 @@
     {"teamId":"tasaki","season":1990,"league":"L・リーグ"},
     {"teamId":"nissan","season":1990,"league":"L・リーグ"},
     {"teamId":"shinko","season":1990,"league":"L・リーグ"},
-    {"teamId":"kunoichi","season":1990,"league":"L・リーグ"}
+    {"teamId":"kunoichi","season":1990,"league":"L・リーグ"},
+
+    {"teamId":"beleza","season":1991,"league":"L・リーグ"},
+    {"teamId":"shimizu","season":1991,"league":"L・リーグ"},
+    {"teamId":"tasaki","season":1991,"league":"L・リーグ"},
+    {"teamId":"nissan","season":1991,"league":"L・リーグ"},
+    {"teamId":"shinko","season":1991,"league":"L・リーグ"},
+    {"teamId":"kunoichi","season":1991,"league":"L・リーグ"},
+    {"teamId":"nikko","season":1991,"league":"L・リーグ"},
+    {"teamId":"fujita","season":1991,"league":"L・リーグ"},
+    {"teamId":"matsushita","season":1991,"league":"L・リーグ"},
+    {"teamId":"asahi","season":1991,"league":"L・リーグ"}
   ]
 }
