@@ -6,6 +6,8 @@
     {"teamId":"marieze","from":2020,"to":2021,"name":"マイナビベガルタ仙台レディース"},
     {"teamId":"marieze","from":2022,"to":2026,"name":"マイナビ仙台レディース"},
     {"teamId":"beleza","from":1989,"to":1999,"name":"読売サッカークラブ女子・ベレーザ"},
+    {"teamId":"beleza","from":1994,"to":1997,"name":"読売西友ベレーザ"},
+    {"teamId":"beleza","from":1998,"to":1999,"name":"読売ベレーザ"},
     {"teamId":"beleza","from":2000,"to":2019,"name":"日テレ・ベレーザ"},
     {"teamId":"beleza","from":2020,"to":2026,"name":"日テレ・東京ヴェルディベレーザ"},
     {"teamId":"urawa_reinas","from":1999,"to":2004,"name":"さいたまレイナスFC"},
