@@ -84,7 +84,8 @@
     {"teamId":"urawa","from":1994,"to":1994,"name":"浦和レディースフットボールクラブ"},
     {"teamId":"urawa","from":1995,"to":1997,"name":"浦和レディースFC"},
     {"teamId":"oki","from":1992,"to":1995,"name":"OKIレディーサンダース"},
-    {"teamId":"oki","from":1996,"to":1999,"name":"OKI FC Winds"}
+    {"teamId":"oki","from":1996,"to":1999,"name":"OKI FC Winds"},
+    {"teamId":"nojima","from":2014,"to":2026,"name":"ノジマステラ神奈川相模原"}
         
   ]
 }
