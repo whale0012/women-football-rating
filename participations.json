@@ -5,6 +5,13 @@
     {"teamId":"tasaki","season":1989,"league":"L・リーグ"},
     {"teamId":"nissan","season":1989,"league":"L・リーグ"},
     {"teamId":"shinko","season":1989,"league":"L・リーグ"},
-    {"teamId":"kunoichi","season":1989,"league":"L・リーグ"}
+    {"teamId":"kunoichi","season":1989,"league":"L・リーグ"},
+
+    {"teamId":"beleza","season":1990,"league":"L・リーグ"},
+    {"teamId":"shimizu","season":1990,"league":"L・リーグ"},
+    {"teamId":"tasaki","season":1990,"league":"L・リーグ"},
+    {"teamId":"nissan","season":1990,"league":"L・リーグ"},
+    {"teamId":"shinko","season":1990,"league":"L・リーグ"},
+    {"teamId":"kunoichi","season":1990,"league":"L・リーグ"}
   ]
 }
