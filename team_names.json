@@ -1,3 +1,9 @@
 {
-  "names": []
+    "names": [
+    {"teamId":"marieze","from":2000,"to":2004,"name":"YKK AP東北女子サッカー部フラッパーズ"},
+    {"teamId":"marieze","from":2005,"to":2011,"name":"東京電力女子サッカー部マリーゼ"},
+    {"teamId":"marieze","from":2012,"to":2019,"name":"ベガルタ仙台レディース"},
+    {"teamId":"marieze","from":2020,"to":2021,"name":"マイナビベガルタ仙台レディース"},
+    {"teamId":"marieze","from":2022,"to":2026,"name":"マイナビ仙台レディース"}
+  ]
 }
