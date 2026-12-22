@@ -2,14 +2,17 @@
   "teams": [
     {"id":"beleza","name":"読売サッカークラブ女子・ベレーザ","aliases":["読売日本サッカークラブ女子ベレーザ","読売ベレーザ"],"firstSeason":1989,"elo":null},
     {"id":"shimizu","name":"清水フットボールクラブ","aliases":["鈴与清水FCラブリーレディース"],"firstSeason":1989,"elo":null},
-    {"id":"tasaki","name":"田崎真珠神戸フットボールクラブ・レディース","aliases":["田崎神戸レディース"],"firstSeason":1989,"elo":null},
+    {"id":"tasaki","name":"田崎真珠神戸フットボールクラブ・レディース","aliases":["田崎神戸レディース","田崎ペルーレFC"],"firstSeason":1989,"elo":null},
     {"id":"nissan","name":"日産FCレディース","aliases":[],"firstSeason":1989,"elo":null},
     {"id":"shinko","name":"新光精工FCクレール","aliases":["TOKYO SHIDAX LSC"],"firstSeason":1989,"elo":null},
-    {"id":"kunoichi","name":"プリマハムFCくノ一","aliases":["伊賀フットボールクラブくノ一","伊賀FCくノ一三重"],"firstSeason":1989,"elo":null},
-    {"id":"nikko","name":"日興證券ドリームレディース","aliases":[],"firstSeason":1991,"elo":null},
-    {"id":"fujita","name":"フジタ天台サッカークラブ・マーキュリー","aliases":[],"firstSeason":1991,"elo":null},
-    {"id":"matsushita","name":"松下電器レディースサッカークラブ・バンビーナ","aliases":[],"firstSeason":1991,"elo":null},
-    {"id":"asahi","name":"旭国際バニーズ女子サッカー部","aliases":[],"firstSeason":1991,"elo":null}
+    {"id":"kunoichi","name":"プリマハムFCくノ一","aliases":["伊賀フットボールクラブくノ一"],"firstSeason":1989,"elo":null},
+    {"id":"nikko","name":"日興證券ドリームレディース","aliases":["日興證券女子サッカー部ドリームレディース"],"firstSeason":1991,"elo":null},
+    {"id":"fujita","name":"フジタ天台サッカークラブ・マーキュリー","aliases":["フジタサッカークラブ・マーキュリー"],"firstSeason":1991,"elo":null},
+    {"id":"matsushita","name":"松下電器レディースサッカークラブ・バンビーナ","aliases":["松下電器パナソニックバンビーナ"],"firstSeason":1991,"elo":null},
+    {"id":"asahi","name":"旭国際バニーズ女子サッカー部","aliases":["宝塚バニーズレディースサッカークラブ"],"firstSeason":1991,"elo":null},
+    {"id":"shiroki","name":"シロキFC セレーナ","aliases":[],"firstSeason":1993,"elo":null},
+    {"id":"urawa","name":"浦和レディースフットボールクラブ","aliases":[],"firstSeason":1994,"elo":null},
+    {"id":"oki","name":"OKI FC Winds","aliases":[],"firstSeason":1996,"elo":null}
   ],
   "leagues": ["WEリーグ","なでしこリーグ1部","なでしこリーグ2部","L・リーグ"],
   "seasons": [],
