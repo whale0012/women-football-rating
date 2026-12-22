@@ -115,5 +115,14 @@
     {"teamId":"oki","season":1998,"league":"L・リーグ"},
     {"teamId":"shiroki","season":1998,"league":"L・リーグ"},
     {"teamId":"asahi","season":1998,"league":"L・リーグ"},
+
+    {"teamId":"beleza","season":1999,"league":"L・リーグ"},
+    {"teamId":"kunoichi","season":1999,"league":"L・リーグ"},
+    {"teamId":"tasaki","season":1999,"league":"L・リーグ"},
+    {"teamId":"matsushita","season":1999,"league":"L・リーグ"},
+    {"teamId":"oki","season":1999,"league":"L・リーグ"},
+    {"teamId":"asahi","season":1999,"league":"L・リーグ"},
+    {"teamId":"urawa","season":1999,"league":"L・リーグ"},
+    {"teamId":"nittai","season":1999,"league":"L・リーグ"},
   ]
 }
