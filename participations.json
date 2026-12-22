@@ -65,6 +65,9 @@
     {"teamId":"asahi","season":1994,"league":"L・リーグ"},
     {"teamId":"shiroki","season":1994,"league":"L・リーグ"},
     {"teamId":"urawa","season":1994,"league":"L・リーグ"},
+    {"teamId":"tasaki","season":1994,"league":"チャレンジリーグ"},
+    {"teamId":"shimizu_daihachi","season":1994,"league":"チャレンジリーグ"},
+    {"teamId":"oki","season":1994,"league":"チャレンジリーグ"},
 
     {"teamId":"beleza","season":1995,"league":"L・リーグ"},
     {"teamId":"shimizu","season":1995,"league":"L・リーグ"},
