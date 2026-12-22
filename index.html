@@ -144,22 +144,26 @@ render();
 let teamData = [];
 let matchData = [];
 let participationData = [];
+let teamNameData = [];
 
 async function loadData() {
   try {
-    const [teamResponse, matchResponse, participationResponse] = await Promise.all([
-  fetch("./teams.json?v=3"),
-  fetch("./matches.json?v=3"),
-  fetch("./participations.json?v=3")
-]);
+    const [teamResponse, matchResponse, participationResponse, nameResponse] = await Promise.all([
+      fetch("./teams.json?v=3"),
+      fetch("./matches.json?v=3"),
+      fetch("./participations.json?v=3"),
+      fetch("./team_names.json?v=3")
+    ]);
 
     const teamJson = await teamResponse.json();
     const matchJson = await matchResponse.json();
 const participationJson = await participationResponse.json();
+    const nameJson = await nameResponse.json();
 
     teamData = teamJson.teams || [];
     matchData = matchJson.matches || [];
     participationData = participationJson.participations || [];
+    teamNameData = nameJson.names || [];
 
     render();
   } catch (error) {
@@ -181,15 +185,29 @@ const list = teamData.filter(team =>
 
   list.sort((a,b) => (b.elo || 1500) - (a.elo || 1500));
 
-  document.getElementById("ranking").innerHTML =
-    list.map((team,index) => `
-      <tr>
-        <td>${index + 1}</td>
-        <td>${team.name}</td>
-        <td>${team.league}</td>
-        <td class="num">${team.elo || 1500}</td>
-      </tr>
-    `).join("");
+    document.getElementById("ranking").innerHTML =
+    list.map((team,index) => {
+      const participation = participationData.find(p =>
+        p.teamId === team.id &&
+        p.season === selectedYear &&
+        (currentLeague === "all" || p.league === currentLeague)
+      );
+
+      const historicalName = teamNameData.find(n =>
+        n.teamId === team.id &&
+        selectedYear >= n.from &&
+        selectedYear <= n.to
+      );
+
+      return `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${historicalName ? historicalName.name : team.name}</td>
+          <td>${participation ? participation.league : ""}</td>
+          <td class="num">${team.elo || 1500}</td>
+        </tr>
+      `;
+    }).join("");
 
   document.getElementById("empty").style.display =
     list.length ? "none" : "block";
