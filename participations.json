@@ -92,6 +92,17 @@
     {"teamId":"matsushita","season":1996,"league":"L・リーグ"},
     {"teamId":"asahi","season":1996,"league":"L・リーグ"},
     {"teamId":"shiroki","season":1996,"league":"L・リーグ"},
-    {"teamId":"oki","season":1996,"league":"L・リーグ"}
+    {"teamId":"oki","season":1996,"league":"L・リーグ"},
+
+    {"teamId":"beleza","season":1997,"league":"L・リーグ"},
+    {"teamId":"kunoichi","season":1997,"league":"L・リーグ"},
+    {"teamId":"nikko","season":1997,"league":"L・リーグ"},
+    {"teamId":"shimizu","season":1997,"league":"L・リーグ"},
+    {"teamId":"tasaki","season":1997,"league":"L・リーグ"},
+    {"teamId":"fujita","season":1997,"league":"L・リーグ"},
+    {"teamId":"matsushita","season":1997,"league":"L・リーグ"},
+    {"teamId":"oki","season":1997,"league":"L・リーグ"},
+    {"teamId":"shiroki","season":1997,"league":"L・リーグ"},
+    {"teamId":"asahi","season":1997,"league":"L・リーグ"}
   ]
 }
