@@ -63,7 +63,13 @@
     {"teamId":"shinko","from":1989,"to":1992,"name":"新光精工FCクレール"},
     {"teamId":"shinko","from":1993,"to":1995,"name":"TOKYO SHIDAX LSC"},
     {"teamId":"shimizu","from":1989,"to":1989,"name":"清水フットボールクラブ"},
-    {"teamId":"shimizu","from":1990,"to":1998,"name":"鈴与清水FCラブリーレディース"}
+    {"teamId":"shimizu","from":1990,"to":1998,"name":"鈴与清水FCラブリーレディース"},
+    {"teamId":"urawa","from":1992,"to":1992,"name":"浦和本太レディース"},
+    {"teamId":"urawa","from":1993,"to":1993,"name":"浦和本太レディースFC"},
+    {"teamId":"urawa","from":1994,"to":1994,"name":"浦和レディースフットボールクラブ"},
+    {"teamId":"urawa","from":1995,"to":1997,"name":"浦和レディースFC"},
+    {"teamId":"oki","from":1992,"to":1995,"name":"OKIレディーサンダース"},
+    {"teamId":"oki","from":1996,"to":1999,"name":"OKI FC Winds"}
         
   ]
 }
