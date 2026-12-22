@@ -56,6 +56,14 @@
     {"teamId":"matsushita","from":2022,"to":2026,"name":"スペランツァ大阪"},
     {"teamId":"omiya_ventus","from":2021,"to":2025,"name":"大宮アルディージャVENTUS"},
     {"teamId":"omiya_ventus","from":2026,"to":2026,"name":"RB大宮アルディージャWOMEN"},
-    
+    {"teamId":"tasaki","from":1989,"to":1990,"name":"田崎真珠神戸フットボールクラブ・レディース"},
+    {"teamId":"tasaki","from":1991,"to":1992,"name":"田崎神戸レディース"},
+    {"teamId":"tasaki","from":1995,"to":2003,"name":"田崎ペルーレFC"},
+    {"teamId":"tasaki","from":2004,"to":2008,"name":"TASAKIペルーレFC"},
+    {"teamId":"shinko","from":1989,"to":1992,"name":"新光精工FCクレール"},
+    {"teamId":"shinko","from":1993,"to":1995,"name":"TOKYO SHIDAX LSC"},
+    {"teamId":"shimizu","from":1989,"to":1989,"name":"清水フットボールクラブ"},
+    {"teamId":"shimizu","from":1990,"to":1998,"name":"鈴与清水FCラブリーレディース"}
+        
   ]
 }
