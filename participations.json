@@ -36,9 +36,9 @@
     {"teamId":"matsushita","season":1992,"league":"L・リーグ"},
     {"teamId":"asahi","season":1992,"league":"L・リーグ"},
     {"teamId":"shiroki","season":1992,"league":"チャレンジリーグ"},
-{"teamId":"urawa","season":1992,"league":"チャレンジリーグ"},
-{"teamId":"shimizu_daihachi","season":1992,"league":"チャレンジリーグ"},
-{"teamId":"oki","season":1992,"league":"チャレンジリーグ"},
+    {"teamId":"urawa","season":1992,"league":"チャレンジリーグ"},
+    {"teamId":"shimizu_daihachi","season":1992,"league":"チャレンジリーグ"},
+    {"teamId":"oki","season":1992,"league":"チャレンジリーグ"},
 
     {"teamId":"beleza","season":1993,"league":"L・リーグ"},
     {"teamId":"shimizu","season":1993,"league":"L・リーグ"},
