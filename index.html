@@ -167,10 +167,13 @@ const participationJson = await participationResponse.json();
 }
 
 render = function() {
-  const list = teamData.filter(team =>
-  currentLeague === "all" ||
+  const selectedYear = Number(document.getElementById("year").value);
+
+const list = teamData.filter(team =>
   participationData.some(p =>
-    p.teamId === team.id && p.league === currentLeague
+    p.teamId === team.id &&
+    p.season === selectedYear &&
+    (currentLeague === "all" || p.league === currentLeague)
   )
 );
 
