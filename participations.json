@@ -846,7 +846,27 @@
     {"teamId":"diosa_izumo","season":2026,"league":"なでしこリーグ2部"},
     {"teamId":"kibi_charme","season":2026,"league":"なでしこリーグ2部"},
     {"teamId":"diavorosso","season":2026,"league":"なでしこリーグ2部"},
-    {"teamId":"renofa_yamaguchi","season":2026,"league":"なでしこリーグ2部"}
+    {"teamId":"renofa_yamaguchi","season":2026,"league":"なでしこリーグ2部"},
+    {"teamId":"japan_sc_college","season":2012,"league":"チャレンジリーグ"},
+    {"teamId":"japan_sc_college","season":2013,"league":"チャレンジリーグ"},
+    {"teamId":"japan_sc_college","season":2014,"league":"チャレンジリーグ"},
+    {"teamId":"japan_sc_college","season":2015,"league":"チャレンジリーグ"},
+    {"teamId":"japan_sc_college","season":2016,"league":"チャレンジリーグ"},
+    {"teamId":"ehime_fc_ladies","season":2012,"league":"チャレンジリーグ"},
+    {"teamId":"ehime_fc_ladies","season":2013,"league":"チャレンジリーグ"},
+    {"teamId":"ehime_fc_ladies","season":2014,"league":"チャレンジリーグ"},
+    {"teamId":"ehime_fc_ladies","season":2015,"league":"なでしこリーグ2部"},
+    {"teamId":"ehime_fc_ladies","season":2016,"league":"なでしこリーグ2部"},
+    {"teamId":"ehime_fc_ladies","season":2017,"league":"なでしこリーグ2部"},
+    {"teamId":"ehime_fc_ladies","season":2018,"league":"なでしこリーグ2部"},
+    {"teamId":"ehime_fc_ladies","season":2019,"league":"なでしこリーグ2部"},
+    {"teamId":"ehime_fc_ladies","season":2020,"league":"なでしこリーグ1部"},
+    {"teamId":"ehime_fc_ladies","season":2021,"league":"なでしこリーグ1部"},
+    {"teamId":"ehime_fc_ladies","season":2022,"league":"なでしこリーグ1部"},
+    {"teamId":"ehime_fc_ladies","season":2023,"league":"なでしこリーグ1部"},
+    {"teamId":"ehime_fc_ladies","season":2024,"league":"なでしこリーグ1部"},
+    {"teamId":"ehime_fc_ladies","season":2025,"league":"なでしこリーグ1部"},
+    {"teamId":"ehime_fc_ladies","season":2026,"league":"なでしこリーグ1部"}
   
 
     
