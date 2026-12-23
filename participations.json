@@ -650,7 +650,7 @@
 
     {"teamId":"norddea","season":2021,"league":"なでしこリーグ2部"},
     {"teamId":"tsukuba","season":2021,"league":"なでしこリーグ2部"},
-    {"teamId":"bunnies_gunma","season":2021,"league":"なでしこリーグ2部"},
+    {"teamId":"bunnys_gunma","season":2021,"league":"なでしこリーグ2部"},
     {"teamId":"jfa_academy","season":2021,"league":"なでしこリーグ2部"},
     {"teamId":"shizuoka_bonita","season":2021,"league":"なでしこリーグ2部"},
     {"teamId":"okayama_yunogo","season":2021,"league":"なでしこリーグ2部"},
@@ -670,7 +670,7 @@
     {"teamId":"inac","season":2022,"league":"WEリーグ"},
     {"teamId":"sanfrecce_regina","season":2022,"league":"WEリーグ"},
 
-    {"teamId":"bunnies_gunma","season":2022,"league":"なでしこリーグ1部"},
+    {"teamId":"bunnys_gunma","season":2022,"league":"なでしこリーグ1部"},
     {"teamId":"orca_kamogawa","season":2022,"league":"なでしこリーグ1部"},
     {"teamId":"sfida_setagaya","season":2022,"league":"なでしこリーグ1部"},
     {"teamId":"nittai","season":2022,"league":"なでしこリーグ1部"},
@@ -707,7 +707,7 @@
     {"teamId":"inac","season":2023,"league":"WEリーグ"},
     {"teamId":"sanfrecce_regina","season":2023,"league":"WEリーグ"},
 
-    {"teamId":"bunnies_gunma","season":2023,"league":"なでしこリーグ1部"},
+    {"teamId":"bunnys_gunma","season":2023,"league":"なでしこリーグ1部"},
     {"teamId":"orca_kamogawa","season":2023,"league":"なでしこリーグ1部"},
     {"teamId":"sfida_setagaya","season":2023,"league":"なでしこリーグ1部"},
     {"teamId":"nittai","season":2023,"league":"なでしこリーグ1部"},
@@ -744,7 +744,7 @@
     {"teamId":"inac","season":2024,"league":"WEリーグ"},
     {"teamId":"sanfrecce_regina","season":2024,"league":"WEリーグ"},
 
-    {"teamId":"bunnies_gunma","season":2024,"league":"なでしこリーグ1部"},
+    {"teamId":"bunnys_gunma","season":2024,"league":"なでしこリーグ1部"},
     {"teamId":"orca_kamogawa","season":2024,"league":"なでしこリーグ1部"},
     {"teamId":"sfida_setagaya","season":2024,"league":"なでしこリーグ1部"},
     {"teamId":"nittai","season":2024,"league":"なでしこリーグ1部"},
@@ -797,7 +797,7 @@
     {"teamId":"viamaterras","season":2025,"league":"なでしこリーグ1部"},
 
     {"teamId":"jfa_academy","season":2025,"league":"なでしこリーグ2部"},
-    {"teamId":"bunnies_gunma","season":2025,"league":"なでしこリーグ2部"},
+    {"teamId":"bunnys_gunma","season":2025,"league":"なでしこリーグ2部"},
     {"teamId":"vonds_ichihara","season":2025,"league":"なでしこリーグ2部"},
     {"teamId":"nankatsu","season":2025,"league":"なでしこリーグ2部"},
     {"teamId":"yamato_sylphid","season":2025,"league":"なでしこリーグ2部"},
@@ -836,7 +836,7 @@
     {"teamId":"viamaterras","season":2026,"league":"なでしこリーグ1部"},
 
     {"teamId":"jfa_academy","season":2026,"league":"なでしこリーグ2部"},
-    {"teamId":"asahi","season":2026,"league":"なでしこリーグ2部"},
+    {"teamId":"bunnys_gunma","season":2026,"league":"なでしこリーグ2部"},
     {"teamId":"nankatsu","season":2026,"league":"なでしこリーグ2部"},
     {"teamId":"yamato_sylphid","season":2026,"league":"なでしこリーグ2部"},
     {"teamId":"seisa_osa","season":2026,"league":"なでしこリーグ2部"},
