@@ -299,7 +299,7 @@ async function loadTeamsForEntry() {
   home.innerHTML = "";
   away.innerHTML = "";
 
-  data.forEach(team => {
+  data.teams.forEach(team => {
     const name = team.name || team.id;
     home.add(new Option(name, team.id));
     away.add(new Option(name, team.id));
