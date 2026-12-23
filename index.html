@@ -213,6 +213,7 @@ let currentLeague = "all";
 let teamData = [];
 let calculatedRatings = {};
 let ratingSnapshots = {};
+let monthlyRatingSnapshots = {};
 let matchData = [];
 let participationData = [];
 let teamNameData = [];
@@ -237,8 +238,8 @@ function calculateElo() {
   const ratings = {};
   const initialized = new Set();
 
-  // 年度ごとのレーティング保存場所を初期化
   ratingSnapshots = {};
+  monthlyRatingSnapshots = {};
 
   const K = 32;
   const HOME_ADVANTAGE = 30;
@@ -314,91 +315,98 @@ function calculateElo() {
       .map(p => p.teamId)
       .filter(teamId => isRatedTeam(teamId));
 
-    // その年のランキング掲載チーム全員のEloを用意する
     yearTeams.forEach(teamId => initializeTeam(teamId));
 
     const yearMatches = sortedMatches.filter(match =>
       Number(match.match_date.slice(0, 4)) === year
     );
 
-    for (const match of yearMatches) {
-      const homeRated = isRatedTeam(match.home_team);
-      const awayRated = isRatedTeam(match.away_team);
+    for (let month = 1; month <= 12; month++) {
+      const monthMatches = yearMatches.filter(match =>
+        Number(match.match_date.slice(5, 7)) === month
+      );
 
-      initializeTeam(match.home_team);
-      initializeTeam(match.away_team);
+      for (const match of monthMatches) {
+        const homeRated = isRatedTeam(match.home_team);
+        const awayRated = isRatedTeam(match.away_team);
 
-      const homeRating = homeRated
-        ? ratings[match.home_team]
-        : VIRTUAL_RATING;
+        initializeTeam(match.home_team);
+        initializeTeam(match.away_team);
 
-      const awayRating = awayRated
-        ? ratings[match.away_team]
-        : VIRTUAL_RATING;
+        const homeRating = homeRated
+          ? ratings[match.home_team]
+          : VIRTUAL_RATING;
 
-      const expectedHome =
-        1 / (1 + Math.pow(
-          10,
-          (awayRating - (homeRating + HOME_ADVANTAGE)) / 400
-        ));
+        const awayRating = awayRated
+          ? ratings[match.away_team]
+          : VIRTUAL_RATING;
 
-      let actualHome;
+        const expectedHome =
+          1 / (1 + Math.pow(
+            10,
+            (awayRating - (homeRating + HOME_ADVANTAGE)) / 400
+          ));
 
-      if (match.decided_by === "penalty") {
-        actualHome =
-          Number(match.home_pk_score) > Number(match.away_pk_score)
-            ? 0.75
-            : 0.25;
-      } else if (Number(match.home_score) > Number(match.away_score)) {
-        actualHome = 1;
-      } else if (Number(match.home_score) < Number(match.away_score)) {
-        actualHome = 0;
-      } else {
-        actualHome = 0.5;
+        let actualHome;
+
+        if (match.decided_by === "penalty") {
+          actualHome =
+            Number(match.home_pk_score) > Number(match.away_pk_score)
+              ? 0.75
+              : 0.25;
+        } else if (Number(match.home_score) > Number(match.away_score)) {
+          actualHome = 1;
+        } else if (Number(match.home_score) < Number(match.away_score)) {
+          actualHome = 0;
+        } else {
+          actualHome = 0.5;
+        }
+
+        const goalDifference =
+          Math.abs(Number(match.home_score) - Number(match.away_score));
+
+        let goalMultiplier = 1;
+
+        if (goalDifference === 2) goalMultiplier = 1.15;
+        if (goalDifference === 3) goalMultiplier = 1.25;
+        if (goalDifference === 4) goalMultiplier = 1.30;
+        if (goalDifference >= 5) goalMultiplier = 1.35;
+
+        let cupMultiplier = 1;
+
+        if (match.competition_type === "cup") {
+          if (match.cup_stage === "semifinal") cupMultiplier = 1.25;
+          if (match.cup_stage === "final") cupMultiplier = 1.5;
+        }
+
+        if (match.decided_by === "penalty") {
+          goalMultiplier = 1;
+        }
+
+        const change =
+          K * goalMultiplier * cupMultiplier *
+          (actualHome - expectedHome);
+
+        if (homeRated) {
+          ratings[match.home_team] += change;
+        }
+
+        if (awayRated) {
+          ratings[match.away_team] -= change;
+        }
       }
 
-      const goalDifference =
-        Math.abs(Number(match.home_score) - Number(match.away_score));
-
-      let goalMultiplier = 1;
-
-      if (goalDifference === 2) goalMultiplier = 1.15;
-      if (goalDifference === 3) goalMultiplier = 1.25;
-      if (goalDifference === 4) goalMultiplier = 1.30;
-      if (goalDifference >= 5) goalMultiplier = 1.35;
-
-      let cupMultiplier = 1;
-
-      if (match.competition_type === "cup") {
-        if (match.cup_stage === "semifinal") cupMultiplier = 1.25;
-        if (match.cup_stage === "final") cupMultiplier = 1.5;
+      // 12月だけ年末補正を行う
+      if (month === 12) {
+        normalizeYear(yearTeams, year);
+        ratingSnapshots[year] = { ...ratings };
       }
 
-      if (match.decided_by === "penalty") {
-        goalMultiplier = 1;
-      }
-
-      const change =
-        K * goalMultiplier * cupMultiplier *
-        (actualHome - expectedHome);
-
-      if (homeRated) {
-        ratings[match.home_team] += change;
-      }
-
-      if (awayRated) {
-        ratings[match.away_team] -= change;
-      }
+      // 各月末のレーティングを保存
+      monthlyRatingSnapshots[`${year}-${month}`] = { ...ratings };
     }
-
-    // その年の年末補正
-    normalizeYear(yearTeams, year);
-
-    // 補正後の全チームのレーティングを保存
-    ratingSnapshots[year] = { ...ratings };
   }
 
-  // 最新レーティングも保存
   calculatedRatings = { ...ratings };
 }
 
@@ -450,11 +458,18 @@ function render() {
   const selectedYear = Number(document.getElementById("year").value);
   const selectedPeriod = document.getElementById("period").value;
 
-  // 最新を選んだ場合は最新レーティング、
-  // それ以外は選択した年の年末レーティングを使用
-  const selectedRatings = selectedPeriod === "latest"
-    ? calculatedRatings
-    : (ratingSnapshots[selectedYear] || {});
+    const selectedMonth = Number(document.getElementById("month").value);
+
+  let selectedRatings;
+
+  if (selectedPeriod === "latest") {
+    selectedRatings = calculatedRatings;
+  } else if (selectedPeriod === "month") {
+    selectedRatings =
+      monthlyRatingSnapshots[`${selectedYear}-${selectedMonth}`] || {};
+  } else {
+    selectedRatings = ratingSnapshots[selectedYear] || {};
+  }
 
   const list = teamData.filter(team =>
     participationData.some(p =>
