@@ -38,7 +38,7 @@
     {"id":"harima","name":"ASハリマアルビオン","aliases":["ASハリマアルビオン"],"firstSeason":2014,"elo":null},
     {"id":"ange_violet","name":"アンジュヴィオレ広島","aliases":["アンジュ"],"firstSeason":2014,"elo":null},
     {"id":"tsukuba","name":"つくばFCレディース","aliases":[],"firstSeason":2015,"elo":null},
-    {"id":"yokohama_fc_seagulls","name":"横浜FCシーガルズ","aliases":[],"firstSeason":2015,"elo":null},
+    {"id":"yokohama_fc_seagulls","name":"横浜FCシーガルズ","aliases":["ニッパツ横浜FCシーガルズ"],"firstSeason":2015,"elo":null},
     {"id":"yamato_sylphid","name":"大和シルフィード","aliases":[],"firstSeason":2015,"elo":null},
     {"id":"niigata_medical","name":"新潟医療福祉大学女子サッカー部","aliases":[],"firstSeason":2015,"elo":null},
     {"id":"ngu_nagoya","name":"NGU名古屋FCレディース","aliases":[],"firstSeason":2015,"elo":null},
