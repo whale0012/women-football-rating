@@ -253,23 +253,12 @@ function calculateElo() {
   function initializeTeam(teamId, year) {
     if (!isRatedTeam(teamId) || initialized.has(teamId)) return;
 
-    const league = getLeague(teamId, year);
+    const team = teamData.find(t => t.id === teamId);
 
-    const existingRatings = participationData
-      .filter(p => {
-        if (p.season !== year || p.league !== league) return false;
-        if (!initialized.has(p.teamId)) return false;
-
-        const team = teamData.find(t => t.id === p.teamId);
-
-        return team && team.firstSeason < year;
-      })
-      .map(p => ratings[p.teamId])
-      .filter(r => r !== undefined);
-
-    ratings[teamId] = existingRatings.length
-      ? existingRatings.reduce((sum, rating) => sum + rating, 0) / existingRatings.length
-      : 1500;
+    ratings[teamId] =
+      team && team.elo !== null && team.elo !== undefined
+        ? Number(team.elo)
+        : 1500;
 
     initialized.add(teamId);
   }
