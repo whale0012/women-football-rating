@@ -343,12 +343,17 @@ async function loadTeamsForEntry() {
 async function saveMatch() {
   const client = await supabaseClientPromise;
 
-  const match = {
+    const match = {
     match_date: document.getElementById("matchDate").value,
     home_team: document.getElementById("homeTeam").value,
     away_team: document.getElementById("awayTeam").value,
     home_score: Number(document.getElementById("homeScore").value),
-    away_score: Number(document.getElementById("awayScore").value)
+    away_score: Number(document.getElementById("awayScore").value),
+    competition_type: document.getElementById("competitionType").value,
+    cup_stage: document.getElementById("cupStage").value || null,
+    decided_by: document.getElementById("decidedBy").value,
+    home_pk_score: document.getElementById("homePkScore").value === "" ? null : Number(document.getElementById("homePkScore").value),
+    away_pk_score: document.getElementById("awayPkScore").value === "" ? null : Number(document.getElementById("awayPkScore").value)
   };
 
   if (!match.match_date || !match.home_team || !match.away_team ||
@@ -361,6 +366,27 @@ async function saveMatch() {
   if (match.home_team === match.away_team) {
     alert("同じチーム同士は選べないよ");
     return;
+  }
+    if (match.decided_by === "penalty") {
+    if (match.competition_type !== "cup") {
+      alert("PK戦はカップ戦でのみ選択できます");
+      return;
+    }
+
+    if (match.home_pk_score === null || match.away_pk_score === null) {
+      alert("PK戦の両チームの得点を入力してね");
+      return;
+    }
+
+    if (match.home_score !== match.away_score) {
+      alert("PK戦の場合、試合本体の得点は同点にしてね");
+      return;
+    }
+
+    if (match.home_pk_score === match.away_pk_score) {
+      alert("PK戦の得点に勝敗をつけてね");
+      return;
+    }
   }
 
   const { error } = await client.from("matches").insert(match);
