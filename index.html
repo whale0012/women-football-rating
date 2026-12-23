@@ -228,25 +228,35 @@ let teamNameData = [];
 
 async function loadData() {
   try {
-    const [teamResponse, matchResponse, participationResponse, nameResponse] = await Promise.all([
+    const [teamResponse, participationResponse, nameResponse] = await Promise.all([
       fetch("./teams.json?v=3"),
-      fetch("./matches.json?v=3"),
       fetch("./participations.json?v=3"),
       fetch("./team_names.json?v=3")
     ]);
 
     const teamJson = await teamResponse.json();
-    const matchJson = await matchResponse.json();
-const participationJson = await participationResponse.json();
+    const participationJson = await participationResponse.json();
     const nameJson = await nameResponse.json();
 
+    const client = await supabaseClientPromise;
+    const { data: matches, error } = await client
+      .from("matches")
+      .select("*")
+      .order("match_date", { ascending: true })
+      .order("id", { ascending: true });
+
+    if (error) {
+      throw error;
+    }
+
     teamData = teamJson.teams || [];
-    matchData = matchJson.matches || [];
+    matchData = matches || [];
     participationData = participationJson.participations || [];
     teamNameData = nameJson.names || [];
 
     render();
   } catch (error) {
+    console.error(error);
     document.getElementById("empty").textContent =
       "データの読み込みに失敗しました。";
   }
