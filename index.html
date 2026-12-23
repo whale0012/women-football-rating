@@ -539,15 +539,32 @@ async function loadTeamsForEntry() {
 
   const home = document.getElementById("homeTeam");
   const away = document.getElementById("awayTeam");
+  const matchDate = document.getElementById("matchDate").value;
+
+  const year = matchDate ? Number(matchDate.slice(0, 4)) : null;
+
+  const homeSelected = home.value;
+  const awaySelected = away.value;
 
   home.innerHTML = "";
   away.innerHTML = "";
 
   data.teams.forEach(team => {
-    const name = team.name || team.id;
+    const history = teamNameData.find(item =>
+      item.teamId === team.id &&
+      year !== null &&
+      year >= Number(item.from) &&
+      year <= Number(item.to)
+    );
+
+    const name = history ? history.name : (team.name || team.id);
+
     home.add(new Option(name, team.id));
     away.add(new Option(name, team.id));
   });
+
+  home.value = homeSelected;
+  away.value = awaySelected;
 }
 
 async function saveMatch() {
