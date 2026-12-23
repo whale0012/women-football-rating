@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -199,6 +198,7 @@ th{color:#66758a}
 let currentLeague = "all";
 let teamData = [];
 let calculatedRatings = {};
+let ratingSnapshots = {};
 let matchData = [];
 let participationData = [];
 let teamNameData = [];
@@ -222,6 +222,9 @@ function calculateElo() {
 
   const ratings = {};
   const initialized = new Set();
+
+  // 年度ごとのレーティング保存場所を初期化
+  ratingSnapshots = {};
 
   const K = 32;
   const HOME_ADVANTAGE = 30;
@@ -374,11 +377,15 @@ function calculateElo() {
       }
     }
 
-    // すべての年度で年末補正する
+    // その年の年末補正
     normalizeYear(yearTeams, year);
+
+    // 補正後の全チームのレーティングを保存
+    ratingSnapshots[year] = { ...ratings };
   }
 
-  calculatedRatings = ratings;
+  // 最新レーティングも保存
+  calculatedRatings = { ...ratings };
 }
 
 async function loadData() {
@@ -427,6 +434,13 @@ function render() {
   calculateElo();
 
   const selectedYear = Number(document.getElementById("year").value);
+  const selectedPeriod = document.getElementById("period").value;
+
+  // 最新を選んだ場合は最新レーティング、
+  // それ以外は選択した年の年末レーティングを使用
+  const selectedRatings = selectedPeriod === "latest"
+    ? calculatedRatings
+    : (ratingSnapshots[selectedYear] || {});
 
   const list = teamData.filter(team =>
     participationData.some(p =>
@@ -437,8 +451,8 @@ function render() {
   );
 
   list.sort((a, b) =>
-    (calculatedRatings[b.id] ?? 1500) -
-    (calculatedRatings[a.id] ?? 1500)
+    (selectedRatings[b.id] ?? 1500) -
+    (selectedRatings[a.id] ?? 1500)
   );
 
   document.getElementById("ranking").innerHTML =
@@ -460,7 +474,7 @@ function render() {
           <td>${index + 1}</td>
           <td>${historicalName ? historicalName.name : team.name}</td>
           <td>${participation ? participation.league : ""}</td>
-          <td class="num">${Math.round(calculatedRatings[team.id] ?? 1500)}</td>
+          <td class="num">${Math.round(selectedRatings[team.id] ?? 1500)}</td>
         </tr>
       `;
     }).join("");
