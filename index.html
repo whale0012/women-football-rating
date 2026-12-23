@@ -227,6 +227,7 @@ let calculatedRatings = {};
 function calculateElo() {
   document.getElementById("normalizationResult").innerHTML = "";
   const ratings = {};
+  console.log("読み込んだ試合数:", matchData.length);
   const initialized = new Set();
 
   const K = 32;
