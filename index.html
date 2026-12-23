@@ -93,6 +93,7 @@ th{color:#66758a}
   <option value="1989">1989年</option>
 </select>
 </div>
+<div id="normalizationResult"></div>
 <table>
 <thead>
 <tr><th>順位</th><th>クラブ</th><th>リーグ</th><th class="num">Elo</th></tr>
@@ -264,23 +265,40 @@ function calculateElo() {
     initialized.add(teamId);
   }
 
-  function normalizeYear(playedTeams) {
-    const teams = [...playedTeams].filter(teamId =>
-      ratings[teamId] !== undefined
-    );
+    function normalizeYear(playedTeams) {
+      const teams = [...playedTeams].filter(teamId =>
+        ratings[teamId] !== undefined
+      );
 
-    if (teams.length === 0) return;
+      if (teams.length === 0) return;
 
-    const average = teams.reduce(
-      (sum, teamId) => sum + ratings[teamId], 0
-    ) / teams.length;
+      const beforeAverage = teams.reduce(
+        (sum, teamId) => sum + ratings[teamId], 0
+      ) / teams.length;
 
-    const adjustment = 1500 - average;
+      const adjustment = 1500 - beforeAverage;
 
-    teams.forEach(teamId => {
-      ratings[teamId] += adjustment;
-    });
-  }
+      teams.forEach(teamId => {
+        ratings[teamId] += adjustment;
+      });
+
+      const afterAverage = teams.reduce(
+        (sum, teamId) => sum + ratings[teamId], 0
+      ) / teams.length;
+
+      const result = document.getElementById("normalizationResult");
+
+      if (result) {
+        result.innerHTML += `
+          <p>
+            対象チーム数：${teams.length}<br>
+            補正前平均：${beforeAverage.toFixed(2)}<br>
+            補正値：${adjustment.toFixed(2)}<br>
+            補正後平均：${afterAverage.toFixed(2)}
+          </p>
+        `;
+      }
+    }
 
   let currentYear = null;
   let playedTeams = new Set();
