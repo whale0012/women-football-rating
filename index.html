@@ -256,7 +256,14 @@ function calculateElo() {
     const league = getLeague(teamId, year);
 
     const existingRatings = participationData
-      .filter(p => p.season === year && p.league === league)
+      .filter(p => {
+        if (p.season !== year || p.league !== league) return false;
+        if (!initialized.has(p.teamId)) return false;
+
+        const team = teamData.find(t => t.id === p.teamId);
+
+        return team && team.firstSeason < year;
+      })
       .map(p => ratings[p.teamId])
       .filter(r => r !== undefined);
 
