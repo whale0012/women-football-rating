@@ -123,6 +123,52 @@ th{color:#66758a}
 データ未登録のため、現在のランキングは空欄です。実際の試合結果に基づいてレーティングを算出します。
 </p>
 </main>
+<section class="card" id="matchEntry">
+  <h2>試合結果入力（管理者用）</h2>
+
+  <div class="stat">
+    <label>メールアドレス</label>
+    <input type="email" id="adminEmail" placeholder="メールアドレス">
+  </div>
+
+  <div class="stat">
+    <label>パスワード</label>
+    <input type="password" id="adminPassword" placeholder="パスワード">
+  </div>
+
+  <button onclick="adminLogin()">ログイン</button>
+
+  <div id="matchForm" style="display:none;">
+    <div class="stat">
+      <label>試合日</label>
+      <input type="date" id="matchDate">
+    </div>
+
+    <div class="stat">
+      <label>ホームチーム</label>
+      <select id="homeTeam"></select>
+    </div>
+
+    <div class="stat">
+      <label>アウェイチーム</label>
+      <select id="awayTeam"></select>
+    </div>
+
+    <div class="stat">
+      <label>ホーム得点</label>
+      <input type="number" id="homeScore" min="0">
+    </div>
+
+    <div class="stat">
+      <label>アウェイ得点</label>
+      <input type="number" id="awayScore" min="0">
+    </div>
+
+    <button onclick="saveMatch()">試合結果を保存</button>
+    <button onclick="adminLogout()">ログアウト</button>
+    <p id="matchMessage"></p>
+  </div>
+</section>
 <script>
 let currentLeague="all";
 function setLeague(value,button){
@@ -221,6 +267,77 @@ const supabaseClientPromise = import("https://esm.sh/@supabase/supabase-js@2")
   .then(({ createClient }) => {
     return createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   });
+async function adminLogin() {
+  const client = await supabaseClientPromise;
+  const { error } = await client.auth.signInWithPassword({
+    email: document.getElementById("adminEmail").value,
+    password: document.getElementById("adminPassword").value
+  });
+
+  if (error) {
+    alert("ログイン失敗：" + error.message);
+    return;
+  }
+
+  document.getElementById("matchForm").style.display = "block";
+  loadTeamsForEntry();
+}
+
+async function adminLogout() {
+  const client = await supabaseClientPromise;
+  await client.auth.signOut();
+  document.getElementById("matchForm").style.display = "none";
+}
+
+async function loadTeamsForEntry() {
+  const response = await fetch("teams.json");
+  const data = await response.json();
+
+  const home = document.getElementById("homeTeam");
+  const away = document.getElementById("awayTeam");
+
+  home.innerHTML = "";
+  away.innerHTML = "";
+
+  data.forEach(team => {
+    const name = team.name || team.id;
+    home.add(new Option(name, team.id));
+    away.add(new Option(name, team.id));
+  });
+}
+
+async function saveMatch() {
+  const client = await supabaseClientPromise;
+
+  const match = {
+    match_date: document.getElementById("matchDate").value,
+    home_team: document.getElementById("homeTeam").value,
+    away_team: document.getElementById("awayTeam").value,
+    home_score: Number(document.getElementById("homeScore").value),
+    away_score: Number(document.getElementById("awayScore").value)
+  };
+
+  if (!match.match_date || !match.home_team || !match.away_team ||
+      document.getElementById("homeScore").value === "" ||
+      document.getElementById("awayScore").value === "") {
+    alert("試合日・チーム・得点をすべて入力してね");
+    return;
+  }
+
+  if (match.home_team === match.away_team) {
+    alert("同じチーム同士は選べないよ");
+    return;
+  }
+
+  const { error } = await client.from("matches").insert(match);
+
+  if (error) {
+    alert("保存失敗：" + error.message);
+    return;
+  }
+
+  alert("試合結果を保存したよ！");
+}
 </script>
 </body>
 </html>
