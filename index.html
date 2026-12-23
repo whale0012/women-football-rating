@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -53,44 +54,44 @@ th{color:#66758a}
 <option value="season">シーズン単位</option>
 </select>
 <select id="year" onchange="render()">
-  <option value="2026">2026年</option>
-  <option value="2025">2025年</option>
-  <option value="2024">2024年</option>
-  <option value="2023">2023年</option>
-  <option value="2022">2022年</option>
-  <option value="2021">2021年</option>
-  <option value="2020">2020年</option>
-  <option value="2019">2019年</option>
-  <option value="2018">2018年</option>
-  <option value="2017">2017年</option>
-  <option value="2016">2016年</option>
-  <option value="2015">2015年</option>
-  <option value="2014">2014年</option>
-  <option value="2013">2013年</option>
-  <option value="2012">2012年</option>
-  <option value="2011">2011年</option>
-  <option value="2010">2010年</option>
-  <option value="2009">2009年</option>
-  <option value="2008">2008年</option>
-  <option value="2007">2007年</option>
-  <option value="2006">2006年</option>
-  <option value="2005">2005年</option>
-  <option value="2004">2004年</option>
-  <option value="2003">2003年</option>
-  <option value="2002">2002年</option>
-  <option value="2001">2001年</option>
-  <option value="2000">2000年</option>
-  <option value="1999">1999年</option>
-  <option value="1998">1998年</option>
-  <option value="1997">1997年</option>
-  <option value="1996">1996年</option>
-  <option value="1995">1995年</option>
-  <option value="1994">1994年</option>
-  <option value="1993">1993年</option>
-  <option value="1992">1992年</option>
-  <option value="1991">1991年</option>
-  <option value="1990">1990年</option>
-  <option value="1989">1989年</option>
+<option value="2026">2026年</option>
+<option value="2025">2025年</option>
+<option value="2024">2024年</option>
+<option value="2023">2023年</option>
+<option value="2022">2022年</option>
+<option value="2021">2021年</option>
+<option value="2020">2020年</option>
+<option value="2019">2019年</option>
+<option value="2018">2018年</option>
+<option value="2017">2017年</option>
+<option value="2016">2016年</option>
+<option value="2015">2015年</option>
+<option value="2014">2014年</option>
+<option value="2013">2013年</option>
+<option value="2012">2012年</option>
+<option value="2011">2011年</option>
+<option value="2010">2010年</option>
+<option value="2009">2009年</option>
+<option value="2008">2008年</option>
+<option value="2007">2007年</option>
+<option value="2006">2006年</option>
+<option value="2005">2005年</option>
+<option value="2004">2004年</option>
+<option value="2003">2003年</option>
+<option value="2002">2002年</option>
+<option value="2001">2001年</option>
+<option value="2000">2000年</option>
+<option value="1999">1999年</option>
+<option value="1998">1998年</option>
+<option value="1997">1997年</option>
+<option value="1996">1996年</option>
+<option value="1995">1995年</option>
+<option value="1994">1994年</option>
+<option value="1993">1993年</option>
+<option value="1992">1992年</option>
+<option value="1991">1991年</option>
+<option value="1990">1990年</option>
+<option value="1989">1989年</option>
 </select>
 </div>
 <div id="normalizationResult"></div>
@@ -124,110 +125,102 @@ th{color:#66758a}
 データ未登録のため、現在のランキングは空欄です。実際の試合結果に基づいてレーティングを算出します。
 </p>
 </main>
+
 <section class="card" id="matchEntry">
-  <h2>試合結果入力（管理者用）</h2>
+<h2>試合結果入力（管理者用）</h2>
+<div class="stat">
+<label>メールアドレス</label>
+<input type="email" id="adminEmail" placeholder="メールアドレス">
+</div>
+<div class="stat">
+<label>パスワード</label>
+<input type="password" id="adminPassword" placeholder="パスワード">
+</div>
+<button onclick="adminLogin()">ログイン</button>
 
-  <div class="stat">
-    <label>メールアドレス</label>
-    <input type="email" id="adminEmail" placeholder="メールアドレス">
-  </div>
-
-  <div class="stat">
-    <label>パスワード</label>
-    <input type="password" id="adminPassword" placeholder="パスワード">
-  </div>
-
-  <button onclick="adminLogin()">ログイン</button>
-
-  <div id="matchForm" style="display:none;">
-    <div class="stat">
-      <label>試合日</label>
-      <input type="date" id="matchDate">
-    </div>
-
-    <div class="stat">
-      <label>ホームチーム</label>
-      <select id="homeTeam"></select>
-    </div>
-
-    <div class="stat">
-      <label>アウェイチーム</label>
-      <select id="awayTeam"></select>
-    </div>
-
-    <div class="stat">
-      <label>ホーム得点</label>
-      <input type="number" id="homeScore" min="0">
-    </div>
-
-    <div class="stat">
-      <label>アウェイ得点</label>
-      <input type="number" id="awayScore" min="0">
-    </div>
-        <div class="stat">
-      <label>試合の種類</label>
-      <select id="competitionType">
-        <option value="league">リーグ戦</option>
-        <option value="cup">カップ戦・皇后杯</option>
-      </select>
-    </div>
-
-    <div class="stat">
-      <label>大会段階</label>
-      <select id="cupStage">
-        <option value="">通常・1回戦〜準々決勝</option>
-        <option value="semifinal">準決勝</option>
-        <option value="final">決勝</option>
-      </select>
-    </div>
-
-    <div class="stat">
-      <label>決着方法</label>
-      <select id="decidedBy">
-        <option value="regular">通常の勝敗・引き分け</option>
-        <option value="penalty">PK戦</option>
-      </select>
-    </div>
-
-    <div class="stat">
-      <label>ホームPK得点</label>
-      <input type="number" id="homePkScore" min="0">
-    </div>
-
-    <div class="stat">
-      <label>アウェイPK得点</label>
-      <input type="number" id="awayPkScore" min="0">
-    </div>
-
-    <button onclick="saveMatch()">試合結果を保存</button>
-    <button onclick="adminLogout()">ログアウト</button>
-    <p id="matchMessage"></p>
-  </div>
+<div id="matchForm" style="display:none;">
+<div class="stat">
+<label>試合日</label>
+<input type="date" id="matchDate">
+</div>
+<div class="stat">
+<label>ホームチーム</label>
+<select id="homeTeam"></select>
+</div>
+<div class="stat">
+<label>アウェイチーム</label>
+<select id="awayTeam"></select>
+</div>
+<div class="stat">
+<label>ホーム得点</label>
+<input type="number" id="homeScore" min="0">
+</div>
+<div class="stat">
+<label>アウェイ得点</label>
+<input type="number" id="awayScore" min="0">
+</div>
+<div class="stat">
+<label>試合の種類</label>
+<select id="competitionType">
+<option value="league">リーグ戦</option>
+<option value="cup">カップ戦・皇后杯</option>
+</select>
+</div>
+<div class="stat">
+<label>大会段階</label>
+<select id="cupStage">
+<option value="">通常・1回戦〜準々決勝</option>
+<option value="semifinal">準決勝</option>
+<option value="final">決勝</option>
+</select>
+</div>
+<div class="stat">
+<label>決着方法</label>
+<select id="decidedBy">
+<option value="regular">通常の勝敗・引き分け</option>
+<option value="penalty">PK戦</option>
+</select>
+</div>
+<div class="stat">
+<label>ホームPK得点</label>
+<input type="number" id="homePkScore" min="0">
+</div>
+<div class="stat">
+<label>アウェイPK得点</label>
+<input type="number" id="awayPkScore" min="0">
+</div>
+<button onclick="saveMatch()">試合結果を保存</button>
+<button onclick="adminLogout()">ログアウト</button>
+<p id="matchMessage"></p>
+</div>
 </section>
-<script>
-let currentLeague="all";
-function setLeague(value,button){
-currentLeague=value;
-document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-render();
-}
-function render(){
-document.getElementById("ranking").innerHTML="";
-document.getElementById("empty").style.display="block";
-}
-function searchTeam(){
-document.getElementById("searchResult").textContent=
-"クラブデータはまだ登録されていません。";
-}
-render();
 
+<script>
+let currentLeague = "all";
 let teamData = [];
 let calculatedRatings = {};
+let matchData = [];
+let participationData = [];
+let teamNameData = [];
+
+function setLeague(value, button) {
+  currentLeague = value;
+  document.querySelectorAll(".tabs button").forEach(b =>
+    b.classList.remove("active")
+  );
+  button.classList.add("active");
+  render();
+}
+
+function searchTeam() {
+  document.getElementById("searchResult").textContent =
+    "クラブデータはまだ登録されていません。";
+}
+
 function calculateElo() {
   document.getElementById("normalizationResult").innerHTML = "";
+
   const ratings = {};
-  console.log("読み込んだ試合数:", matchData.length);
   const initialized = new Set();
 
   const K = 32;
@@ -236,21 +229,14 @@ function calculateElo() {
 
   const sortedMatches = [...matchData].sort((a, b) => {
     const dateCompare = a.match_date.localeCompare(b.match_date);
-    return dateCompare || a.id - b.id;
+    return dateCompare || Number(a.id) - Number(b.id);
   });
 
   function isRatedTeam(teamId) {
     return teamData.some(team => team.id === teamId);
   }
 
-  function getLeague(teamId, year) {
-    const participation = participationData.find(p =>
-      p.teamId === teamId && p.season === year
-    );
-    return participation ? participation.league : null;
-  }
-
-  function initializeTeam(teamId, year) {
+  function initializeTeam(teamId) {
     if (!isRatedTeam(teamId) || initialized.has(teamId)) return;
 
     const team = teamData.find(t => t.id === teamId);
@@ -263,147 +249,157 @@ function calculateElo() {
     initialized.add(teamId);
   }
 
-    function normalizeYear(playedTeams) {
-      const teams = [...playedTeams].filter(teamId =>
-        ratings[teamId] !== undefined
-      );
+  function normalizeYear(yearTeams, year) {
+    const teams = [...new Set(yearTeams)].filter(teamId =>
+      ratings[teamId] !== undefined
+    );
 
-      if (teams.length === 0) return;
+    if (teams.length === 0) return;
 
-      const beforeAverage = teams.reduce(
-        (sum, teamId) => sum + ratings[teamId], 0
-      ) / teams.length;
+    const beforeAverage = teams.reduce(
+      (sum, teamId) => sum + ratings[teamId], 0
+    ) / teams.length;
 
-      const adjustment = 1500 - beforeAverage;
+    const adjustment = 1500 - beforeAverage;
 
-      teams.forEach(teamId => {
-        ratings[teamId] += adjustment;
-      });
+    teams.forEach(teamId => {
+      ratings[teamId] += adjustment;
+    });
 
-      const afterAverage = teams.reduce(
-        (sum, teamId) => sum + ratings[teamId], 0
-      ) / teams.length;
+    const afterAverage = teams.reduce(
+      (sum, teamId) => sum + ratings[teamId], 0
+    ) / teams.length;
 
-      const result = document.getElementById("normalizationResult");
+    const result = document.getElementById("normalizationResult");
 
-      if (result) {
-        result.innerHTML += `
-          <p>
-            対象チーム数：${teams.length}<br>
-            補正前平均：${beforeAverage.toFixed(2)}<br>
-            補正値：${adjustment.toFixed(2)}<br>
-            補正後平均：${afterAverage.toFixed(2)}
-          </p>
-        `;
-      }
-    }
-
-  let currentYear = null;
-  let playedTeams = new Set();
-
-  for (const match of sortedMatches) {
-    const year = Number(match.match_date.slice(0, 4));
-
-    if (currentYear !== null && year !== currentYear) {
-      normalizeYear(playedTeams);
-      playedTeams = new Set();
-    }
-
-    currentYear = year;
-
-    const homeRated = isRatedTeam(match.home_team);
-    const awayRated = isRatedTeam(match.away_team);
-
-    initializeTeam(match.home_team, year);
-    initializeTeam(match.away_team, year);
-
-    const homeRating = homeRated
-      ? ratings[match.home_team]
-      : VIRTUAL_RATING;
-
-    const awayRating = awayRated
-      ? ratings[match.away_team]
-      : VIRTUAL_RATING;
-
-    const expectedHome =
-      1 / (1 + Math.pow(
-        10,
-        (awayRating - (homeRating + HOME_ADVANTAGE)) / 400
-      ));
-
-    let actualHome;
-
-    if (match.decided_by === "penalty") {
-      actualHome =
-        match.home_pk_score > match.away_pk_score ? 0.75 : 0.25;
-    } else if (match.home_score > match.away_score) {
-      actualHome = 1;
-    } else if (match.home_score < match.away_score) {
-      actualHome = 0;
-    } else {
-      actualHome = 0.5;
-    }
-
-    const goalDifference =
-      Math.abs(match.home_score - match.away_score);
-
-    let goalMultiplier = 1;
-
-    if (goalDifference === 2) goalMultiplier = 1.15;
-    if (goalDifference === 3) goalMultiplier = 1.25;
-    if (goalDifference === 4) goalMultiplier = 1.30;
-    if (goalDifference >= 5) goalMultiplier = 1.35;
-
-    let cupMultiplier = 1;
-
-    if (match.competition_type === "cup") {
-      if (match.cup_stage === "semifinal") cupMultiplier = 1.25;
-      if (match.cup_stage === "final") cupMultiplier = 1.5;
-    }
-
-    if (match.decided_by === "penalty") {
-      goalMultiplier = 1;
-    }
-
-    const change =
-      K * goalMultiplier * cupMultiplier *
-      (actualHome - expectedHome);
-
-    if (homeRated) {
-      ratings[match.home_team] += change;
-      playedTeams.add(match.home_team);
-    }
-
-    if (awayRated) {
-      ratings[match.away_team] -= change;
-      playedTeams.add(match.away_team);
+    if (result) {
+      result.innerHTML += `
+        <div class="stat">
+          <strong>${year}年の年末補正</strong><br>
+          対象チーム数：${teams.length}<br>
+          補正前平均：${beforeAverage.toFixed(2)}<br>
+          補正値：${adjustment.toFixed(2)}<br>
+          補正後平均：${afterAverage.toFixed(2)}
+        </div>
+      `;
     }
   }
 
-   if (currentYear !== null && currentYear < new Date().getFullYear()) {
-    normalizeYear(playedTeams);
+  const years = [...new Set([
+    ...participationData.map(p => Number(p.season)),
+    ...sortedMatches.map(m => Number(m.match_date.slice(0, 4)))
+  ])].filter(year => Number.isFinite(year))
+    .sort((a, b) => a - b);
+
+  for (const year of years) {
+    const yearTeams = participationData
+      .filter(p => Number(p.season) === year)
+      .map(p => p.teamId)
+      .filter(teamId => isRatedTeam(teamId));
+
+    // その年のランキング掲載チーム全員のEloを用意する
+    yearTeams.forEach(teamId => initializeTeam(teamId));
+
+    const yearMatches = sortedMatches.filter(match =>
+      Number(match.match_date.slice(0, 4)) === year
+    );
+
+    for (const match of yearMatches) {
+      const homeRated = isRatedTeam(match.home_team);
+      const awayRated = isRatedTeam(match.away_team);
+
+      initializeTeam(match.home_team);
+      initializeTeam(match.away_team);
+
+      const homeRating = homeRated
+        ? ratings[match.home_team]
+        : VIRTUAL_RATING;
+
+      const awayRating = awayRated
+        ? ratings[match.away_team]
+        : VIRTUAL_RATING;
+
+      const expectedHome =
+        1 / (1 + Math.pow(
+          10,
+          (awayRating - (homeRating + HOME_ADVANTAGE)) / 400
+        ));
+
+      let actualHome;
+
+      if (match.decided_by === "penalty") {
+        actualHome =
+          Number(match.home_pk_score) > Number(match.away_pk_score)
+            ? 0.75
+            : 0.25;
+      } else if (Number(match.home_score) > Number(match.away_score)) {
+        actualHome = 1;
+      } else if (Number(match.home_score) < Number(match.away_score)) {
+        actualHome = 0;
+      } else {
+        actualHome = 0.5;
+      }
+
+      const goalDifference =
+        Math.abs(Number(match.home_score) - Number(match.away_score));
+
+      let goalMultiplier = 1;
+
+      if (goalDifference === 2) goalMultiplier = 1.15;
+      if (goalDifference === 3) goalMultiplier = 1.25;
+      if (goalDifference === 4) goalMultiplier = 1.30;
+      if (goalDifference >= 5) goalMultiplier = 1.35;
+
+      let cupMultiplier = 1;
+
+      if (match.competition_type === "cup") {
+        if (match.cup_stage === "semifinal") cupMultiplier = 1.25;
+        if (match.cup_stage === "final") cupMultiplier = 1.5;
+      }
+
+      if (match.decided_by === "penalty") {
+        goalMultiplier = 1;
+      }
+
+      const change =
+        K * goalMultiplier * cupMultiplier *
+        (actualHome - expectedHome);
+
+      if (homeRated) {
+        ratings[match.home_team] += change;
+      }
+
+      if (awayRated) {
+        ratings[match.away_team] -= change;
+      }
+    }
+
+    // すべての年度で年末補正する
+    normalizeYear(yearTeams, year);
   }
 
   calculatedRatings = ratings;
 }
-  
-let matchData = [];
-let participationData = [];
-let teamNameData = [];
 
 async function loadData() {
   try {
-    const [teamResponse, participationResponse, nameResponse] = await Promise.all([
-      fetch("./teams.json?v=3"),
-      fetch("./participations.json?v=3"),
-      fetch("./team_names.json?v=3")
-    ]);
+    const [teamResponse, participationResponse, nameResponse] =
+      await Promise.all([
+        fetch("./teams.json?v=3"),
+        fetch("./participations.json?v=3"),
+        fetch("./team_names.json?v=3")
+      ]);
+
+    if (!teamResponse.ok || !participationResponse.ok || !nameResponse.ok) {
+      throw new Error("JSONファイルを読み込めませんでした");
+    }
 
     const teamJson = await teamResponse.json();
     const participationJson = await participationResponse.json();
     const nameJson = await nameResponse.json();
 
     const client = await supabaseClientPromise;
+
     const { data: matches, error } = await client
       .from("matches")
       .select("*")
@@ -427,35 +423,36 @@ async function loadData() {
   }
 }
 
-render = function() {
+function render() {
   calculateElo();
+
   const selectedYear = Number(document.getElementById("year").value);
 
-const list = teamData.filter(team =>
-  participationData.some(p =>
-    p.teamId === team.id &&
-    p.season === selectedYear &&
-    (currentLeague === "all" || p.league === currentLeague)
-  )
-);
+  const list = teamData.filter(team =>
+    participationData.some(p =>
+      p.teamId === team.id &&
+      Number(p.season) === selectedYear &&
+      (currentLeague === "all" || p.league === currentLeague)
+    )
+  );
 
-  list.sort((a,b) =>
-  (calculatedRatings[b.id] ?? 1500) -
-  (calculatedRatings[a.id] ?? 1500)
-);
+  list.sort((a, b) =>
+    (calculatedRatings[b.id] ?? 1500) -
+    (calculatedRatings[a.id] ?? 1500)
+  );
 
-    document.getElementById("ranking").innerHTML =
-    list.map((team,index) => {
+  document.getElementById("ranking").innerHTML =
+    list.map((team, index) => {
       const participation = participationData.find(p =>
         p.teamId === team.id &&
-        p.season === selectedYear &&
+        Number(p.season) === selectedYear &&
         (currentLeague === "all" || p.league === currentLeague)
       );
 
       const historicalName = teamNameData.find(n =>
         n.teamId === team.id &&
-        selectedYear >= n.from &&
-        selectedYear <= n.to
+        selectedYear >= Number(n.from) &&
+        selectedYear <= Number(n.to)
       );
 
       return `
@@ -470,9 +467,8 @@ const list = teamData.filter(team =>
 
   document.getElementById("empty").style.display =
     list.length ? "none" : "block";
-};
+}
 
-loadData();
 const SUPABASE_URL = "https://eargfybalkxfrdhmlkqu.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ajZ3JRGVWvmMpG4QmX7IJw_br7N-XRP";
 
@@ -480,8 +476,10 @@ const supabaseClientPromise = import("https://esm.sh/@supabase/supabase-js@2")
   .then(({ createClient }) => {
     return createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   });
+
 async function adminLogin() {
   const client = await supabaseClientPromise;
+
   const { error } = await client.auth.signInWithPassword({
     email: document.getElementById("adminEmail").value,
     password: document.getElementById("adminPassword").value
@@ -522,7 +520,7 @@ async function loadTeamsForEntry() {
 async function saveMatch() {
   const client = await supabaseClientPromise;
 
-    const match = {
+  const match = {
     match_date: document.getElementById("matchDate").value,
     home_team: document.getElementById("homeTeam").value,
     away_team: document.getElementById("awayTeam").value,
@@ -531,8 +529,14 @@ async function saveMatch() {
     competition_type: document.getElementById("competitionType").value,
     cup_stage: document.getElementById("cupStage").value || null,
     decided_by: document.getElementById("decidedBy").value,
-    home_pk_score: document.getElementById("homePkScore").value === "" ? null : Number(document.getElementById("homePkScore").value),
-    away_pk_score: document.getElementById("awayPkScore").value === "" ? null : Number(document.getElementById("awayPkScore").value)
+    home_pk_score:
+      document.getElementById("homePkScore").value === ""
+        ? null
+        : Number(document.getElementById("homePkScore").value),
+    away_pk_score:
+      document.getElementById("awayPkScore").value === ""
+        ? null
+        : Number(document.getElementById("awayPkScore").value)
   };
 
   if (!match.match_date || !match.home_team || !match.away_team ||
@@ -546,7 +550,8 @@ async function saveMatch() {
     alert("同じチーム同士は選べないよ");
     return;
   }
-    if (match.decided_by === "penalty") {
+
+  if (match.decided_by === "penalty") {
     if (match.competition_type !== "cup") {
       alert("PK戦はカップ戦でのみ選択できます");
       return;
@@ -577,6 +582,8 @@ async function saveMatch() {
 
   alert("試合結果を保存したよ！");
 }
+
+loadData();
 </script>
 </body>
 </html>
