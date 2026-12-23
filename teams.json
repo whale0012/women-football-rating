@@ -60,6 +60,7 @@
     {"id":"renofa_yamaguchi","name":"レノファ山口FCレディース","aliases":[],"firstSeason":2026,"elo":null},
     {"id":"kagoshima_asahina","name":"鹿児島鴨池フットボールクラブアサヒナ","aliases":["ジュ ブリーレ鹿児島"],"firstSeason":2008,"elo":null},
     {"id":"japan_sc_college","name":"JAPANサッカーカレッジレディース","aliases":["JSCL"],"firstSeason":2012,"elo":null},
+    {"id":"bunnys_gunma","name":"バニーズ群馬FCホワイトスター","aliases":["バニーズ群馬","群馬FCホワイトスター"],"firstSeason":2021,"elo":null},
     {"id":"ehime_fc_ladies","name":"愛媛FCレディース","aliases":["愛媛L"],"firstSeason":2012,"elo":null}
   ],
   "leagues": ["WEリーグ","なでしこリーグ1部","なでしこリーグ2部","L・リーグ"],
