@@ -222,6 +222,106 @@ document.getElementById("searchResult").textContent=
 render();
 
 let teamData = [];
+let calculatedRatings = {};
+function calculateElo() {
+  const ratings = {};
+  const initialized = new Set();
+
+  const K = 32;
+  const HOME_ADVANTAGE = 30;
+
+  const sortedMatches = [...matchData].sort((a, b) => {
+    const dateCompare = a.match_date.localeCompare(b.match_date);
+    return dateCompare || a.id - b.id;
+  });
+
+  function getLeague(teamId, year) {
+    const participation = participationData.find(p =>
+      p.teamId === teamId && p.season === year
+    );
+    return participation ? participation.league : null;
+  }
+
+  function initializeTeam(teamId, year) {
+    if (initialized.has(teamId)) return;
+
+    const league = getLeague(teamId, year);
+
+    const existingRatings = participationData
+      .filter(p => p.season === year && p.league === league)
+      .map(p => ratings[p.teamId])
+      .filter(r => r !== undefined);
+
+    ratings[teamId] = existingRatings.length
+      ? existingRatings.reduce((sum, rating) => sum + rating, 0) / existingRatings.length
+      : 1500;
+
+    initialized.add(teamId);
+  }
+
+  for (const match of sortedMatches) {
+    const year = Number(match.match_date.slice(0, 4));
+
+    const homeLeague = getLeague(match.home_team, year);
+    const awayLeague = getLeague(match.away_team, year);
+
+    initializeTeam(match.home_team, year);
+    initializeTeam(match.away_team, year);
+
+    const homeRating = ratings[match.home_team];
+    const awayRating = ratings[match.away_team];
+
+    const expectedHome =
+      1 / (1 + Math.pow(10, (awayRating - (homeRating + HOME_ADVANTAGE)) / 400));
+
+    const expectedAway = 1 - expectedHome;
+
+    let actualHome;
+    let actualAway;
+
+    if (match.decided_by === "penalty") {
+      actualHome = match.home_pk_score > match.away_pk_score ? 0.75 : 0.25;
+      actualAway = 1 - actualHome;
+    } else if (match.home_score > match.away_score) {
+      actualHome = 1;
+      actualAway = 0;
+    } else if (match.home_score < match.away_score) {
+      actualHome = 0;
+      actualAway = 1;
+    } else {
+      actualHome = 0.5;
+      actualAway = 0.5;
+    }
+
+    const goalDifference = Math.abs(match.home_score - match.away_score);
+
+    let goalMultiplier = 1;
+
+    if (goalDifference === 2) goalMultiplier = 1.15;
+    if (goalDifference === 3) goalMultiplier = 1.25;
+    if (goalDifference === 4) goalMultiplier = 1.30;
+    if (goalDifference >= 5) goalMultiplier = 1.35;
+
+    let cupMultiplier = 1;
+
+    if (match.competition_type === "cup") {
+      if (match.cup_stage === "semifinal") cupMultiplier = 1.25;
+      if (match.cup_stage === "final") cupMultiplier = 1.5;
+    }
+
+    if (match.decided_by === "penalty") {
+      goalMultiplier = 1;
+    }
+
+    const change =
+      K * goalMultiplier * cupMultiplier * (actualHome - expectedHome);
+
+    ratings[match.home_team] += change;
+    ratings[match.away_team] -= change;
+  }
+
+  calculatedRatings = ratings;
+}
 let matchData = [];
 let participationData = [];
 let teamNameData = [];
@@ -263,6 +363,7 @@ async function loadData() {
 }
 
 render = function() {
+  calculateElo();
   const selectedYear = Number(document.getElementById("year").value);
 
 const list = teamData.filter(team =>
