@@ -374,7 +374,10 @@ const list = teamData.filter(team =>
   )
 );
 
-  list.sort((a,b) => (b.elo || 1500) - (a.elo || 1500));
+  list.sort((a,b) =>
+  (calculatedRatings[b.id] ?? 1500) -
+  (calculatedRatings[a.id] ?? 1500)
+);
 
     document.getElementById("ranking").innerHTML =
     list.map((team,index) => {
@@ -395,7 +398,7 @@ const list = teamData.filter(team =>
           <td>${index + 1}</td>
           <td>${historicalName ? historicalName.name : team.name}</td>
           <td>${participation ? participation.league : ""}</td>
-          <td class="num">${team.elo || 1500}</td>
+          <td class="num">${Math.round(calculatedRatings[team.id] ?? 1500)}</td>
         </tr>
       `;
     }).join("");
