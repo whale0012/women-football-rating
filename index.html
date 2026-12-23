@@ -382,7 +382,7 @@ function calculateElo() {
     }
   }
 
-  if (currentYear !== null) {
+   if (currentYear !== null && currentYear < new Date().getFullYear()) {
     normalizeYear(playedTeams);
   }
 
