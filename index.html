@@ -214,6 +214,13 @@ const list = teamData.filter(team =>
 };
 
 loadData();
+const SUPABASE_URL = "https://eargfybalkxfrdhmlkqu.supabase.co/rest/v1/";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ajZ3JRGVWvmMpG4QmX7IJw_br7N-XRP";
+
+const supabaseClientPromise = import("https://esm.sh/@supabase/supabase-js@2")
+  .then(({ createClient }) => {
+    return createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  });
 </script>
 </body>
 </html>
