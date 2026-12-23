@@ -163,6 +163,40 @@ th{color:#66758a}
       <label>アウェイ得点</label>
       <input type="number" id="awayScore" min="0">
     </div>
+        <div class="stat">
+      <label>試合の種類</label>
+      <select id="competitionType">
+        <option value="league">リーグ戦</option>
+        <option value="cup">カップ戦・皇后杯</option>
+      </select>
+    </div>
+
+    <div class="stat">
+      <label>大会段階</label>
+      <select id="cupStage">
+        <option value="">通常・1回戦〜準々決勝</option>
+        <option value="semifinal">準決勝</option>
+        <option value="final">決勝</option>
+      </select>
+    </div>
+
+    <div class="stat">
+      <label>決着方法</label>
+      <select id="decidedBy">
+        <option value="regular">通常の勝敗・引き分け</option>
+        <option value="penalty">PK戦</option>
+      </select>
+    </div>
+
+    <div class="stat">
+      <label>ホームPK得点</label>
+      <input type="number" id="homePkScore" min="0">
+    </div>
+
+    <div class="stat">
+      <label>アウェイPK得点</label>
+      <input type="number" id="awayPkScore" min="0">
+    </div>
 
     <button onclick="saveMatch()">試合結果を保存</button>
     <button onclick="adminLogout()">ログアウト</button>
