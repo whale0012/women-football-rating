@@ -287,19 +287,6 @@ function calculateElo() {
       (sum, teamId) => sum + ratings[teamId], 0
     ) / teams.length;
 
-    const result = document.getElementById("normalizationResult");
-
-    if (result) {
-      result.innerHTML += `
-        <div class="stat">
-          <strong>${year}年の年末補正</strong><br>
-          対象チーム数：${teams.length}<br>
-          補正前平均：${beforeAverage.toFixed(2)}<br>
-          補正値：${adjustment.toFixed(2)}<br>
-          補正後平均：${afterAverage.toFixed(2)}
-        </div>
-      `;
-    }
   }
 
   const years = [...new Set([
