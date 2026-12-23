@@ -50,9 +50,8 @@ th{color:#66758a}
 <option value="latest">最新</option>
 <option value="year">年単位</option>
 <option value="month">月単位</option>
-<option value="season">シーズン単位</option>
 </select>
-<select id="month" onchange="render()">
+<select id="month" onchange="render()" style="display:none;">
   <option value="1">1月</option>
   <option value="2">2月</option>
   <option value="3">3月</option>
@@ -457,6 +456,8 @@ function render() {
 
   const selectedYear = Number(document.getElementById("year").value);
   const selectedPeriod = document.getElementById("period").value;
+    document.getElementById("month").style.display =
+    selectedPeriod === "month" ? "inline-block" : "none";
 
     const selectedMonth = Number(document.getElementById("month").value);
 
