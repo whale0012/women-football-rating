@@ -225,6 +225,7 @@ render();
 let teamData = [];
 let calculatedRatings = {};
 function calculateElo() {
+  document.getElementById("normalizationResult").innerHTML = "";
   const ratings = {};
   const initialized = new Set();
 
