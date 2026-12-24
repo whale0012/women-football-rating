@@ -344,7 +344,6 @@
     {"teamId":"nittai","season":2012,"league":"チャレンジリーグ"},
     {"teamId":"jfa_academy","season":2012,"league":"チャレンジリーグ"},
     {"teamId":"tokiwagi","season":2012,"league":"チャレンジリーグ"},
-    {"teamId":"ehime","season":2012,"league":"チャレンジリーグ"},
     {"teamId":"shizuoka_bonita","season":2012,"league":"チャレンジリーグ"},
     {"teamId":"kagoshima_asahina","season":2012,"league":"チャレンジリーグ"},
     {"teamId":"asahi","season":2012,"league":"チャレンジリーグ"},
@@ -368,7 +367,6 @@
     {"teamId":"nittai","season":2013,"league":"チャレンジリーグ"},
     {"teamId":"jfa_academy","season":2013,"league":"チャレンジリーグ"},
     {"teamId":"tokiwagi","season":2013,"league":"チャレンジリーグ"},
-    {"teamId":"ehime","season":2013,"league":"チャレンジリーグ"},
     {"teamId":"shizuoka_bonita","season":2013,"league":"チャレンジリーグ"},
     {"teamId":"kagoshima_asahina","season":2013,"league":"チャレンジリーグ"},
     {"teamId":"asahi","season":2013,"league":"チャレンジリーグ"},
@@ -404,7 +402,6 @@
     {"teamId":"cerezo","season":2014,"league":"チャレンジリーグ"},
     {"teamId":"harima","season":2014,"league":"チャレンジリーグ"},
     {"teamId":"ange_violet","season":2014,"league":"チャレンジリーグ"},
-    {"teamId":"ehime","season":2014,"league":"チャレンジリーグ"},
     {"teamId":"fukuoka_anclas","season":2014,"league":"チャレンジリーグ"},
 
     {"teamId":"urawa_reinas","season":2015,"league":"なでしこリーグ1部"},
@@ -424,7 +421,6 @@
     {"teamId":"ohara_jasra","season":2015,"league":"なでしこリーグ2部"},
     {"teamId":"harima","season":2015,"league":"なでしこリーグ2部"},
     {"teamId":"sfida_setagaya","season":2015,"league":"なでしこリーグ2部"},
-    {"teamId":"ehime","season":2015,"league":"なでしこリーグ2部"},
     {"teamId":"ange_violet","season":2015,"league":"なでしこリーグ2部"},
     {"teamId":"japan_sc_college","season":2015,"league":"なでしこリーグ2部"},
     {"teamId":"fukuoka_anclas","season":2015,"league":"なでしこリーグ2部"},
@@ -463,7 +459,6 @@
     {"teamId":"harima","season":2016,"league":"なでしこリーグ2部"},
     {"teamId":"kibi_charme","season":2016,"league":"なでしこリーグ2部"},
     {"teamId":"ange_violet","season":2016,"league":"なでしこリーグ2部"},
-    {"teamId":"ehime","season":2016,"league":"なでしこリーグ2部"},
 
     {"teamId":"norddea","season":2016,"league":"チャレンジリーグ EAST"},
     {"teamId":"tokiwagi","season":2016,"league":"チャレンジリーグ EAST"},
@@ -499,7 +494,6 @@
     {"teamId":"harima","season":2017,"league":"なでしこリーグ2部"},
     {"teamId":"okayama_yunogo","season":2017,"league":"なでしこリーグ2部"},
     {"teamId":"kibi_charme","season":2017,"league":"なでしこリーグ2部"},
-    {"teamId":"ehime","season":2017,"league":"なでしこリーグ2部"},
 
     {"teamId":"norddea","season":2017,"league":"チャレンジリーグ EAST"},
     {"teamId":"tokiwagi","season":2017,"league":"チャレンジリーグ EAST"},
@@ -535,7 +529,6 @@
     {"teamId":"asahi","season":2018,"league":"なでしこリーグ2部"},
     {"teamId":"harima","season":2018,"league":"なでしこリーグ2部"},
     {"teamId":"okayama_yunogo","season":2018,"league":"なでしこリーグ2部"},
-    {"teamId":"ehime","season":2018,"league":"なでしこリーグ2部"},
 
     {"teamId":"norddea","season":2018,"league":"チャレンジリーグ EAST"},
     {"teamId":"tokiwagi","season":2018,"league":"チャレンジリーグ EAST"},
@@ -571,7 +564,6 @@
     {"teamId":"asahi","season":2019,"league":"なでしこリーグ2部"},
     {"teamId":"cerezo","season":2019,"league":"なでしこリーグ2部"},
     {"teamId":"harima","season":2019,"league":"なでしこリーグ2部"},
-    {"teamId":"ehime","season":2019,"league":"なでしこリーグ2部"},
 
     {"teamId":"norddea","season":2019,"league":"チャレンジリーグ EAST"},
     {"teamId":"tokiwagi","season":2019,"league":"チャレンジリーグ EAST"},
@@ -596,7 +588,6 @@
     {"teamId":"kunoichi","season":2020,"league":"なでしこリーグ1部"},
     {"teamId":"cerezo","season":2020,"league":"なでしこリーグ1部"},
     {"teamId":"inac","season":2020,"league":"なでしこリーグ1部"},
-    {"teamId":"ehime","season":2020,"league":"なでしこリーグ1部"},
 
     {"teamId":"as_elfen","season":2020,"league":"なでしこリーグ2部"},
     {"teamId":"jumonji_ventus","season":2020,"league":"なでしこリーグ2部"},
@@ -646,7 +637,6 @@
     {"teamId":"cerezo","season":2021,"league":"なでしこリーグ1部"},
     {"teamId":"harima","season":2021,"league":"なでしこリーグ1部"},
     {"teamId":"ange_violet","season":2021,"league":"なでしこリーグ1部"},
-    {"teamId":"ehime","season":2021,"league":"なでしこリーグ1部"},
 
     {"teamId":"norddea","season":2021,"league":"なでしこリーグ2部"},
     {"teamId":"tsukuba","season":2021,"league":"なでしこリーグ2部"},
@@ -681,7 +671,6 @@
     {"teamId":"cerezo","season":2022,"league":"なでしこリーグ1部"},
     {"teamId":"harima","season":2022,"league":"なでしこリーグ1部"},
     {"teamId":"ange_violet","season":2022,"league":"なでしこリーグ1部"},
-    {"teamId":"ehime","season":2022,"league":"なでしこリーグ1部"},
 
     {"teamId":"norddea","season":2022,"league":"なでしこリーグ2部"},
     {"teamId":"tsukuba","season":2022,"league":"なでしこリーグ2部"},
@@ -718,7 +707,6 @@
     {"teamId":"kunoichi","season":2023,"league":"なでしこリーグ1部"},
     {"teamId":"matsushita","season":2023,"league":"なでしこリーグ1部"},
     {"teamId":"harima","season":2023,"league":"なでしこリーグ1部"},
-    {"teamId":"ehime","season":2023,"league":"なでしこリーグ1部"},
 
     {"teamId":"norddea","season":2023,"league":"なでしこリーグ2部"},
     {"teamId":"tsukuba","season":2023,"league":"なでしこリーグ2部"},
@@ -754,7 +742,6 @@
     {"teamId":"kunoichi","season":2024,"league":"なでしこリーグ1部"},
     {"teamId":"matsushita","season":2024,"league":"なでしこリーグ1部"},
     {"teamId":"harima","season":2024,"league":"なでしこリーグ1部"},
-    {"teamId":"ehime","season":2024,"league":"なでしこリーグ1部"},
     {"teamId":"viamaterras","season":2024,"league":"なでしこリーグ1部"},
 
     {"teamId":"tsukuba","season":2024,"league":"なでしこリーグ2部"},
@@ -793,7 +780,6 @@
     {"teamId":"matsushita","season":2025,"league":"なでしこリーグ1部"},
     {"teamId":"harima","season":2025,"league":"なでしこリーグ1部"},
     {"teamId":"okayama_yunogo","season":2025,"league":"なでしこリーグ1部"},
-    {"teamId":"ehime","season":2025,"league":"なでしこリーグ1部"},
     {"teamId":"viamaterras","season":2025,"league":"なでしこリーグ1部"},
 
     {"teamId":"jfa_academy","season":2025,"league":"なでしこリーグ2部"},
@@ -832,7 +818,6 @@
     {"teamId":"kunoichi","season":2026,"league":"なでしこリーグ1部"},
     {"teamId":"harima","season":2026,"league":"なでしこリーグ1部"},
     {"teamId":"okayama_yunogo","season":2026,"league":"なでしこリーグ1部"},
-    {"teamId":"ehime","season":2026,"league":"なでしこリーグ1部"},
     {"teamId":"viamaterras","season":2026,"league":"なでしこリーグ1部"},
 
     {"teamId":"jfa_academy","season":2026,"league":"なでしこリーグ2部"},
