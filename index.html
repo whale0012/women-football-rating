@@ -38,12 +38,11 @@ th{color:#66758a}
 <section class="card">
 <h2>クラブランキング</h2>
 <div class="tabs">
-<button class="active" onclick="setLeague('all',this)">総合</button>
-<button onclick="setLeague('WEリーグ',this)">WEリーグ</button>
-<button onclick="setLeague('1部',this)">なでしこ1部</button>
-<button onclick="setLeague('2部',this)">なでしこ2部</button>
-<button onclick="setLeague('L・リーグ',this)">L・リーグ</button>
-<button onclick="setLeague('チャレンジリーグ',this)">チャレンジリーグ</button>
+  <button class="active" onclick="setLeague('all',this)">総合</button>
+  <button onclick="setLeague('WEリーグ',this)">WEリーグ</button>
+  <button onclick="setLeague('なでしこ1部',this)">なでしこ1部</button>
+  <button onclick="setLeague('なでしこ2部',this)">なでしこ2部</button>
+  <button onclick="setLeague('チャレンジ',this)">チャレンジ</button>
 </div>
 <div class="filters">
 <select id="period" onchange="render()">
@@ -507,7 +506,7 @@ function render() {
     participationData.some(p =>
       p.teamId === team.id &&
       Number(p.season) === selectedYear &&
-      (currentLeague === "all" || p.league === currentLeague)
+      (currentLeague === "all" || normalizeLeague(p.league, selectedYear) === currentLeague)
     )
   );
 
@@ -521,7 +520,7 @@ function render() {
       const participation = participationData.find(p =>
         p.teamId === team.id &&
         Number(p.season) === selectedYear &&
-        (currentLeague === "all" || p.league === currentLeague)
+        (currentLeague === "all" || normalizeLeague(p.league, selectedYear) === currentLeague)
       );
 
       const historicalName = teamNameData.find(n =>
