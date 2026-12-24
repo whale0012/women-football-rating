@@ -455,14 +455,14 @@ function showTeamDetail(teamId) {
           ? `${bestMonthlyRecord.rank}位（${bestMonthlyRecord.month.slice(0, 4)}年${Number(bestMonthlyRecord.month.slice(5, 7))}月・${Math.round(bestMonthlyRecord.rating)}）`
           : "記録なし"}
       </p>
-            <p>最低順位：
-        ${worstMonthlyRecord
-          ? `${worstMonthlyRecord.rank}位（${worstMonthlyRecord.month.slice(0, 4)}年${Number(worstMonthlyRecord.month.slice(5, 7))}月・${Math.round(worstMonthlyRecord.rating)}）`
-          : "記録なし"}
-      </p>
 
       <p>最低レーティング：
         ${lowestRating}
+      </p>
+      <p>最低順位：
+        ${worstMonthlyRecord
+          ? `${worstMonthlyRecord.rank}位（${worstMonthlyRecord.month.slice(0, 4)}年${Number(worstMonthlyRecord.month.slice(5, 7))}月・${Math.round(worstMonthlyRecord.rating)}）`
+          : "記録なし"}
       </p>
       <h4>年度別の総合順位</h4>
       <div id="yearlyRankChart"></div>
