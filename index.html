@@ -975,7 +975,20 @@ async function loadData() {
     matchData = matches || [];
     participationData = participationJson.participations || [];
     teamNameData = nameJson.names || [];
+        const homeSelect = document.getElementById("predictHome");
+    const awaySelect = document.getElementById("predictAway");
 
+    const options = teamData
+      .map(team => `<option value="${team.id}">${team.name}</option>`)
+      .join("");
+
+    homeSelect.innerHTML = options;
+    awaySelect.innerHTML = options;
+
+    if (awaySelect.options.length > 1) {
+      awaySelect.selectedIndex = 1;
+    }
+　　
     render();
   } catch (error) {
     console.error(error);
