@@ -126,11 +126,22 @@ th{color:#66758a}
 
 <section class="card">
 <h2>今後実装する機能</h2>
-<div class="stat">📊 年別・月別・シーズン別ランキング</div>
-<div class="stat">📈 クラブ別レーティング推移グラフ</div>
-<div class="stat">⚽ 試合結果からElo自動計算</div>
 <div class="stat">🏆 トーナメント優勝確率シミュレーション</div>
-<div class="stat">🤝 クラブ間の対戦勝率予測</div>
+<section class="card">
+  <h2>対戦勝率予測</h2>
+
+  <div class="filters">
+    <label>ホームクラブ</label>
+    <select id="predictHome"></select>
+
+    <label>アウェイクラブ</label>
+    <select id="predictAway"></select>
+  </div>
+
+  <button onclick="predictMatch()">勝率を予測</button>
+
+  <div id="predictionResult"></div>
+</section>
 </section>
 <p class="note">
 データ未登録のため、現在のランキングは空欄です。実際の試合結果に基づいてレーティングを算出します。
@@ -429,7 +440,37 @@ function showTeamDetail(teamId) {
   drawYearlyRankChart(yearlyRanks);
   drawLeagueRankChart(leagueRanks);
 }
+function predictMatch() {
+  const homeId = document.getElementById("predictHome").value;
+  const awayId = document.getElementById("predictAway").value;
 
+  const homeRating = calculatedRatings[homeId] ?? 1500;
+  const awayRating = calculatedRatings[awayId] ?? 1500;
+
+  if (!homeId || !awayId || homeId === awayId) {
+    document.getElementById("predictionResult").textContent =
+      "異なる2つのクラブを選択してください。";
+    return;
+  }
+
+  const HOME_ADVANTAGE = 30;
+
+  const homeExpected =
+    1 / (1 + Math.pow(10, (awayRating - homeRating - HOME_ADVANTAGE) / 400));
+
+  const drawProbability = 0.25 * (1 - Math.abs(homeExpected - 0.5) * 2);
+
+  const homeWin = homeExpected * (1 - drawProbability);
+  const awayWin = (1 - homeExpected) * (1 - drawProbability);
+
+  document.getElementById("predictionResult").innerHTML = `
+    <div class="stat">
+      <p>ホーム勝利：${(homeWin * 100).toFixed(1)}%</p>
+      <p>引き分け：${(drawProbability * 100).toFixed(1)}%</p>
+      <p>アウェイ勝利：${(awayWin * 100).toFixed(1)}%</p>
+    </div>
+  `;
+}
 
 function drawTeamRatingChart(history) {
   const chart = document.getElementById("teamRatingChart");
