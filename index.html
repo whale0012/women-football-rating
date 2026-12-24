@@ -540,7 +540,7 @@ function render() {
         <tr>
           <td>${index + 1}</td>
           <td>${historicalName ? historicalName.name : team.name}</td>
-          <td>${participation ? normalizeLeague(p.league, selectedYear, p.teamId) : ""}</td>
+          <td>${participation ? normalizeLeague(participation.league, selectedYear, participation.teamId) : ""}</td>
           <td class="num">${(selectedRatings[team.id] ?? 1500).toFixed(2)}</td>
         </tr>
       `;
