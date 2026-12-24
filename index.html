@@ -446,6 +446,7 @@ function predictMatch() {
 
   const homeRating = calculatedRatings[homeId] ?? 1500;
   const awayRating = calculatedRatings[awayId] ?? 1500;
+    const ratingDifference = Math.round(homeRating - awayRating);
 
   if (!homeId || !awayId || homeId === awayId) {
     document.getElementById("predictionResult").textContent =
@@ -465,6 +466,7 @@ function predictMatch() {
 
   document.getElementById("predictionResult").innerHTML = `
     <div class="stat">
+    　<p>レーティング差：${ratingDifference > 0 ? "+" : ""}${ratingDifference}</p>
       <p>ホーム勝利：${(homeWin * 100).toFixed(1)}%</p>
       <p>引き分け：${(drawProbability * 100).toFixed(1)}%</p>
       <p>アウェイ勝利：${(awayWin * 100).toFixed(1)}%</p>
