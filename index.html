@@ -348,16 +348,8 @@ function showTeamDetail(teamId) {
       <p>最低レーティング：
         ${lowestRating}
       </p>
-            <h4>年度別の総合順位</h4>
-
-      <div>
-        ${yearlyRanks.map(item => `
-          <p>
-            ${item.year}年：
-            ${item.rank}位 / ${item.total}クラブ
-          </p>
-        `).join("")}
-      </div>
+      <h4>年度別の総合順位</h4>
+      <div id="yearlyRankChart"></div>
 
       <h4>レーティング推移（年末）</h4>
       <div id="teamRatingChart"></div>
@@ -369,6 +361,7 @@ function showTeamDetail(teamId) {
 
   drawTeamRatingChart(history);
   drawMonthlyRatingChart(monthlyHistory);
+  drawYearlyRankChart(yearlyRanks);
 }
 
 
@@ -538,6 +531,92 @@ function drawMonthlyRatingChart(history) {
     </div>
     <p style="font-size:12px;color:#666">
       ※ グラフの点に触れると年月とレーティングが表示されます。
+    </p>
+  `;
+}
+function drawYearlyRankChart(history) {
+  const chart = document.getElementById("yearlyRankChart");
+
+  if (!history.length) {
+    chart.textContent = "年度別の順位データがありません。";
+    return;
+  }
+
+  const width = 700;
+  const height = 300;
+  const left = 55;
+  const right = 20;
+  const top = 20;
+  const bottom = 45;
+
+  const maxRank = Math.max(...history.map(item => item.total));
+  const rankRange = Math.max(maxRank - 1, 1);
+
+  const points = history.map((item, index) => {
+    const x = left +
+      index * (width - left - right) /
+      Math.max(history.length - 1, 1);
+
+    const y = top +
+      (item.rank - 1) / rankRange *
+      (height - top - bottom);
+
+    return {
+      x,
+      y,
+      year: item.year,
+      rank: item.rank,
+      total: item.total
+    };
+  });
+
+  const line = points.map((point, index) =>
+    `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`
+  ).join(" ");
+
+  const step = maxRank <= 10 ? 1 : 5;
+  const ticks = [];
+
+  for (let rank = 1; rank <= maxRank; rank += step) {
+    const y = top +
+      (rank - 1) / rankRange *
+      (height - top - bottom);
+
+    ticks.push(`
+      <line x1="${left}" y1="${y}" x2="${width - right}" y2="${y}"
+            stroke="#ddd"/>
+      <text x="${left - 8}" y="${y + 4}"
+            text-anchor="end" font-size="11">${rank}位</text>
+    `);
+  }
+
+  chart.innerHTML = `
+    <div style="overflow-x:auto">
+      <svg viewBox="0 0 ${width} ${height}"
+           style="width:100%;min-width:500px">
+        ${ticks.join("")}
+
+        <path d="${line}"
+              fill="none"
+              stroke="#2878d0"
+              stroke-width="2.5"/>
+
+        ${points.map((point, index) => `
+          <circle cx="${point.x}" cy="${point.y}" r="4"
+                  fill="#2878d0">
+            <title>${point.year}年：${point.rank}位 / ${point.total}クラブ</title>
+          </circle>
+          ${(index % 5 === 0 || index === points.length - 1) ? `
+            <text x="${point.x}" y="${height - 12}"
+                  text-anchor="middle" font-size="11">
+              ${point.year}
+            </text>
+          ` : ""}
+        `).join("")}
+      </svg>
+    </div>
+    <p style="font-size:12px;color:#666">
+      ※ 1位が上、順位が下がるほど下に表示されます。点に触れると順位が表示されます。
     </p>
   `;
 }
