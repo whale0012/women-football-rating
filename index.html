@@ -444,12 +444,28 @@ function predictMatch() {
   const homeId = document.getElementById("predictHome").value;
   const awayId = document.getElementById("predictAway").value;
 
+  if (!homeId || !awayId || homeId === awayId) {
+    document.getElementById("predictionResult").textContent =
+      "異なる2つのクラブを選択してください。";
+    return;
+  }
+
   const homeRating = calculatedRatings[homeId] ?? 1500;
   const awayRating = calculatedRatings[awayId] ?? 1500;
-    const ratingDifference = Math.round(homeRating - awayRating);
+  const ratingDifference = Math.round(homeRating - awayRating);
 
-  if (!homeId || !awayId || homeId === awayId) {
-      document.getElementById("predictionResult").innerHTML = `
+  const HOME_ADVANTAGE = 30;
+
+  const homeExpected =
+    1 / (1 + Math.pow(10, (awayRating - homeRating - HOME_ADVANTAGE) / 400));
+
+  const drawProbability =
+    0.25 * (1 - Math.abs(homeExpected - 0.5) * 2);
+
+  const homeWin = homeExpected * (1 - drawProbability);
+  const awayWin = (1 - homeExpected) * (1 - drawProbability);
+
+  document.getElementById("predictionResult").innerHTML = `
     <div class="stat">
       <p>レーティング差：${ratingDifference > 0 ? "+" : ""}${ratingDifference}</p>
 
