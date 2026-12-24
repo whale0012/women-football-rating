@@ -513,7 +513,7 @@ function render() {
     participationData.some(p =>
       p.teamId === team.id &&
       Number(p.season) === selectedYear &&
-      (currentLeague === "all" || normalizeLeague(p.league, selectedYear) === currentLeague)
+      (currentLeague === "all" || normalizeLeague(p.league, selectedYear, p.teamId) === currentLeague)
     )
   );
 
