@@ -263,11 +263,17 @@ function showTeamDetail(teamId) {
 
   if (!team) return;
 
+  const latestName = teamNameData
+    .filter(n => n.teamId === teamId)
+    .sort((a, b) => Number(b.to) - Number(a.to))[0];
+
+  const displayName = latestName ? latestName.name : team.name;
+
   const result = document.getElementById("searchResult");
 
   result.innerHTML = `
     <div style="padding:12px 0">
-      <h3>${team.name}</h3>
+      <h3>${displayName}</h3>
       <p>現在のレーティング：
         ${Math.round(calculatedRatings[teamId] ?? 1500)}
       </p>
