@@ -459,8 +459,8 @@ async function loadData() {
     render();
   } catch (error) {
     console.error(error);
-    document.getElementById("empty").textContent =
-      "データの読み込みに失敗しました。";
+      document.getElementById("empty").textContent =
+      "読み込みエラー：" + error.message;
   }
 }
 function normalizeLeague(league, year, teamId) {
