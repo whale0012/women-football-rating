@@ -277,16 +277,80 @@ function showTeamDetail(teamId) {
 
   const displayName = latestName ? latestName.name : team.name;
 
+  const history = Object.keys(ratingSnapshots)
+    .map(year => ({
+      year: Number(year),
+      rating: ratingSnapshots[year][teamId]
+    }))
+    .filter(item => item.rating !== undefined)
+    .sort((a, b) => a.year - b.year);
+
   const result = document.getElementById("searchResult");
 
   result.innerHTML = `
     <div style="padding:12px 0">
       <h3>${displayName}</h3>
+
       <p>現在のレーティング：
         ${Math.round(calculatedRatings[teamId] ?? 1500)}
       </p>
+
+      <h4>レーティング推移（年末）</h4>
+
       <div id="teamRatingChart"></div>
     </div>
+  `;
+
+  drawTeamRatingChart(history);
+}
+}
+function drawTeamRatingChart(history) {
+  const chart = document.getElementById("teamRatingChart");
+
+  if (!history.length) {
+    chart.textContent = "レーティング履歴がありません。";
+    return;
+  }
+
+  const width = 320;
+  const height = 220;
+  const padding = 35;
+
+  const values = history.map(item => item.rating);
+  const min = Math.min(...values) - 50;
+  const max = Math.max(...values) + 50;
+
+  const points = history.map((item, index) => {
+    const x = padding +
+      index * (width - padding * 2) /
+      Math.max(history.length - 1, 1);
+
+    const y = height - padding -
+      (item.rating - min) /
+      (max - min) * (height - padding * 2);
+
+    return { x, y, year: item.year, rating: item.rating };
+  });
+
+  const line = points.map((point, index) =>
+    `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`
+  ).join(" ");
+
+  chart.innerHTML = `
+    <svg viewBox="0 0 ${width} ${height}"
+         style="width:100%;max-width:500px">
+      <path d="${line}"
+            fill="none"
+            stroke="#2878d0"
+            stroke-width="3"/>
+      ${points.map(point => `
+        <circle cx="${point.x}" cy="${point.y}" r="4" fill="#2878d0"/>
+        <text x="${point.x}" y="${height - 8}"
+              text-anchor="middle" font-size="10">
+          ${point.year}
+        </text>
+      `).join("")}
+    </svg>
   `;
 }
 
