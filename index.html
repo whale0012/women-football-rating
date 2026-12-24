@@ -464,7 +464,21 @@ async function loadData() {
       "データの読み込みに失敗しました。";
   }
 }
+function normalizeLeague(league, year) {
+  if (league === "WEリーグ") return "WEリーグ";
 
+  if (league === "L・リーグ") return "なでしこ1部";
+
+  if (league.includes("1部")) return "なでしこ1部";
+
+  if (league.includes("2部")) return "なでしこ2部";
+
+  if (league.includes("チャレンジ")) {
+    return Number(year) <= 2014 ? "なでしこ2部" : "チャレンジ";
+  }
+
+  return league;
+}
 function render() {
   calculateElo();
 
@@ -519,7 +533,7 @@ function render() {
         <tr>
           <td>${index + 1}</td>
           <td>${historicalName ? historicalName.name : team.name}</td>
-          <td>${participation ? participation.league : ""}</td>
+          <td>${participation ? normalizeLeague(participation.league, selectedYear) : ""}</td>
           <td class="num">${(selectedRatings[team.id] ?? 1500).toFixed(2)}</td>
         </tr>
       `;
