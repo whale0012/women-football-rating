@@ -449,27 +449,24 @@ function predictMatch() {
     const ratingDifference = Math.round(homeRating - awayRating);
 
   if (!homeId || !awayId || homeId === awayId) {
-    document.getElementById("predictionResult").textContent =
-      "異なる2つのクラブを選択してください。";
-    return;
-  }
-
-  const HOME_ADVANTAGE = 30;
-
-  const homeExpected =
-    1 / (1 + Math.pow(10, (awayRating - homeRating - HOME_ADVANTAGE) / 400));
-
-  const drawProbability = 0.25 * (1 - Math.abs(homeExpected - 0.5) * 2);
-
-  const homeWin = homeExpected * (1 - drawProbability);
-  const awayWin = (1 - homeExpected) * (1 - drawProbability);
-
-  document.getElementById("predictionResult").innerHTML = `
+      document.getElementById("predictionResult").innerHTML = `
     <div class="stat">
-    　<p>レーティング差：${ratingDifference > 0 ? "+" : ""}${ratingDifference}</p>
+      <p>レーティング差：${ratingDifference > 0 ? "+" : ""}${ratingDifference}</p>
+
       <p>ホーム勝利：${(homeWin * 100).toFixed(1)}%</p>
+      <div style="background:#e5eaf0;border-radius:8px;height:14px;overflow:hidden">
+        <div style="background:#2878c8;width:${homeWin * 100}%;height:100%"></div>
+      </div>
+
       <p>引き分け：${(drawProbability * 100).toFixed(1)}%</p>
+      <div style="background:#e5eaf0;border-radius:8px;height:14px;overflow:hidden">
+        <div style="background:#8995a5;width:${drawProbability * 100}%;height:100%"></div>
+      </div>
+
       <p>アウェイ勝利：${(awayWin * 100).toFixed(1)}%</p>
+      <div style="background:#e5eaf0;border-radius:8px;height:14px;overflow:hidden">
+        <div style="background:#d45b5b;width:${awayWin * 100}%;height:100%"></div>
+      </div>
     </div>
   `;
 }
