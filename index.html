@@ -327,6 +327,51 @@ function showTeamDetail(teamId) {
     .filter(item => item.rank !== null)
     .sort((a, b) => a.year - b.year);
 
+  
+  const leagueRanks = Object.keys(ratingSnapshots)
+    .map(year => {
+      const ratings = ratingSnapshots[year];
+
+      const teamParticipation = participationData.find(p =>
+        p.teamId === teamId &&
+        Number(p.season) === Number(year)
+      );
+
+      if (!teamParticipation) return null;
+
+      const targetLeague = normalizeLeague(
+        teamParticipation.league,
+        Number(year),
+        teamId
+      );
+
+      const leagueTeams = [...new Set(
+        participationData
+          .filter(p =>
+            Number(p.season) === Number(year) &&
+            normalizeLeague(p.league, Number(year), p.teamId) === targetLeague &&
+            ratings[p.teamId] !== undefined
+          )
+          .map(p => p.teamId)
+      )];
+
+      const ranking = leagueTeams
+        .sort((a, b) => ratings[b] - ratings[a]);
+
+      const rank = ranking.indexOf(teamId);
+
+      if (rank === -1) return null;
+
+      return {
+        year: Number(year),
+        league: targetLeague,
+        rank: rank + 1,
+        total: ranking.length
+      };
+    })
+    .filter(item => item !== null)
+    .sort((a, b) => a.year - b.year);
+
   const result = document.getElementById("searchResult");
 
   result.innerHTML = `
@@ -350,6 +395,8 @@ function showTeamDetail(teamId) {
       </p>
       <h4>年度別の総合順位</h4>
       <div id="yearlyRankChart"></div>
+      <h4>年度別のリーグ内順位</h4>
+      <div id="leagueRankChart"></div>
 
       <h4>レーティング推移（年末）</h4>
       <div id="teamRatingChart"></div>
@@ -362,6 +409,7 @@ function showTeamDetail(teamId) {
   drawTeamRatingChart(history);
   drawMonthlyRatingChart(monthlyHistory);
   drawYearlyRankChart(yearlyRanks);
+  drawLeagueRankChart(leagueRanks);
 }
 
 
@@ -620,7 +668,33 @@ function drawYearlyRankChart(history) {
     </p>
   `;
 }
+function drawLeagueRankChart(history) {
+  const chart = document.getElementById("leagueRankChart");
 
+  if (!history.length) {
+    chart.textContent = "リーグ内順位のデータがありません。";
+    return;
+  }
+
+  chart.innerHTML = `
+    <div style="overflow-x:auto">
+      <table>
+        <tr>
+          <th>年度</th>
+          <th>所属リーグ</th>
+          <th>順位</th>
+        </tr>
+        ${history.map(item => `
+          <tr>
+            <td>${item.year}年</td>
+            <td>${item.league}</td>
+            <td>${item.rank}位 / ${item.total}クラブ</td>
+          </tr>
+        `).join("")}
+      </table>
+    </div>
+  `;
+}
 function calculateElo() {
   document.getElementById("normalizationResult").innerHTML = "";
 
