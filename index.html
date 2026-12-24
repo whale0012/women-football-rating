@@ -463,7 +463,7 @@ async function loadData() {
       "データの読み込みに失敗しました。";
   }
 }
-function normalizeLeague(league, year) {
+function normalizeLeague(league, year, teamId) {
   if (league === "WEリーグ") return "WEリーグ";
 
   if (league === "L・リーグ") return "なでしこ1部";
@@ -474,6 +474,13 @@ function normalizeLeague(league, year) {
   if (league.includes("2部")) return "なでしこ2部";
 
   if (league.includes("チャレンジ")) {
+    if (
+      teamId === "japan_sc_college" &&
+      Number(year) === 2015
+    ) {
+      return "なでしこ2部";
+    }
+
     return Number(year) <= 2014 ? "なでしこ2部" : "チャレンジ";
   }
 
@@ -520,7 +527,7 @@ function render() {
       const participation = participationData.find(p =>
         p.teamId === team.id &&
         Number(p.season) === selectedYear &&
-        (currentLeague === "all" || normalizeLeague(p.league, selectedYear) === currentLeague)
+        (currentLeague === "all" || normalizeLeague(p.league, selectedYear, p.teamId) === currentLeague)
       );
 
       const historicalName = teamNameData.find(n =>
@@ -533,7 +540,7 @@ function render() {
         <tr>
           <td>${index + 1}</td>
           <td>${historicalName ? historicalName.name : team.name}</td>
-          <td>${participation ? normalizeLeague(participation.league, selectedYear) : ""}</td>
+          <td>${participation ? normalizeLeague(p.league, selectedYear, p.teamId) : ""}</td>
           <td class="num">${(selectedRatings[team.id] ?? 1500).toFixed(2)}</td>
         </tr>
       `;
