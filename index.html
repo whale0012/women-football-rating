@@ -314,6 +314,7 @@ function showTeamDetail(teamId) {
       .filter(p => Number(p.season) === latestYear)
       .map(p => p.teamId)
   )];
+    console.log("最新年度・所属クラブ一覧", latestYear, currentTeams);
 
   const currentRank = currentTeams.filter(id =>
     (calculatedRatings[id] ?? 1500) > currentRating
