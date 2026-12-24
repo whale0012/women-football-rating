@@ -493,7 +493,7 @@ function render() {
           <td>${index + 1}</td>
           <td>${historicalName ? historicalName.name : team.name}</td>
           <td>${participation ? participation.league : ""}</td>
-          <td class="num">${Math.round(selectedRatings[team.id] ?? 1500)}</td>
+          <td class="num">${(selectedRatings[team.id] ?? 1500).toFixed(2)}</td>
         </tr>
       `;
     }).join("");
