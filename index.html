@@ -248,14 +248,22 @@ function searchTeam() {
     return;
   }
 
-  result.innerHTML = matches.map(team => `
+  result.innerHTML = matches.map(team => {
+  const latestName = teamNameData
+    .filter(n => n.teamId === team.id)
+    .sort((a, b) => Number(b.to) - Number(a.to))[0];
+
+  const displayName = latestName ? latestName.name : team.name;
+
+  return `
     <div
       style="padding:10px;border-bottom:1px solid #ddd;cursor:pointer"
       onclick="showTeamDetail('${team.id}')"
     >
-      ${team.name}
+      ${displayName}
     </div>
-  `).join("");
+  `;
+}).join("");
 }
 
 function showTeamDetail(teamId) {
