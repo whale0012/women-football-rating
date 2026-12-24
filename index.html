@@ -323,13 +323,19 @@ function calculateElo() {
         initializeTeam(match.home_team);
         initializeTeam(match.away_team);
 
-        const homeRating = homeRated
+                const homeRating = homeRated
           ? ratings[match.home_team]
-          : VIRTUAL_RATING;
+          : (match.home_custom_elo !== null &&
+             match.home_custom_elo !== undefined
+              ? Number(match.home_custom_elo)
+              : VIRTUAL_RATING);
 
         const awayRating = awayRated
           ? ratings[match.away_team]
-          : VIRTUAL_RATING;
+          : (match.away_custom_elo !== null &&
+             match.away_custom_elo !== undefined
+              ? Number(match.away_custom_elo)
+              : VIRTUAL_RATING);
 
         const expectedHome =
           1 / (1 + Math.pow(
@@ -604,6 +610,15 @@ async function saveMatch() {
       document.getElementById("awayTeam").value === "__unrated__"
         ? document.getElementById("awayCustomTeam").value.trim()
         : document.getElementById("awayTeam").value,
+    home_custom_elo:
+      document.getElementById("homeTeam").value === "__unrated__"
+        ? Number(document.getElementById("homeCustomElo").value)
+        : null,
+
+    away_custom_elo:
+      document.getElementById("awayTeam").value === "__unrated__"
+        ? Number(document.getElementById("awayCustomElo").value)
+        : null,
     home_score: Number(document.getElementById("homeScore").value),
     away_score: Number(document.getElementById("awayScore").value),
     competition_type: document.getElementById("competitionType").value,
@@ -619,6 +634,15 @@ async function saveMatch() {
         : Number(document.getElementById("awayPkScore").value)
   };
 
+    if (
+    (document.getElementById("homeTeam").value === "__unrated__" &&
+      document.getElementById("homeCustomElo").value === "") ||
+    (document.getElementById("awayTeam").value === "__unrated__" &&
+      document.getElementById("awayCustomElo").value === "")
+  ) {
+    alert("未登録チームのレーティングを入力してね");
+    return;
+  }
   if (!match.match_date || !match.home_team || !match.away_team ||
       document.getElementById("homeScore").value === "" ||
       document.getElementById("awayScore").value === "") {
