@@ -322,8 +322,15 @@ function showTeamDetail(teamId) {
     .map(year => {
       const ratings = ratingSnapshots[year];
 
-      const ranking = Object.entries(ratings)
-        .filter(([id, rating]) => rating !== undefined)
+            const yearTeams = [...new Set(
+        participationData
+          .filter(p => Number(p.season) === Number(year))
+          .map(p => p.teamId)
+      )];
+
+      const ranking = yearTeams
+        .filter(id => ratings[id] !== undefined)
+        .map(id => [id, ratings[id]])
         .sort((a, b) => b[1] - a[1]);
 
       const rank = ranking.findIndex(([id]) => id === teamId);
