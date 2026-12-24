@@ -305,8 +305,18 @@ function showTeamDetail(teamId) {
   const highestRating = Math.round(Math.max(...allRatings));
   const lowestRating = Math.round(Math.min(...allRatings));
 
-  const currentRank = teamData.filter(t =>
-    (calculatedRatings[t.id] ?? 1500) > currentRating
+  const latestYear = Math.max(
+    ...participationData.map(p => Number(p.season))
+  );
+
+  const currentTeams = [...new Set(
+    participationData
+      .filter(p => Number(p.season) === latestYear)
+      .map(p => p.teamId)
+  )];
+
+  const currentRank = currentTeams.filter(id =>
+    (calculatedRatings[id] ?? 1500) > currentRating
   ).length + 1;
     const yearlyRanks = Object.keys(ratingSnapshots)
     .map(year => {
@@ -383,7 +393,7 @@ function showTeamDetail(teamId) {
       </p>
 
       <p>現在の総合順位：
-        ${currentRank}位 / ${teamData.length}クラブ
+        ${currentRank}位 / ${currentTeams.length}クラブ
       </p>
 
       <p>最高レーティング：
