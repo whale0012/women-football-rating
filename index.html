@@ -285,6 +285,14 @@ function showTeamDetail(teamId) {
     .filter(item => item.rating !== undefined)
     .sort((a, b) => a.year - b.year);
 
+  const monthlyHistory = Object.keys(monthlyRatingSnapshots)
+    .map(month => ({
+      year: month,
+      rating: monthlyRatingSnapshots[month][teamId]
+    }))
+    .filter(item => item.rating !== undefined)
+    .sort((a, b) => a.year.localeCompare(b.year));
+
   const result = document.getElementById("searchResult");
 
   result.innerHTML = `
@@ -296,12 +304,15 @@ function showTeamDetail(teamId) {
       </p>
 
       <h4>レーティング推移（年末）</h4>
-
       <div id="teamRatingChart"></div>
+
+      <h4>レーティング推移（月別）</h4>
+      <div id="monthlyRatingChart"></div>
     </div>
   `;
 
   drawTeamRatingChart(history);
+  drawMonthlyRatingChart(monthlyHistory);
 }
 function drawTeamRatingChart(history) {
   const chart = document.getElementById("teamRatingChart");
@@ -352,7 +363,57 @@ function drawTeamRatingChart(history) {
     </svg>
   `;
 }
+function drawMonthlyRatingChart(history) {
+  const chart = document.getElementById("monthlyRatingChart");
 
+  if (!history.length) {
+    chart.textContent = "月別のレーティング履歴がありません。";
+    return;
+  }
+
+  const width = 320;
+  const height = 220;
+  const padding = 35;
+
+  const values = history.map(item => item.rating);
+  const min = Math.min(...values) - 50;
+  const max = Math.max(...values) + 50;
+
+  const points = history.map((item, index) => {
+    const x = padding +
+      index * (width - padding * 2) /
+      Math.max(history.length - 1, 1);
+
+    const y = height - padding -
+      (item.rating - min) /
+      (max - min) * (height - padding * 2);
+
+    return { x, y, month: item.year, rating: item.rating };
+  });
+
+  const line = points.map((point, index) =>
+    `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`
+  ).join(" ");
+
+  chart.innerHTML = `
+    <svg viewBox="0 0 ${width} ${height}"
+         style="width:100%;max-width:500px">
+      <path d="${line}"
+            fill="none"
+            stroke="#e07828"
+            stroke-width="3"/>
+      ${points.map((point, index) => `
+        <circle cx="${point.x}" cy="${point.y}" r="3" fill="#e07828"/>
+        ${index % 12 === 0 || index === points.length - 1 ? `
+          <text x="${point.x}" y="${height - 8}"
+                text-anchor="middle" font-size="10">
+            ${point.month}
+          </text>
+        ` : ""}
+      `).join("")}
+    </svg>
+  `;
+}
 function calculateElo() {
   document.getElementById("normalizationResult").innerHTML = "";
 
