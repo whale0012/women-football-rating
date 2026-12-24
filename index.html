@@ -230,8 +230,50 @@ function setLeague(value, button) {
 }
 
 function searchTeam() {
-  document.getElementById("searchResult").textContent =
-    "クラブデータはまだ登録されていません。";
+  const keyword = document.getElementById("search").value.trim();
+  const result = document.getElementById("searchResult");
+
+  if (!keyword) {
+    result.innerHTML = "クラブ名を入力してください。";
+    return;
+  }
+
+  const matches = teamData.filter(team =>
+    team.name.includes(keyword) ||
+    (team.aliases || []).some(alias => alias.includes(keyword))
+  );
+
+  if (matches.length === 0) {
+    result.innerHTML = "該当するクラブがありません。";
+    return;
+  }
+
+  result.innerHTML = matches.map(team => `
+    <div
+      style="padding:10px;border-bottom:1px solid #ddd;cursor:pointer"
+      onclick="showTeamDetail('${team.id}')"
+    >
+      ${team.name}
+    </div>
+  `).join("");
+}
+
+function showTeamDetail(teamId) {
+  const team = teamData.find(t => t.id === teamId);
+
+  if (!team) return;
+
+  const result = document.getElementById("searchResult");
+
+  result.innerHTML = `
+    <div style="padding:12px 0">
+      <h3>${team.name}</h3>
+      <p>現在のレーティング：
+        ${Math.round(calculatedRatings[teamId] ?? 1500)}
+      </p>
+      <div id="teamRatingChart"></div>
+    </div>
+  `;
 }
 
 function calculateElo() {
