@@ -994,7 +994,15 @@ async function loadData() {
     const awaySelect = document.getElementById("predictAway");
 
     const options = teamData
-      .map(team => `<option value="${team.id}">${team.name}</option>`)
+      .map(team => {
+        const latestName = teamNameData
+          .filter(n => n.teamId === team.id)
+          .sort((a, b) => Number(b.to) - Number(a.to))[0];
+
+        const displayName = latestName ? latestName.name : team.name;
+
+        return `<option value="${team.id}">${displayName}</option>`;
+      })
       .join("");
 
     homeSelect.innerHTML = options;
