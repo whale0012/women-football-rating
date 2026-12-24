@@ -581,6 +581,8 @@ async function loadTeamsForEntry() {
     home.add(new Option(name, team.id));
     away.add(new Option(name, team.id));
   });
+    home.add(new Option("未登録チーム（1300）", "__unrated__"));
+    away.add(new Option("未登録チーム（1300）", "__unrated__"));
 
   home.value = homeSelected;
   away.value = awaySelected;
@@ -591,8 +593,15 @@ async function saveMatch() {
 
   const match = {
     match_date: document.getElementById("matchDate").value,
-    home_team: document.getElementById("homeTeam").value,
-    away_team: document.getElementById("awayTeam").value,
+    home_team:
+      document.getElementById("homeTeam").value === "__unrated__"
+        ? document.getElementById("homeCustomTeam").value.trim()
+        : document.getElementById("homeTeam").value,
+
+    away_team:
+      document.getElementById("awayTeam").value === "__unrated__"
+        ? document.getElementById("awayCustomTeam").value.trim()
+        : document.getElementById("awayTeam").value,
     home_score: Number(document.getElementById("homeScore").value),
     away_score: Number(document.getElementById("awayScore").value),
     competition_type: document.getElementById("competitionType").value,
