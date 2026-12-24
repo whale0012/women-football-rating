@@ -308,6 +308,24 @@ function showTeamDetail(teamId) {
   const currentRank = teamData.filter(t =>
     (calculatedRatings[t.id] ?? 1500) > currentRating
   ).length + 1;
+    const yearlyRanks = Object.keys(ratingSnapshots)
+    .map(year => {
+      const ratings = ratingSnapshots[year];
+
+      const ranking = Object.entries(ratings)
+        .filter(([id, rating]) => rating !== undefined)
+        .sort((a, b) => b[1] - a[1]);
+
+      const rank = ranking.findIndex(([id]) => id === teamId);
+
+      return {
+        year: Number(year),
+        rank: rank === -1 ? null : rank + 1,
+        total: ranking.length
+      };
+    })
+    .filter(item => item.rank !== null)
+    .sort((a, b) => a.year - b.year);
 
   const result = document.getElementById("searchResult");
 
@@ -330,6 +348,16 @@ function showTeamDetail(teamId) {
       <p>最低レーティング：
         ${lowestRating}
       </p>
+            <h4>年度別の総合順位</h4>
+
+      <div>
+        ${yearlyRanks.map(item => `
+          <p>
+            ${item.year}年：
+            ${item.rank}位 / ${item.total}クラブ
+          </p>
+        `).join("")}
+      </div>
 
       <h4>レーティング推移（年末）</h4>
       <div id="teamRatingChart"></div>
