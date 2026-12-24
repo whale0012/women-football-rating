@@ -373,12 +373,29 @@ function calculateElo() {
           K * goalMultiplier * cupMultiplier *
           (actualHome - expectedHome);
 
-        if (homeRated) {
-          ratings[match.home_team] += change;
-        }
+                const isHighStage =
+          match.competition_type === "cup" &&
+          (match.cup_stage === "semifinal" ||
+           match.cup_stage === "final");
 
-        if (awayRated) {
-          ratings[match.away_team] -= change;
+        if (isHighStage) {
+          if (actualHome > 0.5) {
+            if (homeRated) {
+              ratings[match.home_team] += Math.abs(change);
+            }
+          } else if (actualHome < 0.5) {
+            if (awayRated) {
+              ratings[match.away_team] += Math.abs(change);
+            }
+          }
+        } else {
+          if (homeRated) {
+            ratings[match.home_team] += change;
+          }
+
+          if (awayRated) {
+            ratings[match.away_team] -= change;
+          }
         }
       }
 
