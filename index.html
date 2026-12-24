@@ -266,6 +266,7 @@ function searchTeam() {
 }).join("");
 }
 
+
 function showTeamDetail(teamId) {
   const team = teamData.find(t => t.id === teamId);
 
@@ -276,6 +277,8 @@ function showTeamDetail(teamId) {
     .sort((a, b) => Number(b.to) - Number(a.to))[0];
 
   const displayName = latestName ? latestName.name : team.name;
+
+  const currentRating = calculatedRatings[teamId] ?? 1500;
 
   const history = Object.keys(ratingSnapshots)
     .map(year => ({
@@ -293,6 +296,19 @@ function showTeamDetail(teamId) {
     .filter(item => item.rating !== undefined)
     .sort((a, b) => a.year.localeCompare(b.year));
 
+  const allRatings = [
+    ...history.map(item => item.rating),
+    ...monthlyHistory.map(item => item.rating),
+    currentRating
+  ];
+
+  const highestRating = Math.round(Math.max(...allRatings));
+  const lowestRating = Math.round(Math.min(...allRatings));
+
+  const currentRank = teamData.filter(t =>
+    (calculatedRatings[t.id] ?? 1500) > currentRating
+  ).length + 1;
+
   const result = document.getElementById("searchResult");
 
   result.innerHTML = `
@@ -300,7 +316,19 @@ function showTeamDetail(teamId) {
       <h3>${displayName}</h3>
 
       <p>現在のレーティング：
-        ${Math.round(calculatedRatings[teamId] ?? 1500)}
+        ${Math.round(currentRating)}
+      </p>
+
+      <p>現在の総合順位：
+        ${currentRank}位 / ${teamData.length}クラブ
+      </p>
+
+      <p>最高レーティング：
+        ${highestRating}
+      </p>
+
+      <p>最低レーティング：
+        ${lowestRating}
       </p>
 
       <h4>レーティング推移（年末）</h4>
@@ -314,6 +342,7 @@ function showTeamDetail(teamId) {
   drawTeamRatingChart(history);
   drawMonthlyRatingChart(monthlyHistory);
 }
+
 
 function drawTeamRatingChart(history) {
   const chart = document.getElementById("teamRatingChart");
