@@ -326,7 +326,8 @@ function showTeamDetail(teamId) {
 
       return {
         month,
-        rank: rank === -1 ? null : rank + 1
+        rank: rank === -1 ? null : rank + 1,
+        rating: ratings[teamId]
       };
     })
     .filter(item => item.rank !== null)
@@ -451,12 +452,12 @@ function showTeamDetail(teamId) {
       </p>
             <p>最高順位：
         ${bestMonthlyRecord
-          ? `${bestMonthlyRecord.rank}位（${bestMonthlyRecord.month.slice(0, 4)}年${Number(bestMonthlyRecord.month.slice(5, 7))}月）`
+          ? `${bestMonthlyRecord.rank}位（${bestMonthlyRecord.month.slice(0, 4)}年${Number(bestMonthlyRecord.month.slice(5, 7))}月・${Math.round(bestMonthlyRecord.rating)}）`
           : "記録なし"}
       </p>
             <p>最低順位：
         ${worstMonthlyRecord
-          ? `${worstMonthlyRecord.rank}位（${worstMonthlyRecord.month.slice(0, 4)}年${Number(worstMonthlyRecord.month.slice(5, 7))}月）`
+          ? `${worstMonthlyRecord.rank}位（${worstMonthlyRecord.month.slice(0, 4)}年${Number(worstMonthlyRecord.month.slice(5, 7))}月・${Math.round(worstMonthlyRecord.rating)}）`
           : "記録なし"}
       </p>
 
