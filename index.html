@@ -219,6 +219,7 @@ th{color:#66758a}
   <label>Excelファイルから試合結果を取り込む</label>
   <input type="file" id="excelFile" accept=".xlsx,.xls,.csv">
 <button onclick="importExcelMatches()">Excelを読み込む</button>
+<div id="excelPreview" style="white-space:pre-wrap;"></div>
 </div>
 <button onclick="saveMatch()">試合結果を保存</button>
 <button onclick="adminLogout()">ログアウト</button>
@@ -1412,6 +1413,7 @@ async function importExcelMatches() {
     });
 
         document.getElementById("excelPreview").textContent = preview;
+  }
 loadData();
 </script>
 </body>
