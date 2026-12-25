@@ -1382,27 +1382,36 @@ async function importExcelMatches() {
     return team ? team.id : null;
   }
 
-    const convertedRows = rows.map(row => ({
-    ...row,
-    homeId: findTeamId(row["ホームクラブ"]),
-    awayId: findTeamId(row["アウェイクラブ"])
-  }));
+        const convertedRows = rows.map(row => ({
+      ...row,
+      homeId: findTeamId(row["ホームクラブ"]),
+      awayId: findTeamId(row["アウェイクラブ"])
+    }));
 
-  console.log(convertedRows);
+    console.log(convertedRows);
 
-  const errors = convertedRows.filter(row =>
-    !row.homeId || !row.awayId
-  );
+    const errors = convertedRows.filter(row =>
+      !row.homeId || !row.awayId
+    );
 
-  if (errors.length > 0) {
-    alert("認識できないクラブ名があるよ。コンソールを確認してね。");
-    return;
-  }
+    if (errors.length > 0) {
+      alert("認識できないクラブ名があるよ。コンソールを確認してね。");
+      return;
+    }
 
-  alert(convertedRows.length + "件のクラブ名を認識したよ！");
-  alert(rows.length + "件のデータを読み込んだよ");
-}
+    let preview = "読み込み内容を確認してね。\n\n";
 
+    convertedRows.forEach((row, index) => {
+      preview +=
+        (index + 1) + "件目\n" +
+        row["日付"] + "\n" +
+        row["ホームクラブ"] + " " +
+        row["ホーム得点"] + " - " +
+        row["アウェイ得点"] + " " +
+        row["アウェイクラブ"] + "\n\n";
+    });
+
+        document.getElementById("excelPreview").textContent = preview;
 loadData();
 </script>
 </body>
