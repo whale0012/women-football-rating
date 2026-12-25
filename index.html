@@ -860,10 +860,12 @@ function calculateElo() {
 
     const team = teamData.find(t => t.id === teamId);
 
-    ratings[teamId] =
-      team && team.elo !== null && team.elo !== undefined
-        ? Number(team.elo)
-        : 1500;
+        ratings[teamId] =
+      team && team.initialElo !== null && team.initialElo !== undefined
+        ? Number(team.initialElo)
+        : (team && team.elo !== null && team.elo !== undefined
+            ? Number(team.elo)
+            : 1500);
 
     initialized.add(teamId);
   }
