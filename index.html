@@ -215,12 +215,18 @@ th{color:#66758a}
 <label>アウェイPK得点</label>
 <input type="number" id="awayPkScore" min="0">
 </div>
+<div class="stat">
+  <label>Excelファイルから試合結果を取り込む</label>
+  <input type="file" id="excelFile" accept=".xlsx,.xls,.csv">
+<button onclick="importExcelMatches()">Excelを読み込む</button>
+</div>
 <button onclick="saveMatch()">試合結果を保存</button>
 <button onclick="adminLogout()">ログアウト</button>
 <p id="matchMessage"></p>
 </div>
 </section>
 
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 let currentLeague = "all";
 let teamData = [];
@@ -1322,6 +1328,22 @@ async function saveMatch() {
   }
 
   alert("試合結果を保存したよ！");
+}
+async function importExcelMatches() {
+  const file = document.getElementById("excelFile").files[0];
+
+  if (!file) {
+    alert("Excelファイルを選択してね");
+    return;
+  }
+
+  const data = await file.arrayBuffer();
+  const workbook = XLSX.read(data);
+  const sheet = workbook.Sheets[workbook.SheetNames[0]];
+  const rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+
+  console.log(rows);
+  alert(rows.length + "件のデータを読み込んだよ");
 }
 
 loadData();
