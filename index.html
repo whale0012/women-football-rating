@@ -1177,9 +1177,24 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ajZ3JRGVWvmMpG4QmX7IJw_br7N-XRP
 
 const supabaseClientPromise = import("https://esm.sh/@supabase/supabase-js@2")
   .then(({ createClient }) => {
-    return createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    return createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    });
   });
 
+async function checkAdminLogin() {
+  const client = await supabaseClientPromise;
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    document.getElementById("matchForm").style.display = "block";
+    loadTeamsForEntry();
+  }
+}
 async function adminLogin() {
   const client = await supabaseClientPromise;
 
@@ -1196,6 +1211,7 @@ async function adminLogin() {
   document.getElementById("matchForm").style.display = "block";
   loadTeamsForEntry();
 }
+checkAdminLogin();
 
 async function adminLogout() {
   const client = await supabaseClientPromise;
