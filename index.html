@@ -314,7 +314,21 @@ function showTeamDetail(teamId) {
   ];
 
   const highestRating = Math.round(Math.max(...allRatings));
+    const highestMonthlyRating = monthlyHistory.length
+    ? Math.max(...monthlyHistory.map(item => item.rating))
+    : null;
+
+  const highestMonthlyRecord = monthlyHistory.find(
+    item => item.rating === highestMonthlyRating
+  );
   const lowestRating = Math.round(Math.min(...allRatings));
+    const lowestMonthlyRating = monthlyHistory.length
+    ? Math.min(...monthlyHistory.map(item => item.rating))
+    : null;
+
+  const lowestMonthlyRecord = monthlyHistory.find(
+    item => item.rating === lowestMonthlyRating
+  );
     const monthlyRanks = Object.keys(monthlyRatingSnapshots)
     .map(month => {
       const ratings = monthlyRatingSnapshots[month];
@@ -448,7 +462,9 @@ function showTeamDetail(teamId) {
       </p>
 
       <p>最高レーティング：
-        ${highestRating}
+        ${highestMonthlyRecord
+          ? `${Math.round(highestMonthlyRecord.rating)}（${highestMonthlyRecord.year.slice(0, 4)}年${Number(highestMonthlyRecord.year.slice(5, 7))}月）`
+          : highestRating}
       </p>
             <p>最高順位：
         ${bestMonthlyRecord
@@ -457,7 +473,9 @@ function showTeamDetail(teamId) {
       </p>
 
       <p>最低レーティング：
-        ${lowestRating}
+        ${lowestMonthlyRecord
+          ? `${Math.round(lowestMonthlyRecord.rating)}（${lowestMonthlyRecord.year.slice(0, 4)}年${Number(lowestMonthlyRecord.year.slice(5, 7))}月）`
+          : lowestRating}
       </p>
       <p>最低順位：
         ${worstMonthlyRecord
