@@ -1388,10 +1388,19 @@ async function importExcelMatches() {
     return team ? team.id : null;
   }
 
-        const convertedRows = rows.map(row => ({
+            const convertedRows = rows.map(row => ({
       ...row,
       homeId: findTeamId(row["ホームクラブ"]),
-      awayId: findTeamId(row["アウェイクラブ"])
+      awayId: findTeamId(row["アウェイクラブ"]),
+      match_date: row["日付"],
+      home_score: Number(row["ホーム得点"]),
+      away_score: Number(row["アウェイ得点"]),
+      home_team: row["ホームクラブ"],
+      competition_type: row["大会種別"] || "league",
+      cup_stage: row["カップ戦段階"] || null,
+      decided_by: row["決着方法"] || "regular",
+      home_pk_score: row["ホームPK得点"] === "" ? null : Number(row["ホームPK得点"]),
+      away_pk_score: row["アウェイPK得点"] === "" ? null : Number(row["アウェイPK得点"])
     }));
 
     console.log(convertedRows);
@@ -1414,7 +1423,12 @@ async function importExcelMatches() {
         row["ホームクラブ"] + " " +
         row["ホーム得点"] + " - " +
         row["アウェイ得点"] + " " +
-        row["アウェイクラブ"] + "\n\n";
+　　　　　row["アウェイクラブ"] + "\n" +
+"大会：" + row["大会種別"] + "\n" +
+"カップ戦段階：" + row["カップ戦段階"] + "\n" +
+"決着方法：" + row["決着方法"] + "\n" +
+"PK：" + row["ホームPK得点"] + " - " +
+row["アウェイPK得点"] + "\n\n";
     });
 
         document.getElementById("excelPreview").textContent = preview;
