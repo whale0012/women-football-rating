@@ -1358,6 +1358,11 @@ async function importExcelMatches() {
   const workbook = XLSX.read(data);
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
   const rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+    rows.forEach(row => {
+    if (typeof row["日付"] === "number") {
+      row["日付"] = XLSX.SSF.format("yyyy-mm-dd", row["日付"]);
+    }
+  });
 
   const teamsResponse = await fetch("teams.json");
   const teamsJson = await teamsResponse.json();
