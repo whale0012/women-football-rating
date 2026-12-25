@@ -1358,7 +1358,48 @@ async function importExcelMatches() {
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
   const rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
 
-  console.log(rows);
+  const teamsResponse = await fetch("teams.json");
+  const teamsJson = await teamsResponse.json();
+
+  const teamAliases = {
+    "ベレーザ": "beleza",
+    "田崎": "tasaki",
+    "清水": "shimizu",
+    "伊賀": "kunoichi"
+  };
+    function findTeamId(name) {
+    const input = String(name).trim();
+
+    if (teamAliases[input]) {
+      return teamAliases[input];
+    }
+
+    const team = teamsJson.teams.find(t =>
+      t.name === input ||
+      (t.aliases || []).includes(input)
+    );
+
+    return team ? team.id : null;
+  }
+
+    const convertedRows = rows.map(row => ({
+    ...row,
+    homeId: findTeamId(row["ホームクラブ"]),
+    awayId: findTeamId(row["アウェイクラブ"])
+  }));
+
+  console.log(convertedRows);
+
+  const errors = convertedRows.filter(row =>
+    !row.homeId || !row.awayId
+  );
+
+  if (errors.length > 0) {
+    alert("認識できないクラブ名があるよ。コンソールを確認してね。");
+    return;
+  }
+
+  alert(convertedRows.length + "件のクラブ名を認識したよ！");
   alert(rows.length + "件のデータを読み込んだよ");
 }
 
