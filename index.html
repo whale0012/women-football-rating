@@ -1759,8 +1759,6 @@ async function importExcelMatches() {
       match_date: row["日付"],
       home_score: Number(row["ホーム得点"]),
       away_score: Number(row["アウェイ得点"]),
-      home_team: findTeamId(row["ホームクラブ"]),
-      away_team: findTeamId(row["アウェイクラブ"]),
       competition_type: row["大会種別"] || "league",
       cup_stage: row["カップ戦段階"] || null,
       decided_by: row["決着方法"] || "regular",
