@@ -556,7 +556,7 @@ function showTeamDetail(teamId) {
     stats.matches.push(m);
   });
     const opponentHtml = Object.entries(opponentStats)
-    .map(([opponentId, stats]) => {
+    .map(([opponentId, stats], index) => {
       const opponent = teamData.find(t => t.id === opponentId);
       if (!opponent) return "";
 
@@ -596,8 +596,8 @@ if (myPk != null && opponentPk != null) {
   .join("");
 
       return `
-        <tr>
-          <td>${opponent.name}</td>
+        <tr ${index >= 5 ? 'class="extra-opponent-row" style="display:none"' : ''}>
+　　　　　  <td>${opponent.name}</td>
           <td>${total}</td>
           <td>${stats.wins}</td>
           <td>${stats.pkWins}</td>
@@ -758,6 +758,20 @@ if (myPk != null && opponentPk != null) {
           </tbody>
         </table>
       </div>
+            ${Object.keys(opponentStats).length > 5 ? `
+      <div style="text-align:center;margin:12px 0">
+        <button
+          onclick="
+            const rows = document.querySelectorAll('.extra-opponent-row');
+            const opening = rows.length > 0 && rows[0].style.display === 'none';
+            rows.forEach(row => row.style.display = opening ? 'table-row' : 'none');
+            this.textContent = opening ? '▲ 閉じる' : '▼ 残りの対戦成績を見る';
+          "
+          style="padding:10px 20px;border:1px solid #dce3ec;border-radius:8px;background:#f2f5f9;color:#172b45;cursor:pointer">
+          ▼ 残りの対戦成績を見る
+        </button>
+      </div>
+      ` : ""}
       <h4>年度別の総合順位</h4>
       <div id="yearlyRankChart"></div>
       <h4>年度別のリーグ内順位</h4>
@@ -1094,15 +1108,30 @@ function drawLeagueRankChart(history) {
           <th>所属リーグ</th>
           <th>順位</th>
         </tr>
-        ${history.map(item => `
-          <tr>
+        ${history.map((item, index) => `
+          <tr ${index >= 5 ? 'class="extra-league-rank-row" style="display:none"' : ''}>
             <td>${item.year}年</td>
             <td>${item.league}</td>
             <td>${item.rank}位 / ${item.total}クラブ</td>
           </tr>
         `).join("")}
-      </table>
+            </table>
     </div>
+
+    ${history.length > 5 ? `
+      <div style="text-align:center;margin:12px 0">
+        <button
+          onclick="
+            const rows = document.querySelectorAll('.extra-league-rank-row');
+            const opening = rows.length > 0 && rows[0].style.display === 'none';
+            rows.forEach(row => row.style.display = opening ? 'table-row' : 'none');
+            this.textContent = opening ? '▲ 閉じる' : '▼ 残りの年度を見る';
+          "
+          style="padding:10px 20px;border:1px solid #dce3ec;border-radius:8px;background:#f2f5f9;color:#172b45;cursor:pointer">
+          ▼ 残りの年度を見る
+        </button>
+      </div>
+    ` : ""}
   `;
 }
 function calculateElo() {
