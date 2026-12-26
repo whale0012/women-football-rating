@@ -1752,8 +1752,10 @@ async function importExcelMatches() {
 
             const convertedRows = rows.map(row => ({
       ...row,
-      homeId: findTeamId(row["ホームクラブ"]),
-      awayId: findTeamId(row["アウェイクラブ"]),
+      home_team: findTeamId(row["ホームクラブ"]) || String(row["ホームクラブ"]).trim(),
+      away_team: findTeamId(row["アウェイクラブ"]) || String(row["アウェイクラブ"]).trim(),
+      home_custom_elo: findTeamId(row["ホームクラブ"]) ? null : (row["ホーム未登録チーム初期Elo"] === "" ? 1300 : Number(row["ホーム未登録チーム初期Elo"])),
+      away_custom_elo: findTeamId(row["アウェイクラブ"]) ? null : (row["アウェイ未登録チーム初期Elo"] === "" ? 1300 : Number(row["アウェイ未登録チーム初期Elo"])),
       match_date: row["日付"],
       home_score: Number(row["ホーム得点"]),
       away_score: Number(row["アウェイ得点"]),
@@ -1769,14 +1771,6 @@ async function importExcelMatches() {
 
     console.log(convertedRows);
 
-    const errors = convertedRows.filter(row =>
-      !row.homeId || !row.awayId
-    );
-
-    if (errors.length > 0) {
-      alert("認識できないクラブ名があるよ。コンソールを確認してね。");
-      return;
-    }
 
     let preview = "読み込み内容を確認してね。\n\n";
 
@@ -1811,8 +1805,8 @@ row["アウェイPK得点"] + "\n\n";
     match_date: row.match_date,
     home_team: row.home_team,
     away_team: row.away_team,
-    home_custom_elo: null,
-    away_custom_elo: null,
+    home_custom_elo: row.home_custom_elo,
+    away_custom_elo: row.away_custom_elo,
     home_score: row.home_score,
     away_score: row.away_score,
     competition_type: row.competition_type,
