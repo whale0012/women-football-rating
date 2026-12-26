@@ -636,8 +636,8 @@ if (myPk != null && opponentPk != null) {
             <div style="font-size:12px;color:#64748b">最高レーティング</div>
             <div style="font-size:21px;font-weight:bold">
               ${highestMonthlyRecord
-                ? Math.round(highestMonthlyRecord.rating)
-                : highestRating}
+  ? Number(highestMonthlyRecord.rating).toFixed(2)
+  : Number(highestRating).toFixed(2)}
             </div>
             <div style="font-size:12px;color:#64748b">
               ${highestMonthlyRecord
@@ -649,8 +649,8 @@ if (myPk != null && opponentPk != null) {
             <div style="font-size:12px;color:#64748b">最低レーティング</div>
             <div style="font-size:21px;font-weight:bold">
               ${lowestMonthlyRecord
-                ? Math.round(lowestMonthlyRecord.rating)
-                : lowestRating}
+  ? Number(lowestMonthlyRecord.rating).toFixed(2)
+  : Number(lowestRating).toFixed(2)}
             </div>
             <div style="font-size:12px;color:#64748b">
               ${lowestMonthlyRecord
