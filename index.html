@@ -688,47 +688,51 @@ if (myPk != null && opponentPk != null) {
         </div>
       </div>
 
-      <div style="background:white;padding:15px;border:1px solid #dce3ec;border-radius:10px;margin:12px 0">
+            <div style="background:white;padding:15px;border:1px solid #dce3ec;border-radius:10px;margin:12px 0">
         <h4 style="margin:0 0 12px">通算成績</h4>
+
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
           <div style="background:#dcfce7;padding:12px 4px;border-radius:8px">
             <div style="font-size:25px;font-weight:bold;color:#168044">${careerStats.wins}</div>
             <div style="font-size:12px">勝ち</div>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-          <div style="background:#dbeafe;padding:10px;border-radius:8px;text-align:center">
-            <div style="font-size:20px;font-weight:bold;color:#2563eb">${careerStats.pkWins}</div>
-            <div style="font-size:12px;color:#64748b">PK勝ち</div>
+          <div style="background:#fef3c7;padding:12px 4px;border-radius:8px">
+            <div style="font-size:25px;font-weight:bold;color:#b7791f">${careerStats.draws}</div>
+            <div style="font-size:12px">引き分け</div>
           </div>
-          <div style="background:#ffedd5;padding:10px;border-radius:8px;text-align:center">
-            <div style="font-size:20px;font-weight:bold;color:#c2410c">${careerStats.pkLosses}</div>
-            <div style="font-size:12px;color:#64748b">PK負け</div>
+          <div style="background:#fee2e2;padding:12px 4px;border-radius:8px">
+            <div style="font-size:25px;font-weight:bold;color:#c0392b">${careerStats.losses}</div>
+            <div style="font-size:12px">負け</div>
           </div>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-          <div style="background:#dbeafe;padding:10px;border-radius:8px">
+          <div style="background:#dbeafe;padding:10px;border-radius:8px;text-align:center">
+            <div style="font-size:24px;font-weight:bold;color:#2563eb">${careerStats.pkWins}</div>
             <div style="font-size:12px;color:#64748b">PK勝ち</div>
-            <strong style="font-size:20px;color:#2563eb">${careerStats.pkWins}</strong>
           </div>
-          <div style="background:#ffedd5;padding:10px;border-radius:8px">
+          <div style="background:#ffedd5;padding:10px;border-radius:8px;text-align:center">
+            <div style="font-size:24px;font-weight:bold;color:#c2410c">${careerStats.pkLosses}</div>
             <div style="font-size:12px;color:#64748b">PK負け</div>
-            <strong style="font-size:20px;color:#c2410c">${careerStats.pkLosses}</strong>
           </div>
         </div>
 
-        <div style="margin-top:12px">
-          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e5e7eb">
-            <span>総試合数</span><strong>${careerTotal}</strong>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+          <div style="background:#f1f3f5;padding:12px 6px;border-radius:8px;text-align:center">
+            <div style="font-size:24px;font-weight:bold">${careerTotal}</div>
+            <div style="font-size:12px;color:#64748b">総試合数</div>
           </div>
-          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e5e7eb">
-            <span>得点・失点</span><strong>${careerStats.goalsFor} - ${careerStats.goalsAgainst}</strong>
+          <div style="background:#f1f3f5;padding:12px 6px;border-radius:8px;text-align:center">
+            <div style="font-size:22px;font-weight:bold">${careerStats.goalsFor} - ${careerStats.goalsAgainst}</div>
+            <div style="font-size:12px;color:#64748b">得点 - 失点</div>
           </div>
-          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e5e7eb">
-            <span>得失点差</span><strong>${goalDifference > 0 ? "+" : ""}${goalDifference}</strong>
+          <div style="background:#f1f3f5;padding:12px 6px;border-radius:8px;text-align:center">
+            <div style="font-size:24px;font-weight:bold">${goalDifference > 0 ? "+" : ""}${goalDifference}</div>
+            <div style="font-size:12px;color:#64748b">得失点差</div>
           </div>
-          <div style="display:flex;justify-content:space-between;padding:7px 0">
-            <span>勝率</span><strong>${careerWinRate}%</strong>
+          <div style="background:#f1f3f5;padding:12px 6px;border-radius:8px;text-align:center">
+            <div style="font-size:24px;font-weight:bold">${careerWinRate}%</div>
+            <div style="font-size:12px;color:#64748b">勝率</div>
           </div>
         </div>
       </div>
