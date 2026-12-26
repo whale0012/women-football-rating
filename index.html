@@ -1272,10 +1272,8 @@ function calculateElo() {
 
         let cupMultiplier = 1;
 
-        if (match.competition_type === "cup") {
-          if (match.cup_stage === "semifinal") cupMultiplier = 1.25;
-          if (match.cup_stage === "final") cupMultiplier = 1.5;
-        }
+if (match.cup_stage === "semifinal") cupMultiplier = 1.25;
+if (match.cup_stage === "final") cupMultiplier = 1.5;
 
         if (match.decided_by === "penalty") {
           goalMultiplier = 1;
@@ -1285,10 +1283,9 @@ function calculateElo() {
           K * goalMultiplier * cupMultiplier *
           (actualHome - expectedHome);
 
-                const isHighStage =
-          match.competition_type === "cup" &&
-          (match.cup_stage === "semifinal" ||
-           match.cup_stage === "final");
+          const isHighStage =
+  match.cup_stage === "semifinal" ||
+  match.cup_stage === "final";
 
         if (isHighStage) {
           if (actualHome > 0.5) {
