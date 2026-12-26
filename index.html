@@ -451,6 +451,86 @@ function showTeamDetail(teamId) {
     .filter(item => item !== null)
     .sort((a, b) => a.year - b.year);
 
+    const headToHead = matchData.filter(m =>
+    (m.home_team === teamId || m.away_team === teamId) &&
+    teamData.some(t =>
+      t.id === (m.home_team === teamId ? m.away_team : m.home_team)
+    )
+  );
+
+  const opponentStats = {};
+
+  headToHead.forEach(m => {
+    const opponentId =
+      m.home_team === teamId ? m.away_team : m.home_team;
+
+    if (!opponentStats[opponentId]) {
+      opponentStats[opponentId] = {
+        wins: 0,
+        pkWins: 0,
+        draws: 0,
+        pkLosses: 0,
+        losses: 0,
+        goalsFor: 0,
+        goalsAgainst: 0,
+        matches: []
+      };
+    }
+
+    const stats = opponentStats[opponentId];
+
+    const isHome = m.home_team === teamId;
+    const myScore = Number(isHome ? m.home_score : m.away_score);
+    const opponentScore = Number(isHome ? m.away_score : m.home_score);
+
+    stats.goalsFor += myScore;
+    stats.goalsAgainst += opponentScore;
+
+        const myPkScore = isHome
+      ? m.home_pk_score
+      : m.away_pk_score;
+
+    const opponentPkScore = isHome
+      ? m.away_pk_score
+      : m.home_pk_score;
+
+    if (myPkScore != null && opponentPkScore != null) {
+      if (Number(myPkScore) > Number(opponentPkScore)) {
+        stats.pkWins++;
+      } else {
+        stats.pkLosses++;
+      }
+    } else {
+      if (myScore > opponentScore) stats.wins++;
+      else if (myScore === opponentScore) stats.draws++;
+      else stats.losses++;
+    }
+
+    stats.matches.push(m);
+  });
+    const opponentHtml = Object.entries(opponentStats)
+    .map(([opponentId, stats]) => {
+      const opponent = teamData.find(t => t.id === opponentId);
+      if (!opponent) return "";
+
+      const total =
+  stats.wins + stats.pkWins + stats.draws +
+  stats.pkLosses + stats.losses;
+
+      return `
+        <tr>
+          <td>${opponent.name}</td>
+          <td>${total}</td>
+          <td>${stats.wins}</td>
+          <td>${stats.pkWins}</td>
+          <td>${stats.draws}</td>
+          <td>${stats.pkLosses}</td>
+          <td>${stats.losses}</td>
+          <td>${stats.goalsFor}-${stats.goalsAgainst}</td>
+        </tr>
+      `;
+    })
+    .join("");
   const result = document.getElementById("searchResult");
 
   result.innerHTML = `
@@ -486,6 +566,26 @@ function showTeamDetail(teamId) {
           ? `${worstMonthlyRecord.rank}位（${worstMonthlyRecord.month.slice(0, 4)}年${Number(worstMonthlyRecord.month.slice(5, 7))}月・${Math.round(worstMonthlyRecord.rating)}）`
           : "記録なし"}
       </p>
+            <h4>クラブ別の対戦成績</h4>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>対戦クラブ</th>
+              <th>試合</th>
+              <th>勝</th>
+              <th>PK勝</th>
+              <th>分</th>
+              <th>PK負</th>
+              <th>敗</th>
+              <th>得点-失点</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${opponentHtml || '<tr><td colspan="6">対戦データなし</td></tr>'}
+          </tbody>
+        </table>
+      </div>
       <h4>年度別の総合順位</h4>
       <div id="yearlyRankChart"></div>
       <h4>年度別のリーグ内順位</h4>
