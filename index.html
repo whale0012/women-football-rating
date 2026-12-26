@@ -458,7 +458,53 @@ function showTeamDetail(teamId) {
       t.id === (m.home_team === teamId ? m.away_team : m.home_team)
     )
   );
+  const careerMatches = matchData.filter(m =>
+    m.home_team === teamId || m.away_team === teamId
+  );
 
+  const careerStats = {
+    wins: 0,
+    pkWins: 0,
+    draws: 0,
+    pkLosses: 0,
+    losses: 0,
+    goalsFor: 0,
+    goalsAgainst: 0
+  };
+
+  careerMatches.forEach(m => {
+    const isHome = m.home_team === teamId;
+
+    const myScore = Number(isHome ? m.home_score : m.away_score);
+    const opponentScore = Number(isHome ? m.away_score : m.home_score);
+
+    const myPk = isHome ? m.home_pk_score : m.away_pk_score;
+    const opponentPk = isHome ? m.away_pk_score : m.home_pk_score;
+
+    careerStats.goalsFor += myScore;
+    careerStats.goalsAgainst += opponentScore;
+
+    if (myPk != null && opponentPk != null) {
+      if (Number(myPk) > Number(opponentPk)) {
+        careerStats.pkWins++;
+      } else {
+        careerStats.pkLosses++;
+      }
+    } else {
+      if (myScore > opponentScore) careerStats.wins++;
+      else if (myScore === opponentScore) careerStats.draws++;
+      else careerStats.losses++;
+    }
+  });
+
+  const careerTotal = careerMatches.length;
+
+  const careerWinRate = careerTotal
+    ? ((careerStats.wins + careerStats.pkWins) / careerTotal * 100).toFixed(1)
+    : "0.0";
+
+  const goalDifference =
+    careerStats.goalsFor - careerStats.goalsAgainst;
   const opponentStats = {};
 
   headToHead.forEach(m => {
@@ -571,35 +617,35 @@ if (myPk != null && opponentPk != null) {
     <div style="padding:12px 0">
       <h3>${displayName}</h3>
 
-      <p>現在のレーティング：
-        ${Math.round(currentRating)}
-      </p>
+            <div style="padding:12px;background:#f2f5f9;border-radius:8px;margin:12px 0">
+        <h4>現在のレーティング・順位</h4>
+        <p>現在のレーティング：${Math.round(currentRating)}</p>
+        <p>現在の総合順位：${currentRank}位 / ${currentTeams.length}クラブ</p>
 
-      <p>現在の総合順位：
-        ${currentRank}位 / ${currentTeams.length}クラブ
-      </p>
+        <h4>レーティング記録</h4>
+        <p>最高レーティング：${highestMonthlyRecord
+          ? `${Math.round(highestMonthlyRecord.rating)}（${highestMonthlyRecord.year.slice(0, 4)}/${highestMonthlyRecord.year.slice(5, 7)}）`
+          : highestRating}</p>
+        <p>最低レーティング：${lowestMonthlyRecord
+          ? `${Math.round(lowestMonthlyRecord.rating)}（${lowestMonthlyRecord.year.slice(0, 4)}/${lowestMonthlyRecord.year.slice(5, 7)}）`
+          : lowestRating}</p>
 
-      <p>最高レーティング：
-        ${highestMonthlyRecord
-          ? `${Math.round(highestMonthlyRecord.rating)}（${highestMonthlyRecord.year.slice(0, 4)}年${Number(highestMonthlyRecord.year.slice(5, 7))}月）`
-          : highestRating}
-      </p>
-            <p>最高順位：
-        ${bestMonthlyRecord
-          ? `${bestMonthlyRecord.rank}位（${bestMonthlyRecord.month.slice(0, 4)}年${Number(bestMonthlyRecord.month.slice(5, 7))}月・${Math.round(bestMonthlyRecord.rating)}）`
-          : "記録なし"}
-      </p>
+        <h4>順位記録</h4>
+        <p>歴代最高順位：${bestMonthlyRecord
+          ? `${bestMonthlyRecord.rank}位（${bestMonthlyRecord.month.slice(0, 4)}年${Number(bestMonthlyRecord.month.slice(5, 7))}月）`
+          : "記録なし"}</p>
+        <p>歴代最低順位：${worstMonthlyRecord
+          ? `${worstMonthlyRecord.rank}位（${worstMonthlyRecord.month.slice(0, 4)}年${Number(worstMonthlyRecord.month.slice(5, 7))}月）`
+          : "記録なし"}</p>
 
-      <p>最低レーティング：
-        ${lowestMonthlyRecord
-          ? `${Math.round(lowestMonthlyRecord.rating)}（${lowestMonthlyRecord.year.slice(0, 4)}年${Number(lowestMonthlyRecord.year.slice(5, 7))}月）`
-          : lowestRating}
-      </p>
-      <p>最低順位：
-        ${worstMonthlyRecord
-          ? `${worstMonthlyRecord.rank}位（${worstMonthlyRecord.month.slice(0, 4)}年${Number(worstMonthlyRecord.month.slice(5, 7))}月・${Math.round(worstMonthlyRecord.rating)}）`
-          : "記録なし"}
-      </p>
+        <h4>通算成績</h4>
+        <p>通常勝ち：${careerStats.wins}　引き分け：${careerStats.draws}　通常負け：${careerStats.losses}</p>
+        <p>PK勝ち：${careerStats.pkWins}　PK負け：${careerStats.pkLosses}</p>
+        <p>総試合数：${careerTotal}</p>
+        <p>得点：${careerStats.goalsFor}　失点：${careerStats.goalsAgainst}</p>
+        <p>得失点差：${goalDifference > 0 ? "+" : ""}${goalDifference}</p>
+        <p>勝率：${careerWinRate}%</p>
+      </div>
             <h4>クラブ別の対戦成績</h4>
       <div style="overflow-x:auto">
         <table>
