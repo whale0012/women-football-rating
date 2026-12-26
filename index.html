@@ -615,7 +615,9 @@ if (myPk != null && opponentPk != null) {
 
   result.innerHTML = `
   <div style="padding:12px 0">
-<h3>${displayName}</h3>
+<h3 style="font-size:24px;font-weight:bold;margin:8px 0 16px">
+  ${displayName}
+</h3>
           <div style="background:#142b4a;color:white;padding:18px;border-radius:12px;margin:12px 0">
         <div style="font-size:13px;opacity:0.8">現在のレーティング</div>
         <div style="font-size:32px;font-weight:bold;margin:5px 0">
@@ -689,27 +691,27 @@ if (myPk != null && opponentPk != null) {
       <div style="background:white;padding:15px;border:1px solid #dce3ec;border-radius:10px;margin:12px 0">
         <h4 style="margin:0 0 12px">通算成績</h4>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
-          <div style="background:#e8f5ec;padding:12px 4px;border-radius:8px">
+          <div style="background:#dcfce7;padding:12px 4px;border-radius:8px">
             <div style="font-size:25px;font-weight:bold;color:#168044">${careerStats.wins}</div>
             <div style="font-size:12px">勝ち</div>
           </div>
-          <div style="background:#f1f3f5;padding:12px 4px;border-radius:8px">
-            <div style="font-size:25px;font-weight:bold">${careerStats.draws}</div>
+          <div style="background:#fef3c7;padding:12px 4px;border-radius:8px">
+            <div style="font-size:25px;font-weight:bold;color:#b7791f">${careerStats.draws}</div>
             <div style="font-size:12px">引き分け</div>
           </div>
-          <div style="background:#fcebea;padding:12px 4px;border-radius:8px">
+          <div style="background:#fee2e2;padding:12px 4px;border-radius:8px">
             <div style="font-size:25px;font-weight:bold;color:#c0392b">${careerStats.losses}</div>
             <div style="font-size:12px">負け</div>
           </div>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-          <div style="background:#f2f5f9;padding:10px;border-radius:8px">
-            <div style="font-size:12px;color:#64748b">PK勝ち</div>
+          <div style="background:#dbeafe;padding:10px;border-radius:8px">
+            <div style="font-size:12px;color:#2563eb">PK勝ち</div>
             <strong style="font-size:20px">${careerStats.pkWins}</strong>
           </div>
-          <div style="background:#f2f5f9;padding:10px;border-radius:8px">
-            <div style="font-size:12px;color:#64748b">PK負け</div>
+          <div style="background:#ffedd5;padding:10px;border-radius:8px">
+            <div style="font-size:12px;color:#c2410c">PK負け</div>
             <strong style="font-size:20px">${careerStats.pkLosses}</strong>
           </div>
         </div>
