@@ -1461,7 +1461,7 @@ function render() {
         <tr>
           <td>${index + 1}</td>
           <td>
-  <a href="#" onclick="showTeamDetail('${team.id}'); return false;"
+  <a href="#" onclick="showTeamDetail('${team.id}'); document.getElementById('searchResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); return false;"
      style="color:#2563eb;text-decoration:none;font-weight:bold">
     ${historicalName ? historicalName.name : team.name}
   </a>
