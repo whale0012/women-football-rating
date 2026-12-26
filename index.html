@@ -119,7 +119,8 @@ th{color:#66758a}
 </section>
 
 <section class="card">
-<h2>クラブデータ検索</h2>
+<h2>クラブ情報・対戦成績</h2>
+<p>クラブを検索すると、現在のレーティング・歴代順位・レーティング推移・他クラブとの対戦成績を確認できます。</p>
 <input id="search" placeholder="クラブ名で検索" style="width:100%" oninput="searchTeam()">
 <div id="searchResult" class="empty">クラブデータはまだありません。</div>
 </section>
@@ -534,15 +535,15 @@ function showTeamDetail(teamId) {
 
     let label;
 
-    if (myPk != null && opponentPk != null) {
-      label = Number(myPk) > Number(opponentPk) ? "PK勝ち" : "PK負け";
-    } else if (myScore > opponentScore) {
-      label = "勝ち";
-    } else if (myScore === opponentScore) {
-      label = "引き分け";
-    } else {
-      label = "負け";
-    }
+if (myPk != null && opponentPk != null) {
+  label = Number(myPk) > Number(opponentPk) ? "□" : "■";
+} else if (myScore > opponentScore) {
+  label = "○";
+} else if (myScore === opponentScore) {
+  label = "△";
+} else {
+  label = "×";
+}
 
     return `<div>${String(m.match_date).slice(0, 10)}　${myScore}-${opponentScore}　${label}</div>`;
   })
