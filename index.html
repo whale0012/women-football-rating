@@ -516,6 +516,37 @@ function showTeamDetail(teamId) {
       const total =
   stats.wins + stats.pkWins + stats.draws +
   stats.pkLosses + stats.losses;
+      const winRate = total
+  ? ((stats.wins + stats.pkWins) / total * 100).toFixed(1)
+  : "0.0";
+      const recentHtml = [...stats.matches]
+  .sort((a, b) =>
+    String(b.match_date).localeCompare(String(a.match_date))
+  )
+  .slice(0, 5)
+  .map(m => {
+    const isHome = m.home_team === teamId;
+    const myScore = Number(isHome ? m.home_score : m.away_score);
+    const opponentScore = Number(isHome ? m.away_score : m.home_score);
+
+    const myPk = isHome ? m.home_pk_score : m.away_pk_score;
+    const opponentPk = isHome ? m.away_pk_score : m.home_pk_score;
+
+    let label;
+
+    if (myPk != null && opponentPk != null) {
+      label = Number(myPk) > Number(opponentPk) ? "PK勝ち" : "PK負け";
+    } else if (myScore > opponentScore) {
+      label = "勝ち";
+    } else if (myScore === opponentScore) {
+      label = "引き分け";
+    } else {
+      label = "負け";
+    }
+
+    return `<div>${String(m.match_date).slice(0, 10)}　${myScore}-${opponentScore}　${label}</div>`;
+  })
+  .join("");
 
       return `
         <tr>
@@ -527,6 +558,8 @@ function showTeamDetail(teamId) {
           <td>${stats.pkLosses}</td>
           <td>${stats.losses}</td>
           <td>${stats.goalsFor}-${stats.goalsAgainst}</td>
+          <td>${winRate}%</td>
+          <td>${recentHtml || "記録なし"}</td>
         </tr>
       `;
     })
@@ -579,6 +612,8 @@ function showTeamDetail(teamId) {
               <th>PK負</th>
               <th>敗</th>
               <th>得点-失点</th>
+　　　　　　　　　<th>勝率</th>
+              <th>直近5試合</th>
             </tr>
           </thead>
           <tbody>
