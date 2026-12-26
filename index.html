@@ -559,7 +559,12 @@ function showTeamDetail(teamId) {
     const opponentHtml = Object.entries(opponentStats)
     .map(([opponentId, stats], index) => {
       const opponent = teamData.find(t => t.id === opponentId);
-      if (!opponent) return "";
+if (!opponent) return "";
+
+const latestOpponentName = teamNameData
+  .filter(n => n.teamId === opponentId)
+  .sort((a, b) => Number(b.from) - Number(a.from))[0]?.name
+  || opponent.name;
 
       const total =
   stats.wins + stats.pkWins + stats.draws +
@@ -598,7 +603,7 @@ if (myPk != null && opponentPk != null) {
 
       return `
         <tr ${index >= 5 ? 'class="extra-opponent-row" style="display:none"' : ''}>
-　　　　　  <td>${opponent.name}</td>
+　　　　　  <td>${latestOpponentName}</td>
           <td>${total}</td>
           <td>${stats.wins}</td>
           <td>${stats.pkWins}</td>
