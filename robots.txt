@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://whale0012.github.io/women-football-rating/sitemap.xml
+Sitemap: https://whale0012.github.io/women-football-rating/sitemap.txt
