@@ -391,7 +391,7 @@ function renderOtherRanking() {
   body.innerHTML = visibleStats.map((s, i) => `
     <tr>
       <td>${i + 1}</td>
-      <td>${s.team.name}</td>
+      <td>${(teamNameData.filter(n => n.teamId === s.team.id).sort((a, b) => Number(b.to) - Number(a.to))[0] || s.team).name}</td>
       <td class="num">${formatValue(s[category])}</td>
     </tr>
   `).join("");
