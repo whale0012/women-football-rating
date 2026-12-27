@@ -395,7 +395,7 @@ function renderOtherRanking() {
 
   body.innerHTML = visibleStats.map((s, i) => `
     <tr>
-      <td>${i + 1}</td>
+      <td>${s.rank}位</td>
       <td>
   <a href="#" onclick="showTeamDetail('${s.team.id}'); document.getElementById('searchResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); return false;"
      style="color:#2563eb;text-decoration:none;font-weight:bold">
