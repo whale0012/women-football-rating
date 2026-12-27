@@ -110,7 +110,14 @@ th{color:#66758a}
 <div id="normalizationResult"></div>
 <table>
 <thead>
-<tr><th>順位</th><th>クラブ</th><th>リーグ</th><th class="num">Elo</th></tr>
+<tr>
+  <th>順位</th>
+  <th>クラブ</th>
+  <th>リーグ</th>
+  <th class="num">Elo</th>
+  <th class="num">レーティング増減</th>
+  <th class="num">順位変動</th>
+</tr>
 </thead>
 <tbody id="ranking"></tbody>
 </table>
@@ -1460,6 +1467,39 @@ function render() {
   } else {
     selectedRatings = ratingSnapshots[selectedYear] || {};
   }
+    let previousRatings = {};
+  let previousYearForRank = selectedYear;
+
+  if (selectedPeriod === "year") {
+    previousRatings = ratingSnapshots[selectedYear - 1] || {};
+    previousYearForRank = selectedYear - 1;
+
+  } else {
+    let targetYear;
+    let targetMonth;
+
+    if (selectedPeriod === "latest" && latestMatchDate) {
+      const latestDate = new Date(latestMatchDate);
+      targetYear = latestDate.getFullYear();
+      targetMonth = latestDate.getMonth() + 1;
+    } else {
+      targetYear = selectedYear;
+      targetMonth = selectedMonth;
+    }
+
+    let previousYear = targetYear;
+    let previousMonth = targetMonth - 1;
+
+    if (previousMonth === 0) {
+      previousYear--;
+      previousMonth = 12;
+    }
+
+    previousRatings =
+      monthlyRatingSnapshots[`${previousYear}-${previousMonth}`] || {};
+
+    previousYearForRank = previousYear;
+  }
 
   const list = teamData.filter(team =>
     participationData.some(p =>
@@ -1473,6 +1513,24 @@ function render() {
     (selectedRatings[b.id] ?? 1500) -
     (selectedRatings[a.id] ?? 1500)
   );
+    const previousTeams = teamData.filter(team =>
+    participationData.some(p =>
+      p.teamId === team.id &&
+      Number(p.season) === previousYearForRank &&
+      (currentLeague === "all" ||
+        normalizeLeague(p.league, previousYearForRank, p.teamId) === currentLeague)
+    )
+  );
+
+  previousTeams.sort((a, b) =>
+    (previousRatings[b.id] ?? 1500) -
+    (previousRatings[a.id] ?? 1500)
+  );
+
+  const previousRankMap = {};
+  previousTeams.forEach((team, index) => {
+    previousRankMap[team.id] = index + 1;
+  });
 
   document.getElementById("ranking").innerHTML =
     list.map((team, index) => {
@@ -1488,6 +1546,30 @@ function render() {
         selectedYear <= Number(n.to)
       );
 
+            const currentRating = selectedRatings[team.id] ?? 1500;
+      const previousRating = previousRatings[team.id];
+
+      const ratingChange = previousRating !== undefined
+        ? currentRating - previousRating
+        : null;
+
+      const previousRank = previousRankMap[team.id];
+
+      const rankChange = previousRank !== undefined
+        ? previousRank - (index + 1)
+        : null;
+
+      const ratingChangeText = ratingChange === null
+        ? "—"
+        : `${ratingChange > 0 ? "+" : ""}${ratingChange.toFixed(2)}`;
+
+      const rankChangeText = rankChange === null
+        ? "—"
+        : rankChange > 0
+          ? `↑${rankChange}`
+          : rankChange < 0
+            ? `↓${Math.abs(rankChange)}`
+            : "→";
       return `
         <tr>
           <td>${index + 1}</td>
@@ -1499,6 +1581,8 @@ function render() {
 </td>
           <td>${participation ? normalizeLeague(participation.league, selectedYear, participation.teamId) : ""}</td>
           <td class="num">${(selectedRatings[team.id] ?? 1500).toFixed(2)}</td>
+                    <td class="num">${ratingChangeText}</td>
+          <td class="num">${rankChangeText}</td>
         </tr>
       `;
     }).join("");
