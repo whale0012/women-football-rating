@@ -1594,7 +1594,6 @@ function normalizeLeague(league, year, teamId) {
 }
 function render() {
   calculateElo();
-    renderOtherRanking();
     const latestMatchDate = matchData
     .map(match => String(match.match_date).slice(0, 10))
     .filter(date => date)
