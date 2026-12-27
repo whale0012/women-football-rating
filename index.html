@@ -288,6 +288,14 @@ let participationData = [];
 let teamNameData = [];
 
 function setLeague(value, button) {
+  currentLeague = value;
+  document.querySelectorAll(".tabs button").forEach(b =>
+    b.classList.remove("active")
+  );
+  button.classList.add("active");
+  render();
+}
+
 function setOtherCompetition(value, button) {
   otherCompetition = value;
   otherRankingExpanded = false;
@@ -299,7 +307,8 @@ function setOtherCompetition(value, button) {
   button.classList.add("active");
   renderOtherRanking();
 }
-  function renderOtherRanking() {
+
+function renderOtherRanking() {
   const category = document.getElementById("otherRankingCategory").value;
 
   const stats = teamData.map(team => {
@@ -368,7 +377,6 @@ function setOtherCompetition(value, button) {
   });
 
   const body = document.getElementById("otherRankingBody");
-  const start = otherRankingExpanded ? 0 : 0;
   const visibleStats = otherRankingExpanded ? stats : stats.slice(0, 10);
 
   const formatValue = value => {
@@ -404,13 +412,6 @@ function setOtherCompetition(value, button) {
     };
     body.closest("table").parentElement.after(button);
   }
-}
-  currentLeague = value;
-  document.querySelectorAll(".tabs button").forEach(b =>
-    b.classList.remove("active")
-  );
-  button.classList.add("active");
-  render();
 }
 
 function searchTeam() {
