@@ -38,6 +38,7 @@ th{color:#66758a}
 <main>
 <section class="card">
 <h2>クラブランキング</h2>
+<div id="lastUpdated" style="text-align:right;font-size:12px;color:#78869a;margin-top:-10px;margin-bottom:12px;"></div>
 <div class="tabs">
   <button class="active" onclick="setLeague('all',this)">総合</button>
   <button onclick="setLeague('WEリーグ',this)">WEリーグ</button>
@@ -1429,6 +1430,16 @@ function normalizeLeague(league, year, teamId) {
 }
 function render() {
   calculateElo();
+    const latestMatchDate = matchData
+    .map(match => String(match.match_date).slice(0, 10))
+    .filter(date => date)
+    .sort()
+    .pop();
+
+  document.getElementById("lastUpdated").textContent =
+    latestMatchDate
+      ? `最終更新日：${latestMatchDate.replace(/-/g, "/")}`
+      : "最終更新日：未登録";
 
   const selectedYear = Number(document.getElementById("year").value);
   const selectedPeriod = document.getElementById("period").value;
