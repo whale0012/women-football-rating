@@ -391,7 +391,12 @@ function renderOtherRanking() {
   body.innerHTML = visibleStats.map((s, i) => `
     <tr>
       <td>${i + 1}</td>
-      <td>${(teamNameData.filter(n => n.teamId === s.team.id).sort((a, b) => Number(b.to) - Number(a.to))[0] || s.team).name}</td>
+      <td>
+  <a href="#" onclick="showTeamDetail('${s.team.id}'); document.getElementById('searchResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); return false;"
+     style="color:#2563eb;text-decoration:none;font-weight:bold">
+    ${(teamNameData.filter(n => n.teamId === s.team.id).sort((a, b) => Number(b.to) - Number(a.to))[0] || s.team).name}
+  </a>
+</td>
       <td class="num">${formatValue(s[category])}</td>
     </tr>
   `).join("");
