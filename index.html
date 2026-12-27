@@ -127,6 +127,46 @@ th{color:#66758a}
 </div>
 </section>
 
+<section class="card" id="otherRanking">
+  <h2>その他ランキング</h2>
+
+  <div class="filters" id="otherCompetitionButtons">
+    <button class="active" onclick="setOtherCompetition('all',this)">全公式戦</button>
+    <button onclick="setOtherCompetition('league',this)">リーグ戦のみ</button>
+  </div>
+
+  <div class="filters">
+    <select id="otherRankingCategory" onchange="renderOtherRanking()">
+      <option value="matches">試合数</option>
+      <option value="wins">勝利数</option>
+      <option value="draws">引き分け数</option>
+      <option value="losses">敗戦数</option>
+      <option value="winRate">勝率</option>
+      <option value="goalsFor">総得点</option>
+      <option value="goalsAgainst">総失点</option>
+      <option value="averageGoalsFor">1試合平均得点</option>
+      <option value="averageGoalsAgainst">1試合平均失点</option>
+      <option value="goalDifference">得失点差</option>
+      <option value="pkWins">PK勝利数</option>
+      <option value="pkLosses">PK敗戦数</option>
+      <option value="pkWinRate">PK勝率</option>
+    </select>
+  </div>
+
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>順位</th>
+          <th>クラブ</th>
+          <th class="num">数値</th>
+        </tr>
+      </thead>
+      <tbody id="otherRankingBody"></tbody>
+    </table>
+  </div>
+</section>
+
 <section class="card">
 <h2>クラブ情報・対戦成績</h2>
 <p>クラブを検索すると、現在のレーティング・歴代順位・レーティング推移・他クラブとの対戦成績を確認できます。</p>
@@ -237,6 +277,8 @@ th{color:#66758a}
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 let currentLeague = "all";
+let otherCompetition = "all";
+let otherRankingExpanded = false;
 let teamData = [];
 let calculatedRatings = {};
 let ratingSnapshots = {};
@@ -246,6 +288,123 @@ let participationData = [];
 let teamNameData = [];
 
 function setLeague(value, button) {
+function setOtherCompetition(value, button) {
+  otherCompetition = value;
+  otherRankingExpanded = false;
+
+  document.querySelectorAll("#otherCompetitionButtons button").forEach(b =>
+    b.classList.remove("active")
+  );
+
+  button.classList.add("active");
+  renderOtherRanking();
+}
+  function renderOtherRanking() {
+  const category = document.getElementById("otherRankingCategory").value;
+
+  const stats = teamData.map(team => {
+    const teamMatches = matchData.filter(m =>
+      (m.home_team === team.id || m.away_team === team.id) &&
+      (otherCompetition === "all" || m.competition_type === "league")
+    );
+
+    const s = {
+      team,
+      matches: teamMatches.length,
+      wins: 0,
+      draws: 0,
+      losses: 0,
+      pkWins: 0,
+      pkLosses: 0,
+      goalsFor: 0,
+      goalsAgainst: 0
+    };
+
+    teamMatches.forEach(m => {
+      const isHome = m.home_team === team.id;
+      const myScore = Number(isHome ? m.home_score : m.away_score);
+      const opponentScore = Number(isHome ? m.away_score : m.home_score);
+      const myPk = isHome ? m.home_pk_score : m.away_pk_score;
+      const opponentPk = isHome ? m.away_pk_score : m.home_pk_score;
+
+      s.goalsFor += myScore;
+      s.goalsAgainst += opponentScore;
+
+      if (myPk != null && opponentPk != null) {
+        if (Number(myPk) > Number(opponentPk)) s.pkWins++;
+        else s.pkLosses++;
+      } else {
+        if (myScore > opponentScore) s.wins++;
+        else if (myScore === opponentScore) s.draws++;
+        else s.losses++;
+      }
+    });
+
+    s.winRate = s.matches
+      ? (s.wins + s.pkWins) / s.matches * 100
+      : 0;
+
+    s.pkWinRate = s.pkWins + s.pkLosses
+      ? s.pkWins / (s.pkWins + s.pkLosses) * 100
+      : null;
+
+    s.averageGoalsFor = s.matches ? s.goalsFor / s.matches : 0;
+    s.averageGoalsAgainst = s.matches ? s.goalsAgainst / s.matches : 0;
+    s.goalDifference = s.goalsFor - s.goalsAgainst;
+
+    return s;
+  }).filter(s => s.matches > 0);
+
+  const descending = [
+    "matches", "wins", "draws", "winRate",
+    "goalsFor", "averageGoalsFor", "goalDifference",
+    "pkWins", "pkWinRate"
+  ];
+
+  stats.sort((a, b) => {
+    const av = a[category] ?? -1;
+    const bv = b[category] ?? -1;
+    return descending.includes(category) ? bv - av : av - bv;
+  });
+
+  const body = document.getElementById("otherRankingBody");
+  const start = otherRankingExpanded ? 0 : 0;
+  const visibleStats = otherRankingExpanded ? stats : stats.slice(0, 10);
+
+  const formatValue = value => {
+    if (value == null) return "—";
+    if (category === "winRate" || category === "pkWinRate" ||
+        category === "averageGoalsFor" || category === "averageGoalsAgainst") {
+      return value.toFixed(2) + (category.includes("Rate") ? "%" : "");
+    }
+    return value;
+  };
+
+  body.innerHTML = visibleStats.map((s, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td>${s.team.name}</td>
+      <td class="num">${formatValue(s[category])}</td>
+    </tr>
+  `).join("");
+
+  const oldButton = document.getElementById("otherRankingToggle");
+  if (oldButton) oldButton.remove();
+
+  if (stats.length > 10) {
+    const button = document.createElement("button");
+    button.id = "otherRankingToggle";
+    button.textContent = otherRankingExpanded
+      ? "▲ 閉じる"
+      : "▼ 残りのランキングを見る";
+    button.style.marginTop = "12px";
+    button.onclick = () => {
+      otherRankingExpanded = !otherRankingExpanded;
+      renderOtherRanking();
+    };
+    body.closest("table").parentElement.after(button);
+  }
+}
   currentLeague = value;
   document.querySelectorAll(".tabs button").forEach(b =>
     b.classList.remove("active")
@@ -1435,6 +1594,7 @@ function normalizeLeague(league, year, teamId) {
 }
 function render() {
   calculateElo();
+    renderOtherRanking();
     const latestMatchDate = matchData
     .map(match => String(match.match_date).slice(0, 10))
     .filter(date => date)
