@@ -375,6 +375,11 @@ function renderOtherRanking() {
     const bv = b[category] ?? -1;
     return descending.includes(category) ? bv - av : av - bv;
   });
+    stats.forEach((s, i) => {
+    s.rank = i > 0 && s[category] === stats[i - 1][category]
+      ? stats[i - 1].rank
+      : i + 1;
+  });
 
   const body = document.getElementById("otherRankingBody");
   const visibleStats = otherRankingExpanded ? stats : stats.slice(0, 10);
