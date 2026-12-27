@@ -1346,18 +1346,33 @@ async function loadData() {
 
     const client = await supabaseClientPromise;
 
-    const { data: matches, error } = await client
-      .from("matches")
-      .select("*")
-      .order("match_date", { ascending: true })
-      .order("id", { ascending: true });
+        let allMatches = [];
+    let from = 0;
+    const pageSize = 1000;
 
-    if (error) {
-      throw error;
+    while (true) {
+      const { data: batch, error } = await client
+        .from("matches")
+        .select("*")
+        .order("match_date", { ascending: true })
+        .order("id", { ascending: true })
+        .range(from, from + pageSize - 1);
+
+      if (error) {
+        throw error;
+      }
+
+      allMatches = allMatches.concat(batch || []);
+
+      if (!batch || batch.length < pageSize) {
+        break;
+      }
+
+      from += pageSize;
     }
 
     teamData = teamJson.teams || [];
-    matchData = matches || [];
+    matchData = allMatches;
     participationData = participationJson.participations || [];
     teamNameData = nameJson.names || [];
         const homeSelect = document.getElementById("predictHome");
