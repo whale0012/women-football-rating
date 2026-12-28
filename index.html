@@ -1295,8 +1295,10 @@ function drawYearlyRankChart(history) {
               stroke-width="2.5"/>
 
         ${points.map((point, index) => `
-          <circle cx="${point.x}" cy="${point.y}" r="4"
-                  fill="#2878d0">
+         <circle cx="${point.x}" cy="${point.y}" r="6"
+                  fill="#2878d0"
+                  style="cursor:pointer"
+                  onclick="alert('${point.year}年：${point.rank}位 / ${point.total}クラブ')">
             <title>${point.year}年：${point.rank}位 / ${point.total}クラブ</title>
           </circle>
           ${(index % 5 === 0 || index === points.length - 1) ? `
