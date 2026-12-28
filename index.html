@@ -784,12 +784,12 @@ if (myPk != null && opponentPk != null) {
           ${index >= 5 ? 'class="extra-opponent-row" style="display:none"' : ''}
           data-matches="${total}"
           data-wins="${stats.wins}"
-          data-pkWins="${stats.pkWins}"
+          data-pk-wins="${stats.pkWins}"
           data-draws="${stats.draws}"
-          data-pkLosses="${stats.pkLosses}"
+          data-pk-losses="${stats.pkLosses}"
           data-losses="${stats.losses}"
           data-goalDifference="${stats.goalsFor - stats.goalsAgainst}"
-          data-winRate="${Number(winRate)}"
+          data-win-rate="${Number(winRate)}"
         >
 　　　　　  <td>${latestOpponentName}</td>
           <td>${total}</td>
