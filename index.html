@@ -923,21 +923,21 @@ if (myPk != null && opponentPk != null) {
             <h4>クラブ別の対戦成績</h4>
       <div style="overflow-x:auto">
         <table>
-          <thead>
+                    <thead>
             <tr>
               <th>対戦クラブ</th>
-              <th>試合</th>
-              <th>勝</th>
-              <th>PK勝</th>
-              <th>分</th>
-              <th>PK負</th>
-              <th>敗</th>
-              <th>得点-失点</th>
-　　　　　　　　　<th>勝率</th>
+              <th onclick="sortOpponentTable('matches')">試合 ↕</th>
+              <th onclick="sortOpponentTable('wins')">勝 ↕</th>
+              <th onclick="sortOpponentTable('pkWins')">PK勝 ↕</th>
+              <th onclick="sortOpponentTable('draws')">分 ↕</th>
+              <th onclick="sortOpponentTable('pkLosses')">PK負 ↕</th>
+              <th onclick="sortOpponentTable('losses')">敗 ↕</th>
+              <th onclick="sortOpponentTable('goalDifference')">得点-失点 ↕</th>
+              <th onclick="sortOpponentTable('winRate')">勝率 ↕</th>
               <th>直近5試合</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="opponentTableBody">
             ${opponentHtml || '<tr><td colspan="6">対戦データなし</td></tr>'}
           </tbody>
         </table>
