@@ -1123,8 +1123,10 @@ function drawTeamRatingChart(history) {
               stroke-width="2.5"/>
 
         ${points.map(point => `
-          <circle cx="${point.x}" cy="${point.y}" r="4"
-                  fill="#2878d0">
+          <circle cx="${point.x}" cy="${point.y}" r="6"
+                  fill="#2878d0"
+                  style="cursor:pointer"
+                  onclick="alert('${point.year}年末：レーティング ${point.rating}')">
             <title>${point.year}年：${point.rating}</title>
           </circle>
           <text x="${point.x}" y="${height - 12}"
@@ -1206,8 +1208,10 @@ function drawMonthlyRatingChart(history) {
               stroke-width="2.5"/>
 
         ${points.map((point, index) => `
-          <circle cx="${point.x}" cy="${point.y}" r="3"
-                  fill="#e07828">
+          <circle cx="${point.x}" cy="${point.y}" r="6"
+                  fill="#e07828"
+                  style="cursor:pointer"
+                  onclick="alert('${point.month}：レーティング ${point.rating}')">
             <title>${point.month}：${point.rating}</title>
           </circle>
           ${(
