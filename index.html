@@ -780,7 +780,17 @@ if (myPk != null && opponentPk != null) {
   .join("");
 
       return `
-        <tr ${index >= 5 ? 'class="extra-opponent-row" style="display:none"' : ''}>
+                <tr
+          ${index >= 5 ? 'class="extra-opponent-row" style="display:none"' : ''}
+          data-matches="${total}"
+          data-wins="${stats.wins}"
+          data-pkWins="${stats.pkWins}"
+          data-draws="${stats.draws}"
+          data-pkLosses="${stats.pkLosses}"
+          data-losses="${stats.losses}"
+          data-goalDifference="${stats.goalsFor - stats.goalsAgainst}"
+          data-winRate="${Number(winRate)}"
+        >
 　　　　　  <td>${latestOpponentName}</td>
           <td>${total}</td>
           <td>${stats.wins}</td>
@@ -973,6 +983,33 @@ if (myPk != null && opponentPk != null) {
   drawMonthlyRatingChart(monthlyHistory);
   drawYearlyRankChart(yearlyRanks);
   drawLeagueRankChart(leagueRanks);
+}
+  function sortOpponentTable(key) {
+  const tbody = document.getElementById("opponentTableBody");
+  if (!tbody) return;
+
+  const rows = Array.from(tbody.querySelectorAll("tr"));
+
+  const direction =
+    sortOpponentTable.key === key &&
+    sortOpponentTable.direction === -1
+      ? 1
+      : -1;
+
+  sortOpponentTable.key = key;
+  sortOpponentTable.direction = direction;
+
+  rows.sort((a, b) =>
+    direction * (
+      Number(a.dataset[key]) - Number(b.dataset[key])
+    )
+  );
+
+  rows.forEach((row, index) => {
+    row.classList.toggle("extra-opponent-row", index >= 5);
+    row.style.display = index >= 5 ? "none" : "table-row";
+    tbody.appendChild(row);
+  });
 }
 function predictMatch() {
   const homeId = document.getElementById("predictHome").value;
