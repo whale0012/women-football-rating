@@ -12,7 +12,7 @@
     {"id":"cerezo","name":"セレッソ大阪レディース","aliases":["セレッソ大阪堺レディース"],"firstSeason":2013,"elo":1290},
     {"id":"inac","name":"INACレオネッサ","aliases":["INAC神戸レオネッサ"],"firstSeason":2005,"elo":null},
     {"id":"sanfrecce_regina","name":"サンフレッチェ広島レジーナ","aliases":["サンフレッチェ広島"],"firstSeason":2021,"elo":null},
-    {"id":"orca_kamogawa","name":"オルカ鴨川FC","aliases":["オルカ鴨川"],"firstSeason":2016,"elo":null},
+    {"id":"orca_kamogawa","name":"オルカ鴨川FC","aliases":["オルカ鴨川"],"firstSeason":2016,"elo":1270},
     {"id":"sfida_setagaya","name":"スフィーダ世田谷FC","aliases":[],"firstSeason":2011,"elo":1310},
     {"id":"nittai","name":"日本体育大学女子サッカー部","aliases":[],"firstSeason":1999,"elo":null},
     {"id":"yokohama_fc_seagulls","name":"横浜FCシーガルズ","aliases":["ニッパツ横浜FCシーガルズ"],"firstSeason":2015,"elo":1200},
