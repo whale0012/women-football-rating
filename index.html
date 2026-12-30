@@ -2158,6 +2158,43 @@ row["アウェイPK得点"] + "\n\n";
   loadData();
 }
 loadData();
+async function sendFeedback() {
+  const message = document.getElementById("feedbackMessage").value.trim();
+
+  if (!message) {
+    alert("ご意見・ご要望を入力してください");
+    return;
+  }
+
+  const client = await supabaseClientPromise;
+
+  const { error } = await client
+    .from("feedback")
+    .insert([{ message: message }]);
+
+  if (error) {
+    alert("送信に失敗しました：" + error.message);
+    return;
+  }
+
+  alert("ご意見・ご要望を送信しました。ありがとうございます！");
+  document.getElementById("feedbackMessage").value = "";
+}
 </script>
+<section style="max-width:900px;margin:30px auto;padding:20px;background:white;border-radius:12px;">
+  <h2>ご意見・ご要望</h2>
+  <p>機能追加のご提案や不具合の報告など、お気軽にお寄せください。</p>
+
+  <textarea
+    id="feedbackMessage"
+    placeholder="ご意見・ご要望を入力してください"
+    maxlength="3000"
+    style="width:100%;min-height:120px;padding:12px;box-sizing:border-box;"
+  ></textarea>
+
+  <button onclick="sendFeedback()" style="margin-top:10px;padding:10px 24px;">
+    送信する
+  </button>
+</section>
 </body>
 </html>
