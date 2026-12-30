@@ -52,7 +52,7 @@
     {"id":"tokiwagi","name":"常盤木学園高等学校","aliases":["常盤木学園"],"firstSeason":2010,"elo":1190},
     {"id":"jfa_academy","name":"JFAアカデミー福島","aliases":[],"firstSeason":2010,"elo":1190},
     {"id":"aguilas","name":"アギラス神戸","aliases":["FC AGUILAS"],"firstSeason":2010,"elo":1190},
-    {"id":"cerezo_girls","name":"セレッソ大阪堺ガールズ","aliases":["C大阪堺ガールズ"],"firstSeason":2018,"elo":null},
+    {"id":"cerezo_girls","name":"セレッソ大阪堺ガールズ","aliases":["C大阪堺ガールズ"],"firstSeason":2018,"elo":1220},
     {"id":"hoyo","name":"HOYOスカラブFC","aliases":[],"firstSeason":2013,"elo":1290},
     {"id":"ange_violet","name":"アンジュヴィオレ広島","aliases":["アンジュ"],"firstSeason":2014,"elo":1350},
     {"id":"tsukuba","name":"つくばFCレディース","aliases":[],"firstSeason":2015,"elo":1200},
