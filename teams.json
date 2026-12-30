@@ -57,7 +57,7 @@
     {"id":"ange_violet","name":"アンジュヴィオレ広島","aliases":["アンジュ"],"firstSeason":2014,"elo":1350},
     {"id":"tsukuba","name":"つくばFCレディース","aliases":[],"firstSeason":2015,"elo":1200},
     {"id":"niigata_medical","name":"新潟医療福祉大学女子サッカー部","aliases":[],"firstSeason":2015,"elo":1200},
-    {"id":"jumonji_ventus","name":"FC十文字VENTUS","aliases":["FC十文字VENTUS"],"firstSeason":2017,"elo":null},
+    {"id":"jumonji_ventus","name":"FC十文字VENTUS","aliases":["FC十文字VENTUS"],"firstSeason":2017,"elo":1240},
     {"id":"imabari","name":"FC今治レディース","aliases":[],"firstSeason":2024,"elo":null},
     {"id":"kagoshima_asahina","name":"鹿児島鴨池フットボールクラブアサヒナ","aliases":["ジュ ブリーレ鹿児島"],"firstSeason":2008,"elo":1250},
     {"id":"japan_sc_college","name":"JAPANサッカーカレッジレディース","aliases":["JSCL"],"firstSeason":2012,"elo":1380}   
