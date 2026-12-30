@@ -34,7 +34,7 @@
     {"id":"matsushita","name":"松下電器レディースサッカークラブ・バンビーナ","aliases":["松下電器パナソニックバンビーナ","松下電器パナソニックバンビーナ"],"firstSeason":1991,"elo":null},
     {"id":"diosa_izumo","name":"ディオッサ出雲FC","aliases":[],"firstSeason":2024,"elo":1250},
     {"id":"diavorosso","name":"ディアヴォロッソ広島","aliases":[],"firstSeason":2022,"elo":1200},
-    {"id":"renofa_yamaguchi","name":"レノファ山口FCレディース","aliases":[],"firstSeason":2026,"elo":null,"initialElo":null},
+    {"id":"renofa_yamaguchi","name":"レノファ山口FCレディース","aliases":[],"firstSeason":2026,"elo":null,"initialElo":1250},
     {"id":"shimizu","name":"清水フットボールクラブ","aliases":["鈴与清水FCラブリーレディース"],"firstSeason":1989,"elo":null},
     {"id":"tasaki","name":"田崎真珠神戸フットボールクラブ・レディース","aliases":["田崎神戸レディース","田崎ペルーレFC"],"firstSeason":1989,"elo":null},
     {"id":"nissan","name":"日産FCレディース","aliases":[],"firstSeason":1989,"elo":null},
