@@ -839,7 +839,46 @@
     {"teamId":"ehime_fc_ladies","season":2023,"league":"なでしこリーグ1部"},
     {"teamId":"ehime_fc_ladies","season":2024,"league":"なでしこリーグ1部"},
     {"teamId":"ehime_fc_ladies","season":2025,"league":"なでしこリーグ1部"},
-    {"teamId":"ehime_fc_ladies","season":2026,"league":"なでしこリーグ1部"}
+    {"teamId":"ehime_fc_ladies","season":2026,"league":"なでしこリーグ1部"},
+
+    {"teamId":"marieze","season":2027,"league":"WEリーグ"},
+    {"teamId":"urawa_reinas","season":2027,"league":"WEリーグ"},
+    {"teamId":"omiya_ventus","season":2027,"league":"WEリーグ"},
+    {"teamId":"as_elfen","season":2027,"league":"WEリーグ"},
+    {"teamId":"jef_chiba","season":2027,"league":"WEリーグ"},
+    {"teamId":"beleza","season":2027,"league":"WEリーグ"},
+    {"teamId":"nojima","season":2027,"league":"WEリーグ"},
+    {"teamId":"ohara_jasra","season":2027,"league":"WEリーグ"},
+    {"teamId":"albirex","season":2027,"league":"WEリーグ"},
+    {"teamId":"cerezo","season":2027,"league":"WEリーグ"},
+    {"teamId":"inac","season":2027,"league":"WEリーグ"},
+    {"teamId":"sanfrecce_regina","season":2027,"league":"WEリーグ"},
+
+    {"teamId":"vonds_ichihara","season":2027,"league":"なでしこリーグ1部"},
+    {"teamId":"orca_kamogawa","season":2027,"league":"なでしこリーグ1部"},
+    {"teamId":"sfida_setagaya","season":2027,"league":"なでしこリーグ1部"},
+    {"teamId":"nittai","season":2027,"league":"なでしこリーグ1部"},
+    {"teamId":"yokohama_fc_seagulls","season":2027,"league":"なでしこリーグ1部"},
+    {"teamId":"shizuoka_bonita","season":2027,"league":"なでしこリーグ1部"},
+    {"teamId":"ngu_nagoya","season":2027,"league":"なでしこリーグ1部"},
+    {"teamId":"kunoichi","season":2027,"league":"なでしこリーグ1部"},
+    {"teamId":"harima","season":2027,"league":"なでしこリーグ1部"},
+    {"teamId":"okayama_yunogo","season":2027,"league":"なでしこリーグ1部"},
+    {"teamId":"viamaterras","season":2027,"league":"なでしこリーグ1部"},
+    {"teamId":"ehime_fc_ladies","season":2027,"league":"なでしこリーグ1部"},
+
+    {"teamId":"jfa_academy","season":2027,"league":"なでしこリーグ2部"},
+    {"teamId":"bunnys_gunma","season":2027,"league":"なでしこリーグ2部"},
+    {"teamId":"nankatsu","season":2027,"league":"なでしこリーグ2部"},
+    {"teamId":"yamato_sylphid","season":2027,"league":"なでしこリーグ2部"},
+    {"teamId":"seisa_osa","season":2027,"league":"なでしこリーグ2部"},
+    {"teamId":"fujizakura","season":2027,"league":"なでしこリーグ2部"},
+    {"teamId":"veertien_mie","season":2027,"league":"なでしこリーグ2部"},
+    {"teamId":"matsushita","season":2027,"league":"なでしこリーグ2部"},
+    {"teamId":"diosa_izumo","season":2027,"league":"なでしこリーグ2部"},
+    {"teamId":"kibi_charme","season":2027,"league":"なでしこリーグ2部"},
+    {"teamId":"diavorosso","season":2027,"league":"なでしこリーグ2部"},
+    {"teamId":"renofa_yamaguchi","season":2027,"league":"なでしこリーグ2部"}
   
 
     
