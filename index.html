@@ -1037,7 +1037,7 @@ if (myPk != null && opponentPk != null) {
       .join("");
 
     return `
-      <div class="opponent-card"
+      <div class="opponent-card ${index >= 5 ? 'extra-opponent-card' : ''}"
         data-matches="${total}"
         data-wins="${stats.wins}"
         data-pk-wins="${stats.pkWins}"
