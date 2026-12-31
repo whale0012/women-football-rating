@@ -1298,41 +1298,70 @@ const drawProbability = noDraw
 
   const homeName = homeLatestName?.name || homeTeam?.name || homeId;
   const awayName = awayLatestName?.name || awayTeam?.name || awayId;
-    // 直接対戦成績
+      // 直接対戦成績
   let headToHeadHomeWins = 0;
   let headToHeadDraws = 0;
   let headToHeadAwayWins = 0;
 
-  matchData
+  let headToHeadHomeGoals = 0;
+  let headToHeadAwayGoals = 0;
+
+  const headToHeadMatches = matchData
     .filter(m =>
       (m.home_team === homeId && m.away_team === awayId) ||
       (m.home_team === awayId && m.away_team === homeId)
     )
-    .forEach(m => {
-      const isHome = m.home_team === homeId;
+    .sort((a, b) =>
+      String(b.match_date).localeCompare(String(a.match_date))
+    );
 
-      const myScore = Number(isHome ? m.home_score : m.away_score);
-      const opponentScore = Number(isHome ? m.away_score : m.home_score);
+  headToHeadMatches.forEach(m => {
+    const isHome = m.home_team === homeId;
 
-      const myPk = isHome ? m.home_pk_score : m.away_pk_score;
-      const opponentPk = isHome ? m.away_pk_score : m.home_pk_score;
+    const myScore = Number(isHome ? m.home_score : m.away_score);
+    const opponentScore = Number(isHome ? m.away_score : m.home_score);
 
-      if (myScore > opponentScore) {
+    const myPk = isHome ? m.home_pk_score : m.away_pk_score;
+    const opponentPk = isHome ? m.away_pk_score : m.home_pk_score;
+
+    headToHeadHomeGoals += myScore;
+    headToHeadAwayGoals += opponentScore;
+
+    if (myScore > opponentScore) {
+      headToHeadHomeWins++;
+    } else if (myScore < opponentScore) {
+      headToHeadAwayWins++;
+    } else if (myPk != null && opponentPk != null) {
+      if (Number(myPk) > Number(opponentPk)) {
         headToHeadHomeWins++;
-      } else if (myScore < opponentScore) {
+      } else if (Number(myPk) < Number(opponentPk)) {
         headToHeadAwayWins++;
-      } else if (myPk != null && opponentPk != null) {
-        if (Number(myPk) > Number(opponentPk)) {
-          headToHeadHomeWins++;
-        } else if (Number(myPk) < Number(opponentPk)) {
-          headToHeadAwayWins++;
-        } else {
-          headToHeadDraws++;
-        }
       } else {
         headToHeadDraws++;
       }
-    });
+    } else {
+      headToHeadDraws++;
+    }
+  });
+
+  // 直近5試合の結果
+  const recentHeadToHead = headToHeadMatches.slice(0, 5).map(m => {
+    const isHome = m.home_team === homeId;
+
+    const myScore = Number(isHome ? m.home_score : m.away_score);
+    const opponentScore = Number(isHome ? m.away_score : m.home_score);
+
+    const myPk = isHome ? m.home_pk_score : m.away_pk_score;
+    const opponentPk = isHome ? m.away_pk_score : m.home_pk_score;
+
+    if (myPk != null && opponentPk != null && myScore === opponentScore) {
+      return Number(myPk) > Number(opponentPk) ? "□" : "■";
+    }
+
+    if (myScore > opponentScore) return "○";
+    if (myScore < opponentScore) return "×";
+    return "△";
+  });
 
   const escapeHtml = value =>
     String(value).replace(/[&<>"']/g, char => ({
@@ -1420,7 +1449,7 @@ const drawProbability = noDraw
         </div>
       </div>
 
-      <div style="text-align:center;margin:16px 0;">
+            <div style="text-align:center;margin:16px 0;">
         <div style="font-size:13px;color:#777;margin-bottom:6px;">
           直接対戦成績
         </div>
@@ -1435,6 +1464,24 @@ const drawProbability = noDraw
           <span style="color:#3986C8;">
             ${headToHeadAwayWins}勝
           </span>
+        </div>
+
+        <div style="font-size:17px;font-weight:bold;margin-top:5px;">
+          <span style="color:#D97757;">${headToHeadHomeGoals}点</span>
+          <span style="color:#3986C8;">${headToHeadAwayGoals}点</span>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:8px;margin-top:12px;">
+          ${Array.from({ length: 5 }, (_, i) => `
+            <div style="width:28px;text-align:center;">
+              <div style="font-size:10px;color:#777;height:15px;">
+                ${i === 0 ? "最新" : i === 4 ? "古い" : ""}
+              </div>
+              <div style="font-size:22px;font-weight:bold;">
+                ${recentHeadToHead[i] || "－"}
+              </div>
+            </div>
+          `).join("")}
         </div>
       </div>
       <div style="text-align:center;margin:18px 0;">
