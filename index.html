@@ -1012,7 +1012,7 @@ if (myPk != null && opponentPk != null) {
 
   rows.forEach((row, index) => {
     row.classList.toggle("extra-opponent-row", index >= 5);
-    row.style.display = index >= 5 ? "none" : "table-row";
+  row.style.display = index >= 5 ? "none" : "";
     tbody.appendChild(row);
   });
 }
