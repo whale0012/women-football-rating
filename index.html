@@ -1239,13 +1239,22 @@ if (myPk != null && opponentPk != null) {
       <div style="text-align:center;margin:12px 0">
         <button
           onclick="
-            const rows = document.querySelectorAll('.extra-opponent-row');
-            const opening = rows.length > 0 && rows[0].style.display === 'none';
-            rows.forEach(row => row.style.display = opening ? '' : 'none');
-            this.textContent = opening ? '▲ 閉じる' : '▼ 残りの対戦成績を見る';
-          "
-          style="padding:10px 20px;border:1px solid #dce3ec;border-radius:8px;background:#f2f5f9;color:#172b45;cursor:pointer">
-          ▼ 残りの対戦成績を見る
+  const rows = document.querySelectorAll('.extra-opponent-row');
+  const cards = document.querySelectorAll('.extra-opponent-card');
+
+  const firstItem = document.querySelector(
+    '.extra-opponent-row, .extra-opponent-card'
+  );
+
+  const opening = firstItem && firstItem.style.display === 'none';
+
+  rows.forEach(row => row.style.display = opening ? '' : 'none');
+  cards.forEach(card => card.style.display = opening ? '' : 'none');
+
+  this.textContent = opening
+    ? '▲ 閉じる'
+    : '▼ 残りの対戦成績を見る';
+"
         </button>
       </div>
       ` : ""}
