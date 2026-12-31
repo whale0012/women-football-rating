@@ -600,9 +600,10 @@ function showTeamDetail(teamId) {
 
       const rank = ranking.findIndex(([id]) => id === teamId);
 
-      return {
+            return {
         month,
         rank: rank === -1 ? null : rank + 1,
+        total: ranking.length,
         rating: ratings[teamId]
       };
     })
@@ -1167,6 +1168,9 @@ if (myPk != null && opponentPk != null) {
       <h4>年度別のリーグ内順位</h4>
       <div id="leagueRankChart"></div>
 
+      <h4>月別総合順位</h4>
+　　　　<div id="monthlyRankChart"></div>
+
       <h4>レーティング推移（年末）</h4>
       <div id="teamRatingChart"></div>
 
@@ -1179,6 +1183,7 @@ if (myPk != null && opponentPk != null) {
   drawMonthlyRatingChart(monthlyHistory);
   drawYearlyRankChart(yearlyRanks);
   drawLeagueRankChart(leagueRanks);
+  drawMonthlyRankChart(monthlyRanks);
 }
   function sortOpponentTable(key) {
   const tbody = document.getElementById("opponentTableBody");
@@ -1355,61 +1360,6 @@ function drawTeamRatingChart(history) {
     </p>
   `;
 }
-
-
-function drawMonthlyRatingChart(history) {
-  const chart = document.getElementById("monthlyRatingChart");
-
-  if (!history.length) {
-    chart.textContent = "月別のレーティング履歴がありません。";
-    return;
-  }
-
-  const width = 700;
-  const height = 300;
-  const left = 55;
-  const right = 20;
-  const top = 20;
-  const bottom = 45;
-
-  const values = history.map(item => item.rating);
-  const min = Math.floor((Math.min(...values) - 50) / 100) * 100;
-  const max = Math.ceil((Math.max(...values) + 50) / 100) * 100;
-
-  const points = history.map((item, index) => {
-    const x = left +
-      index * (width - left - right) /
-      Math.max(history.length - 1, 1);
-
-    const y = height - bottom -
-      (item.rating - min) /
-      (max - min) * (height - top - bottom);
-
-    return {
-      x,
-      y,
-      month: item.year,
-      rating: Math.round(item.rating)
-    };
-  });
-
-  const line = points.map((point, index) =>
-    `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`
-  ).join(" ");
-
-  const ticks = [];
-  for (let value = min; value <= max; value += 100) {
-    const y = height - bottom -
-      (value - min) / (max - min) * (height - top - bottom);
-
-    ticks.push(`
-      <line x1="${left}" y1="${y}" x2="${width - right}" y2="${y}"
-            stroke="#ddd"/>
-      <text x="${left - 8}" y="${y + 4}"
-            text-anchor="end" font-size="11">${value}</text>
-    `);
-  }
-
     chart.innerHTML = `
     <div style="overflow-x:auto">
       <svg viewBox="0 0 ${width} ${height}"
@@ -1434,6 +1384,93 @@ function drawMonthlyRatingChart(history) {
         `).join("")}
       </svg>
     </div>
+  `;
+}
+function drawMonthlyRankChart(history) {
+  const chart = document.getElementById("monthlyRankChart");
+
+  if (!history.length) {
+    chart.textContent = "月別の総合順位データがありません。";
+    return;
+  }
+
+  const width = 700;
+  const height = 300;
+  const left = 55;
+  const right = 20;
+  const top = 20;
+  const bottom = 45;
+
+  const maxRank = Math.max(...history.map(item => item.total));
+  const rankRange = Math.max(maxRank - 1, 1);
+
+  const points = history.map((item, index) => {
+    const x = left +
+      index * (width - left - right) /
+      Math.max(history.length - 1, 1);
+
+    const y = top +
+      (item.rank - 1) / rankRange *
+      (height - top - bottom);
+
+    return {
+      x,
+      y,
+      month: item.month,
+      rank: item.rank,
+      total: item.total
+    };
+  });
+
+  const line = points.map((point, index) =>
+    `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`
+  ).join(" ");
+
+  const step = maxRank <= 10 ? 1 : 5;
+  const ticks = [];
+
+  for (let rank = 1; rank <= maxRank; rank += step) {
+    const y = top +
+      (rank - 1) / rankRange *
+      (height - top - bottom);
+
+    ticks.push(`
+      <line x1="${left}" y1="${y}" x2="${width - right}" y2="${y}"
+            stroke="#ddd"/>
+      <text x="${left - 8}" y="${y + 4}"
+            text-anchor="end" font-size="11">${rank}位</text>
+    `);
+  }
+
+  chart.innerHTML = `
+    <div style="overflow-x:auto">
+      <svg viewBox="0 0 ${width} ${height}"
+           style="width:100%;min-width:500px">
+        ${ticks.join("")}
+
+        <line x1="${left}" y1="${height - bottom}"
+              x2="${width - right}" y2="${height - bottom}"
+              stroke="#888"/>
+
+        <path d="${line}"
+              fill="none"
+              stroke="#2878d0"
+              stroke-width="2.5"/>
+
+        ${points.map((point, index) => `
+          ${index === 0 ||
+            point.month.slice(0, 4) !== points[index - 1].month.slice(0, 4) ? `
+            <text x="${point.x}" y="${height - 12}"
+                  text-anchor="middle" font-size="11">
+              ${point.month.slice(2, 4)}
+            </text>
+          ` : ""}
+        `).join("")}
+      </svg>
+    </div>
+    <p style="font-size:12px;color:#666">
+      ※ 1位が上、順位が下がるほど下に表示されます。
+    </p>
   `;
 }
 function drawYearlyRankChart(history) {
@@ -1491,7 +1528,6 @@ function drawYearlyRankChart(history) {
             text-anchor="end" font-size="11">${rank}位</text>
     `);
   }
-
   chart.innerHTML = `
     <div style="overflow-x:auto">
       <svg viewBox="0 0 ${width} ${height}"
@@ -1564,6 +1600,93 @@ function drawLeagueRankChart(history) {
         </button>
       </div>
     ` : ""}
+  `;
+}
+  function drawMonthlyRankChart(history) {
+  const chart = document.getElementById("monthlyRankChart");
+
+  if (!history.length) {
+    chart.textContent = "月別の総合順位データがありません。";
+    return;
+  }
+
+  const width = 700;
+  const height = 300;
+  const left = 55;
+  const right = 20;
+  const top = 20;
+  const bottom = 45;
+
+  const maxRank = Math.max(...history.map(item => item.total));
+  const rankRange = Math.max(maxRank - 1, 1);
+
+  const points = history.map((item, index) => {
+    const x = left +
+      index * (width - left - right) /
+      Math.max(history.length - 1, 1);
+
+    const y = top +
+      (item.rank - 1) / rankRange *
+      (height - top - bottom);
+
+    return {
+      x,
+      y,
+      month: item.month,
+      rank: item.rank,
+      total: item.total
+    };
+  });
+
+  const line = points.map((point, index) =>
+    `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`
+  ).join(" ");
+
+  const step = maxRank <= 10 ? 1 : 5;
+  const ticks = [];
+
+  for (let rank = 1; rank <= maxRank; rank += step) {
+    const y = top +
+      (rank - 1) / rankRange *
+      (height - top - bottom);
+
+    ticks.push(`
+      <line x1="${left}" y1="${y}" x2="${width - right}" y2="${y}"
+            stroke="#ddd"/>
+      <text x="${left - 8}" y="${y + 4}"
+            text-anchor="end" font-size="11">${rank}位</text>
+    `);
+  }
+
+  chart.innerHTML = `
+    <div style="overflow-x:auto">
+      <svg viewBox="0 0 ${width} ${height}"
+           style="width:100%;min-width:500px">
+        ${ticks.join("")}
+
+        <line x1="${left}" y1="${height - bottom}"
+              x2="${width - right}" y2="${height - bottom}"
+              stroke="#888"/>
+
+        <path d="${line}"
+              fill="none"
+              stroke="#2878d0"
+              stroke-width="2.5"/>
+
+        ${points.map((point, index) => `
+          ${index === 0 ||
+            point.month.slice(0, 4) !== points[index - 1].month.slice(0, 4) ? `
+            <text x="${point.x}" y="${height - 12}"
+                  text-anchor="middle" font-size="11">
+              ${point.month.slice(2, 4)}
+            </text>
+          ` : ""}
+        `).join("")}
+      </svg>
+    </div>
+    <p style="font-size:12px;color:#666">
+      ※ 1位が上、順位が下がるほど下に表示されます。
+    </p>
   `;
 }
 function calculateElo() {
