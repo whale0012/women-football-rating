@@ -1118,6 +1118,12 @@ return `<div>${String(m.match_date).slice(0, 10)}　${myScore}-${opponentScore}$
     <option value="goalDifference">得失点差</option>
     <option value="winRate">勝率</option>
   </select>
+    <label>順序：</label>
+  <select id="opponentSortDirection"
+          onchange="sortOpponentTable(sortOpponentTable.key)">
+    <option value="-1" selected>降順</option>
+    <option value="1">昇順</option>
+  </select>
 </div>
       <div class="opponent-table-view">
   <div style="overflow-x:auto">
