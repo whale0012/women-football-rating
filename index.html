@@ -1426,8 +1426,7 @@ function drawMonthlyRatingChart(history) {
 
         ${points.map((point, index) => `
           ${(
-            point.month.endsWith("-01") &&
-            (Number(point.month.slice(0, 4)) % 5 === 0)
+            point.month.endsWith("-01")
           ) || index === points.length - 1 ? `
             <text x="${point.x}" y="${height - 12}"
                   text-anchor="middle" font-size="11">
