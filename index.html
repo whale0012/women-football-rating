@@ -27,6 +27,88 @@ th{color:#66758a}
 .note{font-size:12px;color:#78869a;line-height:1.6}
 .empty{text-align:center;padding:30px 10px;color:#718096;font-size:14px}
 .stat{background:#f2f5f9;border-radius:9px;padding:13px;margin-top:12px}
+@media (max-width: 600px) {
+  #opponentTableBody tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: white;
+    border: 1px solid #dce3ec;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  #opponentTableBody td {
+    display: block;
+    padding: 4px;
+    border: none;
+    font-size: 14px;
+  }
+
+  #opponentTableBody td:first-child,
+  #opponentTableBody td:last-child {
+    grid-column: 1 / -1;
+  }
+
+  #opponentTableBody td:first-child {
+    font-weight: bold;
+    font-size: 16px;
+    border-bottom: 1px solid #dce3ec;
+    padding-bottom: 10px;
+  }
+
+  #opponentTableBody td:last-child {
+    border-top: 1px solid #dce3ec;
+    padding-top: 10px;
+  }
+
+  #opponentTableBody td:nth-child(2)::before {
+    content: "試合数";
+  }
+
+  #opponentTableBody td:nth-child(3)::before {
+    content: "勝";
+  }
+
+  #opponentTableBody td:nth-child(4)::before {
+    content: "PK勝";
+  }
+
+  #opponentTableBody td:nth-child(5)::before {
+    content: "引分";
+  }
+
+  #opponentTableBody td:nth-child(6)::before {
+    content: "PK敗";
+  }
+
+  #opponentTableBody td:nth-child(7)::before {
+    content: "敗";
+  }
+
+  #opponentTableBody td:nth-child(8)::before {
+    content: "得点-失点";
+  }
+
+  #opponentTableBody td:nth-child(9)::before {
+    content: "勝率";
+  }
+
+  #opponentTableBody td:last-child::before {
+    content: "直近5試合";
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+
+  #opponentTableBody td::before {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+}
 </style>
 <meta name="google-site-verification" content="XssSRAqK16eQjT9x3FL4ZpNd59u4ImVvO-yS0BETB08" />
 </head>
