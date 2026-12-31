@@ -1410,7 +1410,7 @@ function drawMonthlyRatingChart(history) {
     `);
   }
 
-  chart.innerHTML = `
+    chart.innerHTML = `
     <div style="overflow-x:auto">
       <svg viewBox="0 0 ${width} ${height}"
            style="width:100%;min-width:500px">
@@ -1422,12 +1422,6 @@ function drawMonthlyRatingChart(history) {
               stroke-width="2.5"/>
 
         ${points.map((point, index) => `
-          <circle cx="${point.x}" cy="${point.y}" r="6"
-                  fill="#e07828"
-                  style="cursor:pointer"
-                  onclick="alert('${point.month}：レーティング ${point.rating}')">
-            <title>${point.month}：${point.rating}</title>
-          </circle>
           ${(
             point.month.endsWith("-01") &&
             (Number(point.month.slice(0, 4)) % 5 === 0)
@@ -1440,9 +1434,6 @@ function drawMonthlyRatingChart(history) {
         `).join("")}
       </svg>
     </div>
-    <p style="font-size:12px;color:#666">
-      ※ グラフの点に触れると年月とレーティングが表示されます。
-    </p>
   `;
 }
 function drawYearlyRankChart(history) {
