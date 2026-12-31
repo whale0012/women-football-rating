@@ -858,7 +858,7 @@ if (myPk != null && opponentPk != null) {
 }
 
     const pkText = myPk != null && opponentPk != null
-  ? `（PK ${myPk}-${opponentPk}）`
+  ? `（${myPk}-${opponentPk}）`
   : "";
 
 return `<div>${String(m.match_date).slice(0, 10)}　${myScore}-${opponentScore}${pkText}　${label}</div>`;
@@ -940,7 +940,7 @@ return `<div>${String(m.match_date).slice(0, 10)}　${myScore}-${opponentScore}$
         }
 
       const pkText = myPk != null && opponentPk != null
-  ? `（PK ${myPk}-${opponentPk}）`
+  ? `（${myPk}-${opponentPk}）`
   : "";
 
 return `<div>${String(m.match_date).slice(0, 10)}　${myScore}-${opponentScore}${pkText}　${label}</div>`;
