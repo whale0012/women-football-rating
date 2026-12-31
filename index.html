@@ -920,6 +920,91 @@ if (myPk != null && opponentPk != null) {
       `;
     })
     .join("");
+  const opponentCardsHtml = Object.entries(opponentStats)
+  .sort((a, b) => {
+    const indexA = teamData.findIndex(t => t.id === a[0]);
+    const indexB = teamData.findIndex(t => t.id === b[0]);
+    return indexA - indexB;
+  })
+  .map(([opponentId, stats], index) => {
+    const opponent = teamData.find(t => t.id === opponentId);
+    if (!opponent) return "";
+
+    const latestName = teamNameData
+      .filter(n => n.teamId === opponentId)
+      .sort((a, b) => Number(b.from) - Number(a.from))[0]?.name
+      || opponent.name;
+
+    const total =
+      stats.wins + stats.pkWins + stats.draws +
+      stats.pkLosses + stats.losses;
+
+    const winRate = total
+      ? ((stats.wins + stats.pkWins) / total * 100).toFixed(1)
+      : "0.0";
+
+    const recentHtml = [...stats.matches]
+      .sort((a, b) =>
+        String(b.match_date).localeCompare(String(a.match_date))
+      )
+      .slice(0, 5)
+      .map(m => {
+        const isHome = m.home_team === teamId;
+        const myScore = Number(isHome ? m.home_score : m.away_score);
+        const opponentScore = Number(isHome ? m.away_score : m.home_score);
+
+        const myPk = isHome ? m.home_pk_score : m.away_pk_score;
+        const opponentPk = isHome ? m.away_pk_score : m.home_pk_score;
+
+        let label;
+
+        if (myPk != null && opponentPk != null) {
+          label = Number(myPk) > Number(opponentPk) ? "□" : "■";
+        } else if (myScore > opponentScore) {
+          label = "○";
+        } else if (myScore === opponentScore) {
+          label = "△";
+        } else {
+          label = "×";
+        }
+
+        return `<div>${String(m.match_date).slice(0, 10)}　${myScore}-${opponentScore}　${label}</div>`;
+      })
+      .join("");
+
+    return `
+      <div class="opponent-card"
+        data-matches="${total}"
+        data-wins="${stats.wins}"
+        data-pk-wins="${stats.pkWins}"
+        data-draws="${stats.draws}"
+        data-pk-losses="${stats.pkLosses}"
+        data-losses="${stats.losses}"
+        data-goal-difference="${stats.goalsFor - stats.goalsAgainst}"
+        data-win-rate="${Number(winRate)}"
+        style="${index >= 5 ? 'display:none' : ''}">
+
+        <div class="opponent-card-name">${latestName}</div>
+
+        <div class="opponent-card-stats">
+          <div>試合数 <strong>${total}</strong></div>
+          <div>勝 <strong>${stats.wins}</strong></div>
+          <div>PK勝 <strong>${stats.pkWins}</strong></div>
+          <div>引分 <strong>${stats.draws}</strong></div>
+          <div>PK敗 <strong>${stats.pkLosses}</strong></div>
+          <div>敗 <strong>${stats.losses}</strong></div>
+          <div>得点-失点 <strong>${stats.goalsFor}-${stats.goalsAgainst}</strong></div>
+          <div>勝率 <strong>${winRate}%</strong></div>
+        </div>
+
+        <div class="opponent-card-recent">
+          <strong>直近5試合</strong>
+          ${recentHtml || "記録なし"}
+        </div>
+      </div>
+    `;
+  })
+  .join("");
   const result = document.getElementById("searchResult");
 
   result.innerHTML = `
