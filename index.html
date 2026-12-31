@@ -1343,9 +1343,9 @@ function drawTeamRatingChart(history) {
                   onclick="alert('${point.year}年末：レーティング ${point.rating}')">
             <title>${point.year}年：${point.rating}</title>
           </circle>
-          <text x="${point.x}" y="${height - 12}"
+                    <text x="${point.x}" y="${height - 12}"
                 text-anchor="middle" font-size="11">
-            ${point.year}
+            ${String(point.year).slice(-2)}
           </text>
         `).join("")}
       </svg>
