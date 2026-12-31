@@ -2158,7 +2158,7 @@ async function loadData() {
       await Promise.all([
         fetch("./teams.json?v=3"),
         fetch("./participations.json?v=3"),
-        fetch("./team_names.json?v=3")
+        fetch("./team_names.json?v=4")
       ]);
 
     if (!teamResponse.ok || !participationResponse.ok || !nameResponse.ok) {
