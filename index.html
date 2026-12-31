@@ -1247,15 +1247,16 @@ function predictMatch() {
   const homeId = document.getElementById("predictHome").value;
   const awayId = document.getElementById("predictAway").value;
 
+  const result = document.getElementById("predictionResult");
+
   if (!homeId || !awayId || homeId === awayId) {
-    document.getElementById("predictionResult").textContent =
-      "異なる2つのクラブを選択してください。";
+    result.textContent = "異なる2つのクラブを選択してください。";
     return;
   }
 
   const homeRating = calculatedRatings[homeId] ?? 1500;
   const awayRating = calculatedRatings[awayId] ?? 1500;
-  const ratingDifference = Math.round(homeRating - awayRating);
+  const ratingDifference = homeRating - awayRating;
 
   const HOME_ADVANTAGE = 30;
 
@@ -1268,28 +1269,210 @@ function predictMatch() {
   const homeWin = homeExpected * (1 - drawProbability);
   const awayWin = (1 - homeExpected) * (1 - drawProbability);
 
-  document.getElementById("predictionResult").innerHTML = `
+  const homePercent = homeWin * 100;
+  const drawPercent = drawProbability * 100;
+  const awayPercent = awayWin * 100;
+
+  const homeTeam = teamData.find(t => t.id === homeId);
+  const awayTeam = teamData.find(t => t.id === awayId);
+
+  const homeLatestName = teamNameData
+    .filter(n => n.teamId === homeId)
+    .sort((a, b) => Number(b.to) - Number(a.to))[0];
+
+  const awayLatestName = teamNameData
+    .filter(n => n.teamId === awayId)
+    .sort((a, b) => Number(b.to) - Number(a.to))[0];
+
+  const homeName = homeLatestName?.name || homeTeam?.name || homeId;
+  const awayName = awayLatestName?.name || awayTeam?.name || awayId;
+
+  const escapeHtml = value =>
+    String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+
+  const diffText =
+    `${ratingDifference > 0 ? "+" : ""}${ratingDifference.toFixed(2)}`;
+
+  const diffDescription =
+    ratingDifference > 0
+      ? `${homeName}が上回っています`
+      : ratingDifference < 0
+        ? `${awayName}が上回っています`
+        : "両チームのレーティングは同じです";
+
+  const radius = 70;
+  const circumference = 2 * Math.PI * radius;
+
+  const homeLength = circumference * homeWin;
+  const awayLength = circumference * awayWin;
+
+  result.innerHTML = `
     <div class="stat">
-      <p>レーティング差：${ratingDifference > 0 ? "+" : ""}${ratingDifference}</p>
 
-      <p>ホーム勝利：${(homeWin * 100).toFixed(1)}%</p>
-      <div style="background:#e5eaf0;border-radius:8px;height:14px;overflow:hidden">
-        <div style="background:#2878c8;width:${homeWin * 100}%;height:100%"></div>
+      <h3 style="text-align:center;margin-bottom:16px;">
+        対戦勝利予測
+      </h3>
+
+      <div style="
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+      ">
+        <div style="
+          background:#f3f4f6;
+          border-radius:12px;
+          padding:12px 8px;
+          text-align:center;
+          min-width:0;
+        ">
+          <div style="
+            font-weight:bold;
+            overflow-wrap:anywhere;
+          ">${escapeHtml(homeName)}</div>
+
+          <div style="
+            color:#D97757;
+            font-size:24px;
+            font-weight:bold;
+            margin-top:6px;
+          ">${homeRating.toFixed(2)}</div>
+
+          <div style="font-size:12px;color:#777;">
+            現在のレーティング
+          </div>
+        </div>
+
+        <div style="
+          background:#f3f4f6;
+          border-radius:12px;
+          padding:12px 8px;
+          text-align:center;
+          min-width:0;
+        ">
+          <div style="
+            font-weight:bold;
+            overflow-wrap:anywhere;
+          ">${escapeHtml(awayName)}</div>
+
+          <div style="
+            color:#3986C8;
+            font-size:24px;
+            font-weight:bold;
+            margin-top:6px;
+          ">${awayRating.toFixed(2)}</div>
+
+          <div style="font-size:12px;color:#777;">
+            現在のレーティング
+          </div>
+        </div>
       </div>
 
-      <p>引き分け：${(drawProbability * 100).toFixed(1)}%</p>
-      <div style="background:#e5eaf0;border-radius:8px;height:14px;overflow:hidden">
-        <div style="background:#8995a5;width:${drawProbability * 100}%;height:100%"></div>
+      <div style="text-align:center;margin:18px 0;">
+        <div style="font-size:13px;color:#777;">
+          レーティング差
+        </div>
+
+        <div style="font-size:24px;font-weight:bold;">
+          ${diffText}
+        </div>
+
+        <div style="font-size:13px;color:#666;">
+          ${escapeHtml(diffDescription)}
+        </div>
       </div>
 
-      <p>アウェイ勝利：${(awayWin * 100).toFixed(1)}%</p>
-      <div style="background:#e5eaf0;border-radius:8px;height:14px;overflow:hidden">
-        <div style="background:#d45b5b;width:${awayWin * 100}%;height:100%"></div>
+      <hr style="border:none;border-top:1px solid #ddd;margin:16px 0;">
+
+      <h3 style="text-align:center;margin-bottom:16px;">
+        勝利予測
+      </h3>
+
+      <div style="
+        display:grid;
+        grid-template-columns:1fr 1fr 1fr;
+        text-align:center;
+        gap:4px;
+        margin-bottom:12px;
+      ">
+        <div>
+          <div style="font-size:13px;font-weight:bold;">
+            ${escapeHtml(homeName)}勝利
+          </div>
+          <div style="font-size:22px;font-weight:bold;color:#D97757;">
+            ${homePercent.toFixed(1)}%
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:bold;">
+            引き分け
+          </div>
+          <div style="font-size:22px;font-weight:bold;color:#A1A1AA;">
+            ${drawPercent.toFixed(1)}%
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:bold;">
+            ${escapeHtml(awayName)}勝利
+          </div>
+          <div style="font-size:22px;font-weight:bold;color:#3986C8;">
+            ${awayPercent.toFixed(1)}%
+          </div>
+        </div>
       </div>
+
+      <div style="display:flex;justify-content:center;">
+        <svg viewBox="0 0 200 200"
+             style="width:240px;max-width:100%;height:auto;">
+
+          <circle
+            cx="100"
+            cy="100"
+            r="${radius}"
+            fill="none"
+            stroke="#A1A1AA"
+            stroke-width="25"
+          />
+
+          <g transform="translate(200 0) scale(-1 1)">
+            <circle
+              cx="100"
+              cy="100"
+              r="${radius}"
+              fill="none"
+              stroke="#D97757"
+              stroke-width="25"
+              stroke-dasharray="${homeLength} ${circumference - homeLength}"
+              transform="rotate(-90 100 100)"
+              stroke-linecap="butt"
+            />
+          </g>
+
+          <circle
+            cx="100"
+            cy="100"
+            r="${radius}"
+            fill="none"
+            stroke="#3986C8"
+            stroke-width="25"
+            stroke-dasharray="${awayLength} ${circumference - awayLength}"
+            transform="rotate(-90 100 100)"
+            stroke-linecap="butt"
+          />
+
+        </svg>
+      </div>
+
     </div>
   `;
 }
-
 function drawTeamRatingChart(history) {
   const chart = document.getElementById("teamRatingChart");
 
