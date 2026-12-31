@@ -261,6 +261,10 @@ JWCR（Japan Women's Club Rating）</h1>
 
     <label>アウェイクラブ</label>
     <select id="predictAway"></select>
+    <label style="display:block;margin-top:12px;">
+  <input type="checkbox" id="neutralVenue">
+  中立地開催
+</label>
   </div>
 
   <button onclick="predictMatch()">勝率を予測</button>
@@ -1258,7 +1262,8 @@ function predictMatch() {
   const awayRating = calculatedRatings[awayId] ?? 1500;
   const ratingDifference = homeRating - awayRating;
 
-  const HOME_ADVANTAGE = 30;
+  const isNeutral = document.getElementById("neutralVenue").checked;
+const HOME_ADVANTAGE = isNeutral ? 0 : 30;
 
   const homeExpected =
     1 / (1 + Math.pow(10, (awayRating - homeRating - HOME_ADVANTAGE) / 400));
