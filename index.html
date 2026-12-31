@@ -1153,10 +1153,12 @@ if (myPk != null && opponentPk != null) {
   rows.forEach(row => row.style.display = opening ? '' : 'none');
   cards.forEach(card => card.style.display = opening ? '' : 'none');
 
-  this.textContent = opening
+    this.textContent = opening
     ? '▲ 閉じる'
     : '▼ 残りの対戦成績を見る';
 "
+        >
+          ▼ 残りの対戦成績を見る
         </button>
       </div>
       ` : ""}
