@@ -735,6 +735,11 @@ function showTeamDetail(teamId) {
     stats.matches.push(m);
   });
     const opponentHtml = Object.entries(opponentStats)
+      .sort((a, b) => {
+  const indexA = teamData.findIndex(t => t.id === a[0]);
+  const indexB = teamData.findIndex(t => t.id === b[0]);
+  return indexA - indexB;
+})
     .map(([opponentId, stats], index) => {
       const opponent = teamData.find(t => t.id === opponentId);
 if (!opponent) return "";
