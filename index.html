@@ -108,6 +108,36 @@ th{color:#66758a}
     font-size: 11px;
     margin-bottom: 3px;
   }
+    .mobile-opponent-sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  #opponentTableBody,
+  #opponentTableBody tr {
+    display: block;
+    width: 100%;
+  }
+
+  #opponentTableBody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #opponentTableBody td {
+    min-width: 0;
+  }
+
+  #opponentTableBody td:last-child div {
+    white-space: nowrap;
+    font-size: 13px;
+  }
+
+  table thead {
+    display: none;
+  }
 }
 </style>
 <meta name="google-site-verification" content="XssSRAqK16eQjT9x3FL4ZpNd59u4ImVvO-yS0BETB08" />
@@ -1018,6 +1048,19 @@ if (myPk != null && opponentPk != null) {
         </div>
       </div>
             <h4>クラブ別の対戦成績</h4>
+        <div class="mobile-opponent-sort">
+  <label>並べ替え：</label>
+  <select onchange="sortOpponentTable(this.value)">
+    <option value="matches">試合数</option>
+    <option value="wins">勝利数</option>
+    <option value="pkWins">PK勝利数</option>
+    <option value="draws">引き分け数</option>
+    <option value="pkLosses">PK敗戦数</option>
+    <option value="losses">敗戦数</option>
+    <option value="goalDifference">得失点差</option>
+    <option value="winRate">勝率</option>
+  </select>
+</div>
       <div style="overflow-x:auto">
         <table>
                     <thead>
