@@ -1415,6 +1415,9 @@ function drawMonthlyRatingChart(history) {
       <svg viewBox="0 0 ${width} ${height}"
            style="width:100%;min-width:500px">
         ${ticks.join("")}
+                <line x1="${left}" y1="${height - bottom}"
+              x2="${width - right}" y2="${height - bottom}"
+              stroke="#888"/>
 
         <path d="${line}"
               fill="none"
