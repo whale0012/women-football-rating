@@ -1197,11 +1197,10 @@ return `<div>${String(m.match_date).slice(0, 10)}　${myScore}-${opponentScore}$
   const tbody = document.getElementById("opponentTableBody");
   const cardView = document.querySelector(".opponent-card-view");
 
-  const direction =
-    sortOpponentTable.key === key &&
-    sortOpponentTable.direction === -1
-      ? 1
-      : -1;
+  const directionSelect = document.getElementById("opponentSortDirection");
+  const direction = directionSelect
+    ? Number(directionSelect.value)
+    : -1;
 
   sortOpponentTable.key = key;
   sortOpponentTable.direction = direction;
