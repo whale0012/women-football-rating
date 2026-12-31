@@ -1424,17 +1424,14 @@ function drawMonthlyRatingChart(history) {
               stroke="#e07828"
               stroke-width="2.5"/>
 
-        ${points.map((point, index) => `
-  ${(
-    index === 0 ||
-    point.month !== points[index - 1].month
-  ) ? `
-    <text x="${point.x}" y="${height - 12}"
-          text-anchor="middle" font-size="11">
-      ${String(point.month).slice(-2)}
-    </text>
-  ` : ""}
-`).join("")}
+            ${points.map((point, index) => `
+          ${index === 0 || point.month.endsWith("-01") ? `
+            <text x="${point.x}" y="${height - 12}"
+                  text-anchor="middle" font-size="11">
+              ${point.month.slice(2, 4)}
+            </text>
+          ` : ""}
+        `).join("")}
       </svg>
     </div>
   `;
