@@ -137,6 +137,70 @@ th{color:#66758a}
   }
 }
 }
+/* PCでは表を表示 */
+.opponent-table-view {
+  display: block;
+}
+
+.opponent-card-view {
+  display: none;
+}
+
+/* スマホではカードを表示 */
+@media (max-width: 600px) {
+  .opponent-table-view {
+    display: none;
+  }
+
+  .opponent-card-view {
+    display: block;
+    width: 100%;
+  }
+
+  .opponent-card {
+    width: 100%;
+    box-sizing: border-box;
+    background: white;
+    border: 1px solid #dce3ec;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .opponent-card-name {
+    font-size: 16px;
+    font-weight: bold;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #dce3ec;
+  }
+
+  .opponent-card-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 6px;
+    font-size: 13px;
+  }
+
+  .opponent-card-stats strong {
+    display: block;
+    font-size: 17px;
+    margin-top: 3px;
+  }
+
+  .opponent-card-recent {
+    border-top: 1px solid #dce3ec;
+    margin-top: 12px;
+    padding-top: 10px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .opponent-card-recent strong {
+    display: block;
+    margin-bottom: 5px;
+  }
+}
 </style>
 <meta name="google-site-verification" content="XssSRAqK16eQjT9x3FL4ZpNd59u4ImVvO-yS0BETB08" />
 </head>
@@ -1144,27 +1208,33 @@ if (myPk != null && opponentPk != null) {
     <option value="winRate">勝率</option>
   </select>
 </div>
-      <div style="overflow-x:auto">
-        <table>
-                    <thead>
-            <tr>
-              <th>対戦クラブ</th>
-              <th onclick="sortOpponentTable('matches')">試合 ↕</th>
-              <th onclick="sortOpponentTable('wins')">勝 ↕</th>
-              <th onclick="sortOpponentTable('pkWins')">PK勝 ↕</th>
-              <th onclick="sortOpponentTable('draws')">分 ↕</th>
-              <th onclick="sortOpponentTable('pkLosses')">PK負 ↕</th>
-              <th onclick="sortOpponentTable('losses')">敗 ↕</th>
-              <th onclick="sortOpponentTable('goalDifference')">得点-失点 ↕</th>
-              <th onclick="sortOpponentTable('winRate')">勝率 ↕</th>
-              <th>直近5試合</th>
-            </tr>
-          </thead>
-          <tbody id="opponentTableBody">
-            ${opponentHtml || '<tr><td colspan="6">対戦データなし</td></tr>'}
-          </tbody>
-        </table>
-      </div>
+      <div class="opponent-table-view">
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>対戦クラブ</th>
+          <th onclick="sortOpponentTable('matches')">試合 ↕</th>
+          <th onclick="sortOpponentTable('wins')">勝 ↕</th>
+          <th onclick="sortOpponentTable('pkWins')">PK勝 ↕</th>
+          <th onclick="sortOpponentTable('draws')">分 ↕</th>
+          <th onclick="sortOpponentTable('pkLosses')">PK負 ↕</th>
+          <th onclick="sortOpponentTable('losses')">敗 ↕</th>
+          <th onclick="sortOpponentTable('goalDifference')">得点-失点 ↕</th>
+          <th onclick="sortOpponentTable('winRate')">勝率 ↕</th>
+          <th>直近5試合</th>
+        </tr>
+      </thead>
+      <tbody id="opponentTableBody">
+        ${opponentHtml || '<tr><td colspan="10">対戦データなし</td></tr>'}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="opponent-card-view">
+  ${opponentCardsHtml || '<p>対戦データなし</p>'}
+</div>
             ${Object.keys(opponentStats).length > 5 ? `
       <div style="text-align:center;margin:12px 0">
         <button
@@ -1199,9 +1269,7 @@ if (myPk != null && opponentPk != null) {
 }
   function sortOpponentTable(key) {
   const tbody = document.getElementById("opponentTableBody");
-  if (!tbody) return;
-
-  const rows = Array.from(tbody.querySelectorAll("tr"));
+  const cardView = document.querySelector(".opponent-card-view");
 
   const direction =
     sortOpponentTable.key === key &&
@@ -1212,17 +1280,37 @@ if (myPk != null && opponentPk != null) {
   sortOpponentTable.key = key;
   sortOpponentTable.direction = direction;
 
-  rows.sort((a, b) =>
-    direction * (
-      Number(a.dataset[key]) - Number(b.dataset[key])
-    )
-  );
+  if (tbody) {
+    const rows = Array.from(tbody.querySelectorAll("tr"));
 
-  rows.forEach((row, index) => {
-    row.classList.toggle("extra-opponent-row", index >= 5);
-  row.style.display = index >= 5 ? "none" : "";
-    tbody.appendChild(row);
-  });
+    rows.sort((a, b) =>
+      direction * (
+        Number(a.dataset[key]) - Number(b.dataset[key])
+      )
+    );
+
+    rows.forEach((row, index) => {
+      row.classList.toggle("extra-opponent-row", index >= 5);
+      row.style.display = index >= 5 ? "none" : "";
+      tbody.appendChild(row);
+    });
+  }
+
+  if (cardView) {
+    const cards = Array.from(cardView.querySelectorAll(".opponent-card"));
+
+    cards.sort((a, b) =>
+      direction * (
+        Number(a.dataset[key]) - Number(b.dataset[key])
+      )
+    );
+
+    cards.forEach((card, index) => {
+      card.classList.toggle("extra-opponent-card", index >= 5);
+      card.style.display = index >= 5 ? "none" : "";
+      cardView.appendChild(card);
+    });
+  }
 }
 function predictMatch() {
   const homeId = document.getElementById("predictHome").value;
