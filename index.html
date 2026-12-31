@@ -1298,6 +1298,41 @@ const drawProbability = noDraw
 
   const homeName = homeLatestName?.name || homeTeam?.name || homeId;
   const awayName = awayLatestName?.name || awayTeam?.name || awayId;
+    // 直接対戦成績
+  let headToHeadHomeWins = 0;
+  let headToHeadDraws = 0;
+  let headToHeadAwayWins = 0;
+
+  matchData
+    .filter(m =>
+      (m.home_team === homeId && m.away_team === awayId) ||
+      (m.home_team === awayId && m.away_team === homeId)
+    )
+    .forEach(m => {
+      const isHome = m.home_team === homeId;
+
+      const myScore = Number(isHome ? m.home_score : m.away_score);
+      const opponentScore = Number(isHome ? m.away_score : m.home_score);
+
+      const myPk = isHome ? m.home_pk_score : m.away_pk_score;
+      const opponentPk = isHome ? m.away_pk_score : m.home_pk_score;
+
+      if (myScore > opponentScore) {
+        headToHeadHomeWins++;
+      } else if (myScore < opponentScore) {
+        headToHeadAwayWins++;
+      } else if (myPk != null && opponentPk != null) {
+        if (Number(myPk) > Number(opponentPk)) {
+          headToHeadHomeWins++;
+        } else if (Number(myPk) < Number(opponentPk)) {
+          headToHeadAwayWins++;
+        } else {
+          headToHeadDraws++;
+        }
+      } else {
+        headToHeadDraws++;
+      }
+    });
 
   const escapeHtml = value =>
     String(value).replace(/[&<>"']/g, char => ({
