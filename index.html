@@ -3026,6 +3026,11 @@ async function sendFeedback() {
   const historyLabels = [
     "1年前", "6か月前", "3か月前", "先月", "現在"
   ];
+    
+  const currentRankMap = {};
+  currentTeams.forEach((team, index) => {
+    currentRankMap[team.id] = index + 1;
+  });
   // 今回のランキングトピックスを計算
   const previousSnapshot = getSnapshot(1);
 
@@ -3203,10 +3208,6 @@ async function sendFeedback() {
       `).join("")}
     </div>
   `;
-  const currentRankMap = {};
-  currentTeams.forEach((team, index) => {
-    currentRankMap[team.id] = index + 1;
-  });
 
   container.style.maxWidth = "480px";
 container.style.margin = "0 auto";
