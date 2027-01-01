@@ -2700,6 +2700,7 @@ async function importExcelMatches() {
       home_custom_elo: findTeamId(row["ホームクラブ"]) ? null : (row["ホーム未登録チーム初期Elo"] === "" ? 1300 : Number(row["ホーム未登録チーム初期Elo"])),
       away_custom_elo: findTeamId(row["アウェイクラブ"]) ? null : (row["アウェイ未登録チーム初期Elo"] === "" ? 1300 : Number(row["アウェイ未登録チーム初期Elo"])),
       match_date: row["日付"],
+      venue_type: row["開催方式"] === "中立" ? "neutral" : "home",
       home_score: Number(row["ホーム得点"]),
       away_score: Number(row["アウェイ得点"]),
       competition_type: row["大会種別"] || "league",
