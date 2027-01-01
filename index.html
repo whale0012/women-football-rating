@@ -2079,7 +2079,7 @@ function calculateElo() {
         const expectedHome =
           1 / (1 + Math.pow(
             10,
-            (awayRating - (homeRating + HOME_ADVANTAGE)) / 400
+            (awayRating - (homeRating + (match.venue_type === "neutral" ? 0 : HOME_ADVANTAGE))) / 400
           ));
 
         let actualHome;
