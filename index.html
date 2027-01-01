@@ -3148,7 +3148,6 @@ async function sendFeedback() {
   });
 
   
-  const recordTopics = [
       // 同じ数字のクラブ名をまとめて表示
   function getGroupedTopicText(items, valueKey, formatter) {
     if (!items.length) return "該当なし";
@@ -3172,7 +3171,7 @@ async function sendFeedback() {
       )
       .join("、");
   }
-
+  const recordTopics = [
     {
       label: "上昇ランキング1位",
       value: getGroupedTopicText(
