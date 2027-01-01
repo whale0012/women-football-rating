@@ -367,6 +367,11 @@ JWCR（Japan Women's Club Rating）</h1>
 <p id="matchMessage"></p>
 </div>
 </section>
+<section id="adminRatingAnalysis" style="display:none;">
+  <h2>クラブ別レーティング分析</h2>
+  <p>現在のランキング掲載クラブのみ</p>
+  <div id="adminRatingAnalysisBody"></div>
+</section>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
@@ -2436,6 +2441,7 @@ async function checkAdminLogin() {
 
   if (data.session) {
     document.getElementById("matchForm").style.display = "block";
+    document.getElementById("adminRatingAnalysis").style.display = "block";
     loadTeamsForEntry();
   }
 }
@@ -2453,7 +2459,8 @@ async function adminLogin() {
   }
 
   document.getElementById("matchForm").style.display = "block";
-  loadTeamsForEntry();
+document.getElementById("adminRatingAnalysis").style.display = "block";
+loadTeamsForEntry();
 }
 checkAdminLogin();
 
@@ -2461,6 +2468,7 @@ async function adminLogout() {
   const client = await supabaseClientPromise;
   await client.auth.signOut();
   document.getElementById("matchForm").style.display = "none";
+  document.getElementById("adminRatingAnalysis").style.display = "none";
 }
 
 async function loadTeamsForEntry() {
@@ -2793,6 +2801,288 @@ async function sendFeedback() {
 
   alert("ご意見・ご要望を送信しました。ありがとうございます！");
   document.getElementById("feedbackMessage").value = "";
+}
+  function renderAdminRatingAnalysis() {
+  const container = document.getElementById("adminRatingAnalysisBody");
+
+  if (!container) return;
+
+  const seasons = participationData
+    .map(p => Number(p.season))
+    .filter(Number.isFinite);
+
+  if (!seasons.length) return;
+
+  // 最新シーズンに在籍しているクラブだけを対象にする
+  const currentSeason = Math.max(...seasons);
+
+  const currentTeams = teamData.filter(team =>
+    participationData.some(p =>
+      p.teamId === team.id &&
+      Number(p.season) === currentSeason
+    )
+  );
+
+  currentTeams.sort((a, b) =>
+    (calculatedRatings[b.id] ?? 1500) -
+    (calculatedRatings[a.id] ?? 1500)
+  );
+
+  const latestMatchDate = matchData
+    .map(m => String(m.match_date).slice(0, 10))
+    .filter(Boolean)
+    .sort()
+    .pop();
+
+  if (!latestMatchDate) {
+    container.textContent = "試合データがありません。";
+    return;
+  }
+
+  const latestDate = new Date(latestMatchDate + "T00:00:00");
+
+  // 指定した月以前で、最も新しい月末スナップショットを取得
+  function getSnapshot(monthOffset) {
+    const targetDate = new Date(latestDate);
+    targetDate.setDate(1);
+    targetDate.setMonth(targetDate.getMonth() - monthOffset);
+
+    const targetIndex =
+      targetDate.getFullYear() * 12 + targetDate.getMonth();
+
+    const keys = Object.keys(monthlyRatingSnapshots)
+      .filter(key => {
+        const parts = key.split("-").map(Number);
+        const index = parts[0] * 12 + parts[1] - 1;
+        return index <= targetIndex;
+      })
+      .sort((a, b) => {
+        const pa = a.split("-").map(Number);
+        const pb = b.split("-").map(Number);
+        return (pa[0] * 12 + pa[1]) - (pb[0] * 12 + pb[1]);
+      });
+
+    return keys.length
+      ? monthlyRatingSnapshots[keys[keys.length - 1]]
+      : null;
+  }
+
+  // その時点の全クラブの順位を取得
+  function getRank(ratings, teamId) {
+    if (!ratings || ratings[teamId] === undefined) return null;
+
+    const sorted = Object.entries(ratings)
+      .sort((a, b) => b[1] - a[1]);
+
+    const index = sorted.findIndex(item => item[0] === teamId);
+
+    return index >= 0 ? index + 1 : null;
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  // 点付き折れ線グラフを作成
+  function makeChart(values, isRank) {
+    const width = 480;
+    const height = 140;
+    const left = 35;
+    const right = 15;
+    const top = 25;
+    const bottom = 30;
+    const chartHeight = height - top - bottom;
+    const chartWidth = width - left - right;
+
+    const validValues = values.filter(v => v.value !== null);
+
+    if (!validValues.length) {
+      return "データなし";
+    }
+
+    let min = Math.min(...validValues.map(v => v.value));
+    let max = Math.max(...validValues.map(v => v.value));
+
+    if (min === max) {
+      min -= 1;
+      max += 1;
+    }
+
+    const x = index =>
+      left + (chartWidth / 4) * index;
+
+    const y = value => {
+      const ratio = isRank
+        ? (value - min) / (max - min)
+        : (max - value) / (max - min);
+
+      return top + ratio * chartHeight;
+    };
+
+    const linePoints = values
+      .map((v, index) =>
+        v.value === null ? null : `${x(index)},${y(v.value)}`
+      )
+      .filter(Boolean)
+      .join(" ");
+
+    const dots = values.map((v, index) => {
+      if (v.value === null) return "";
+
+      const label = isRank
+        ? `${v.value}位`
+        : v.value.toFixed(1);
+
+      return `
+        <circle cx="${x(index)}" cy="${y(v.value)}"
+          r="4" fill="#2563eb" stroke="white" stroke-width="1.5"/>
+        <text x="${x(index)}" y="${y(v.value) - 9}"
+          text-anchor="middle" font-size="10" fill="currentColor">
+          ${label}
+        </text>
+      `;
+    }).join("");
+
+    const labels = values.map((v, index) => `
+      <text x="${x(index)}" y="${height - 7}"
+        text-anchor="middle" font-size="10" fill="currentColor">
+        ${v.label}
+      </text>
+    `).join("");
+
+    return `
+      <svg viewBox="0 0 ${width} ${height}"
+        style="width:100%;max-width:480px;height:auto;display:block;">
+        <polyline points="${linePoints}"
+          fill="none" stroke="#2563eb"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+        ${dots}
+        ${labels}
+      </svg>
+    `;
+  }
+
+  const historyOffsets = [12, 6, 3, 1, 0];
+  const historyLabels = [
+    "1年前",
+    "6か月前",
+    "3か月前",
+    "先月",
+    "現在"
+  ];
+
+  // 現在の順位表
+  const currentRankMap = {};
+  currentTeams.forEach((team, index) => {
+    currentRankMap[team.id] = index + 1;
+  });
+
+  container.innerHTML = `
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;min-width:900px;">
+        <thead>
+          <tr>
+            <th>現在順位</th>
+            <th>クラブ</th>
+            <th>レーティング</th>
+            <th>先月比</th>
+            <th>順位変動</th>
+            <th>レーティング推移</th>
+            <th>順位推移</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${currentTeams.map(team => {
+            const currentRating = calculatedRatings[team.id] ?? 1500;
+            const currentRank = currentRankMap[team.id];
+
+            const previousSnapshot = getSnapshot(1);
+            const previousRating = previousSnapshot
+              ? previousSnapshot[team.id]
+              : undefined;
+
+            const previousRank = getRank(previousSnapshot, team.id);
+
+            const ratingChange = previousRating !== undefined
+              ? currentRating - previousRating
+              : null;
+
+            const rankChange = previousRank !== null
+              ? previousRank - currentRank
+              : null;
+
+            const ratingChangeText = ratingChange === null
+              ? "—"
+              : `${ratingChange > 0 ? "+" : ""}${ratingChange.toFixed(2)}`;
+
+            const rankChangeText = rankChange === null
+              ? "—"
+              : rankChange > 0
+                ? `↑${rankChange}`
+                : rankChange < 0
+                  ? `↓${Math.abs(rankChange)}`
+                  : "→";
+
+            const latestName = teamNameData
+              .filter(n => n.teamId === team.id)
+              .sort((a, b) => Number(b.to) - Number(a.to))[0];
+
+            const teamName = latestName ? latestName.name : team.name;
+
+            const ratingHistory = historyOffsets.map((offset, index) => {
+              const snapshot = offset === 0
+                ? calculatedRatings
+                : getSnapshot(offset);
+
+              const value = snapshot && snapshot[team.id] !== undefined
+                ? snapshot[team.id]
+                : null;
+
+              return {
+                label: historyLabels[index],
+                value
+              };
+            });
+
+            const rankHistory = historyOffsets.map((offset, index) => {
+              const snapshot = offset === 0
+                ? calculatedRatings
+                : getSnapshot(offset);
+
+              const value = offset === 0
+                ? currentRank
+                : getRank(snapshot, team.id);
+
+              return {
+                label: historyLabels[index],
+                value
+              };
+            });
+
+            return `
+              <tr style="border-top:1px solid #ddd;">
+                <td style="text-align:center;">${currentRank}位</td>
+                <td>${escapeHtml(teamName)}</td>
+                <td style="text-align:right;">${currentRating.toFixed(2)}</td>
+                <td style="text-align:right;">${ratingChangeText}</td>
+                <td style="text-align:center;">${rankChangeText}</td>
+                <td>${makeChart(ratingHistory, false)}</td>
+                <td>${makeChart(rankHistory, true)}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
 }
 </script>
 <section style="max-width:900px;margin:30px auto;padding:20px;background:white;border-radius:12px;">
