@@ -2424,6 +2424,18 @@ function render() {
   document.getElementById("empty").style.display =
     list.length ? "none" : "block";
     renderOtherRanking();
+  function toggleAdminRatingAnalysis() {
+  const content = document.getElementById("adminRatingAnalysisContent");
+  const button = document.getElementById("adminRatingAnalysisButton");
+
+  const isClosed = content.style.display === "none";
+
+  content.style.display = isClosed ? "block" : "none";
+
+  button.textContent = isClosed
+    ? "－ クラブ別レーティング分析を閉じる"
+    : "＋ クラブ別レーティング分析を開く";
+}
   renderAdminRatingAnalysis();
 }
 
