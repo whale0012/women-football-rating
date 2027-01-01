@@ -105,6 +105,7 @@ th{color:#66758a}
 }
 </style>
 <meta name="google-site-verification" content="XssSRAqK16eQjT9x3FL4ZpNd59u4ImVvO-yS0BETB08" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
 <header>
@@ -2820,6 +2821,48 @@ async function sendFeedback() {
   alert("ご意見・ご要望を送信しました。ありがとうございます！");
   document.getElementById("feedbackMessage").value = "";
 }
+  async function copyAdminRatingCard(button) {
+  const card = button.closest(".admin-rating-card");
+
+  if (!card || typeof html2canvas === "undefined") {
+    alert("画像作成ライブラリが読み込まれていません。");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "画像を作成中...";
+
+  try {
+    const canvas = await html2canvas(card, {
+      backgroundColor: "#ffffff",
+      scale: 2,
+      useCORS: true,
+      ignoreElements: element =>
+        element.classList &&
+        element.classList.contains("admin-rating-copy-button")
+    });
+
+    const blob = await new Promise(resolve =>
+      canvas.toBlob(resolve, "image/png")
+    );
+
+    if (!blob || !navigator.clipboard?.write ||
+        typeof ClipboardItem === "undefined") {
+      throw new Error("画像コピーに対応していません");
+    }
+
+    await navigator.clipboard.write([
+      new ClipboardItem({ "image/png": blob })
+    ]);
+
+    button.textContent = "コピーしました";
+  } catch (error) {
+    alert("画像をコピーできませんでした。ブラウザの対応状況や権限を確認してください。");
+    button.textContent = "画像をコピー";
+  }
+
+  button.disabled = false;
+}
   function renderAdminRatingAnalysis() {
   const container = document.getElementById("adminRatingAnalysisBody");
   if (!container) return;
@@ -2989,7 +3032,10 @@ async function sendFeedback() {
     currentRankMap[team.id] = index + 1;
   });
 
-  container.innerHTML = currentTeams.map(team => {
+  container.style.maxWidth = "480px";
+container.style.margin = "0 auto";
+
+container.innerHTML = currentTeams.map(team => {
     const currentRating = calculatedRatings[team.id] ?? 1500;
     const currentRank = currentRankMap[team.id];
 
@@ -3053,7 +3099,7 @@ async function sendFeedback() {
     });
 
     return `
-            <div style="
+        <div class="admin-rating-card" style="
         border:1px solid #ddd;
         border-radius:10px;
         padding:12px;
@@ -3090,6 +3136,20 @@ async function sendFeedback() {
           </div>
           ${makeChart(rankHistory, true)}
         </div>
+                <button
+          class="admin-rating-copy-button"
+          onclick="copyAdminRatingCard(this)"
+          style="
+            margin-top:12px;
+            padding:8px 16px;
+            border:1px solid #2563eb;
+            border-radius:6px;
+            background:#2563eb;
+            color:white;
+          "
+        >
+          画像をコピー
+        </button>
       </div>
     `;
   }).join("");
