@@ -3147,25 +3147,7 @@ async function sendFeedback() {
     };
   });
 
-  // 同率の場合は複数クラブを表示
-  function getTopicWinners(items, valueKey, mode) {
-    const validItems = items.filter(item =>
-      item[valueKey] !== null &&
-      Number.isFinite(item[valueKey])
-    );
-
-    if (!validItems.length) return "該当なし";
-
-    const bestValue = mode === "max"
-      ? Math.max(...validItems.map(item => item[valueKey]))
-      : Math.min(...validItems.map(item => item[valueKey]));
-
-    return validItems
-      .filter(item => item[valueKey] === bestValue)
-      .map(item => escapeHtml(item.name))
-      .join("、");
-  }
-
+  
   const recordTopics = [
       // 同じ数字のクラブ名をまとめて表示
   function getGroupedTopicText(items, valueKey, formatter) {
@@ -3191,7 +3173,6 @@ async function sendFeedback() {
       .join("、");
   }
 
-  const recordTopics = [
     {
       label: "上昇ランキング1位",
       value: getGroupedTopicText(
