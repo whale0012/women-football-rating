@@ -2504,6 +2504,7 @@ async function saveMatch() {
 
   const match = {
     match_date: document.getElementById("matchDate").value,
+    venue_type: document.getElementById("venueType").value,
     home_team:
       document.getElementById("homeTeam").value === "__unrated__"
         ? document.getElementById("homeCustomTeam").value.trim()
