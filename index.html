@@ -3031,21 +3031,61 @@ async function sendFeedback() {
   currentTeams.forEach((team, index) => {
     currentRankMap[team.id] = index + 1;
   });
-  // 今回のランキングトピックスを計算
-  const previousSnapshot = getSnapshot(1);
+    // 今回のランキングトピックスを計算
 
-  const latestMonthKey =
-    `${latestDate.getFullYear()}-${latestDate.getMonth() + 1}`;
+  // 月を数値化（年月の比較用）
+  function getMonthIndex(key) {
+    const [year, month] = key.split("-").map(Number);
+    return year * 12 + month - 1;
+  }
 
-  // 最新月を除いた過去の月末スナップショット
-  const pastSnapshots = Object.keys(monthlyRatingSnapshots)
-    .filter(key => key !== latestMonthKey)
-    .sort((a, b) => {
-      const pa = a.split("-").map(Number);
-      const pb = b.split("-").map(Number);
-      return (pa[0] * 12 + pa[1]) - (pb[0] * 12 + pb[1]);
-    })
-    .map(key => monthlyRatingSnapshots[key]);
+  const latestMonthIndex =
+    latestDate.getFullYear() * 12 + latestDate.getMonth();
+
+  // 最新試合の月より前の月末スナップショットだけを取得
+  const pastSnapshotEntries = Object.keys(monthlyRatingSnapshots)
+    .filter(key => getMonthIndex(key) < latestMonthIndex)
+    .sort((a, b) => getMonthIndex(a) - getMonthIndex(b))
+    .map(key => ({
+      key,
+      ratings: monthlyRatingSnapshots[key]
+    }));
+
+  // 先月以前で最も新しいスナップショット
+  const previousEntry = pastSnapshotEntries.length
+    ? pastSnapshotEntries[pastSnapshotEntries.length - 1]
+    : null;
+
+  const previousSnapshot = previousEntry
+    ? previousEntry.ratings
+    : null;
+
+  // その月のシーズンに在籍していたクラブだけで順位を計算
+  function getHistoricalRank(entry, teamId) {
+    if (!entry) return null;
+
+    const year = Number(entry.key.split("-")[0]);
+
+    const eligibleIds = [
+      ...new Set(
+        participationData
+          .filter(p => Number(p.season) === year)
+          .map(p => p.teamId)
+      )
+    ];
+
+    const rankedTeams = eligibleIds
+      .filter(id =>
+        Number.isFinite(Number(entry.ratings[id]))
+      )
+      .sort((a, b) =>
+        Number(entry.ratings[b]) - Number(entry.ratings[a])
+      );
+
+    const index = rankedTeams.indexOf(teamId);
+
+    return index >= 0 ? index + 1 : null;
+  }
 
   function getTeamDisplayName(team) {
     const latestName = teamNameData
@@ -3059,28 +3099,50 @@ async function sendFeedback() {
     const currentRating = calculatedRatings[team.id] ?? 1500;
     const currentRank = currentRankMap[team.id];
 
-    const previousRating = previousSnapshot
-      ? previousSnapshot[team.id]
-      : undefined;
+    const previousYear = previousEntry
+      ? Number(previousEntry.key.split("-")[0])
+      : null;
 
-    const previousRank = getRank(previousSnapshot, team.id);
+    const participatedPreviously = previousYear !== null &&
+      participationData.some(p =>
+        p.teamId === team.id &&
+        Number(p.season) === previousYear
+      );
+
+    const previousRating =
+      participatedPreviously && previousSnapshot
+        ? previousSnapshot[team.id]
+        : undefined;
+
+    const previousRank =
+      participatedPreviously
+        ? getHistoricalRank(previousEntry, team.id)
+        : null;
 
     return {
       id: team.id,
       name: getTeamDisplayName(team),
       currentRating,
       currentRank,
+
       ratingChange: previousRating !== undefined
-        ? currentRating - previousRating
+        ? currentRating - Number(previousRating)
         : null,
+
       rankChange: previousRank !== null
         ? previousRank - currentRank
         : null,
-      pastRatings: pastSnapshots
-        .map(snapshot => snapshot[team.id])
-        .filter(value => value !== undefined),
-      pastRanks: pastSnapshots
-        .map(snapshot => getRank(snapshot, team.id))
+
+      pastRatings: pastSnapshotEntries
+        .map(entry => entry.ratings[team.id])
+        .filter(value =>
+          value !== undefined &&
+          Number.isFinite(Number(value))
+        )
+        .map(Number),
+
+      pastRanks: pastSnapshotEntries
+        .map(entry => getHistoricalRank(entry, team.id))
         .filter(value => value !== null)
     };
   });
