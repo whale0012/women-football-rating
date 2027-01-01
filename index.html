@@ -3026,7 +3026,183 @@ async function sendFeedback() {
   const historyLabels = [
     "1年前", "6か月前", "3か月前", "先月", "現在"
   ];
+  // 今回のランキングトピックスを計算
+  const previousSnapshot = getSnapshot(1);
 
+  const latestMonthKey =
+    `${latestDate.getFullYear()}-${latestDate.getMonth() + 1}`;
+
+  // 最新月を除いた過去の月末スナップショット
+  const pastSnapshots = Object.keys(monthlyRatingSnapshots)
+    .filter(key => key !== latestMonthKey)
+    .sort((a, b) => {
+      const pa = a.split("-").map(Number);
+      const pb = b.split("-").map(Number);
+      return (pa[0] * 12 + pa[1]) - (pb[0] * 12 + pb[1]);
+    })
+    .map(key => monthlyRatingSnapshots[key]);
+
+  function getTeamDisplayName(team) {
+    const latestName = teamNameData
+      .filter(n => n.teamId === team.id)
+      .sort((a, b) => Number(b.to) - Number(a.to))[0];
+
+    return latestName ? latestName.name : team.name;
+  }
+
+  const topicData = currentTeams.map(team => {
+    const currentRating = calculatedRatings[team.id] ?? 1500;
+    const currentRank = currentRankMap[team.id];
+
+    const previousRating = previousSnapshot
+      ? previousSnapshot[team.id]
+      : undefined;
+
+    const previousRank = getRank(previousSnapshot, team.id);
+
+    return {
+      id: team.id,
+      name: getTeamDisplayName(team),
+      currentRating,
+      currentRank,
+      ratingChange: previousRating !== undefined
+        ? currentRating - previousRating
+        : null,
+      rankChange: previousRank !== null
+        ? previousRank - currentRank
+        : null,
+      pastRatings: pastSnapshots
+        .map(snapshot => snapshot[team.id])
+        .filter(value => value !== undefined),
+      pastRanks: pastSnapshots
+        .map(snapshot => getRank(snapshot, team.id))
+        .filter(value => value !== null)
+    };
+  });
+
+  // 同率の場合は複数クラブを表示
+  function getTopicWinners(items, valueKey, mode) {
+    const validItems = items.filter(item =>
+      item[valueKey] !== null &&
+      Number.isFinite(item[valueKey])
+    );
+
+    if (!validItems.length) return "該当なし";
+
+    const bestValue = mode === "max"
+      ? Math.max(...validItems.map(item => item[valueKey]))
+      : Math.min(...validItems.map(item => item[valueKey]));
+
+    return validItems
+      .filter(item => item[valueKey] === bestValue)
+      .map(item => escapeHtml(item.name))
+      .join("、");
+  }
+
+  const recordTopics = [
+    {
+      label: "上昇ランキング1位",
+      value: getTopicWinners(
+        topicData.filter(item => item.rankChange > 0),
+        "rankChange",
+        "max"
+      )
+    },
+    {
+      label: "下降ランキング1位",
+      value: getTopicWinners(
+        topicData.filter(item => item.rankChange < 0),
+        "rankChange",
+        "min"
+      )
+    },
+    {
+      label: "レーティング上昇1位",
+      value: getTopicWinners(
+        topicData.filter(item => item.ratingChange > 0),
+        "ratingChange",
+        "max"
+      )
+    },
+    {
+      label: "レーティング下降1位",
+      value: getTopicWinners(
+        topicData.filter(item => item.ratingChange < 0),
+        "ratingChange",
+        "min"
+      )
+    },
+    {
+      label: "クラブ内最高レーティング更新",
+      value: topicData
+        .filter(item =>
+          item.pastRatings.length &&
+          item.currentRating > Math.max(...item.pastRatings)
+        )
+        .map(item => escapeHtml(item.name))
+        .join("、") || "該当なし"
+    },
+    {
+      label: "クラブ内最低レーティング更新",
+      value: topicData
+        .filter(item =>
+          item.pastRatings.length &&
+          item.currentRating < Math.min(...item.pastRatings)
+        )
+        .map(item => escapeHtml(item.name))
+        .join("、") || "該当なし"
+    },
+    {
+      label: "クラブ内最高順位更新",
+      value: topicData
+        .filter(item =>
+          item.pastRanks.length &&
+          item.currentRank < Math.min(...item.pastRanks)
+        )
+        .map(item => escapeHtml(item.name))
+        .join("、") || "該当なし"
+    },
+    {
+      label: "クラブ内最低順位更新",
+      value: topicData
+        .filter(item =>
+          item.pastRanks.length &&
+          item.currentRank > Math.max(...item.pastRanks)
+        )
+        .map(item => escapeHtml(item.name))
+        .join("、") || "該当なし"
+    }
+  ];
+
+  const topicsHtml = `
+    <div style="
+      border:1px solid #ddd;
+      border-radius:10px;
+      padding:14px;
+      margin:24px 12px 16px;
+      background:white;
+      color:#222;
+      box-sizing:border-box;
+    ">
+      <h3 style="margin:0 0 14px;">
+        今回のランキングトピックス
+      </h3>
+
+      ${recordTopics.map(topic => `
+        <div style="
+          padding:10px 0;
+          border-bottom:1px solid #eee;
+        ">
+          <div style="font-size:13px;color:#666;">
+            ${topic.label}
+          </div>
+          <div style="font-weight:bold;margin-top:4px;">
+            ${topic.value}
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
   const currentRankMap = {};
   currentTeams.forEach((team, index) => {
     currentRankMap[team.id] = index + 1;
@@ -3152,7 +3328,7 @@ container.innerHTML = currentTeams.map(team => {
         </button>
       </div>
     `;
-  }).join("");
+    }).join("") + topicsHtml;
 }
 </script>
 <section style="max-width:900px;margin:30px auto;padding:20px;background:white;border-radius:12px;">
