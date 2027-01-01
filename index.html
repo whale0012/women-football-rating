@@ -3167,77 +3167,134 @@ async function sendFeedback() {
   }
 
   const recordTopics = [
+      // 同じ数字のクラブ名をまとめて表示
+  function getGroupedTopicText(items, valueKey, formatter) {
+    if (!items.length) return "該当なし";
+
+    const groups = new Map();
+
+    items.forEach(item => {
+      const value = Number(item[valueKey]);
+
+      if (!groups.has(value)) {
+        groups.set(value, []);
+      }
+
+      groups.get(value).push(escapeHtml(item.name));
+    });
+
+    return [...groups.entries()]
+      .sort((a, b) => b[0] - a[0])
+      .map(([value, names]) =>
+        `${names.join("・")}（${formatter(value)}）`
+      )
+      .join("、");
+  }
+
+  const recordTopics = [
     {
       label: "上昇ランキング1位",
-      value: getTopicWinners(
-        topicData.filter(item => item.rankChange > 0),
+      value: getGroupedTopicText(
+        topicData.filter(item =>
+          item.rankChange > 0 &&
+          item.rankChange === Math.max(
+            ...topicData
+              .filter(x => x.rankChange > 0)
+              .map(x => x.rankChange)
+          )
+        ),
         "rankChange",
-        "max"
+        value => `＋${value}位`
       )
     },
     {
       label: "下降ランキング1位",
-      value: getTopicWinners(
-        topicData.filter(item => item.rankChange < 0),
+      value: getGroupedTopicText(
+        topicData.filter(item =>
+          item.rankChange < 0 &&
+          item.rankChange === Math.min(
+            ...topicData
+              .filter(x => x.rankChange < 0)
+              .map(x => x.rankChange)
+          )
+        ),
         "rankChange",
-        "min"
+        value => `－${Math.abs(value)}位`
       )
     },
     {
       label: "レーティング上昇1位",
-      value: getTopicWinners(
-        topicData.filter(item => item.ratingChange > 0),
+      value: getGroupedTopicText(
+        topicData.filter(item =>
+          item.ratingChange > 0 &&
+          item.ratingChange === Math.max(
+            ...topicData
+              .filter(x => x.ratingChange > 0)
+              .map(x => x.ratingChange)
+          )
+        ),
         "ratingChange",
-        "max"
+        value => `＋${value.toFixed(2)}`
       )
     },
     {
       label: "レーティング下降1位",
-      value: getTopicWinners(
-        topicData.filter(item => item.ratingChange < 0),
+      value: getGroupedTopicText(
+        topicData.filter(item =>
+          item.ratingChange < 0 &&
+          item.ratingChange === Math.min(
+            ...topicData
+              .filter(x => x.ratingChange < 0)
+              .map(x => x.ratingChange)
+          )
+        ),
         "ratingChange",
-        "min"
+        value => `－${Math.abs(value).toFixed(2)}`
       )
     },
     {
       label: "クラブ内最高レーティング更新",
-      value: topicData
-        .filter(item =>
+      value: getGroupedTopicText(
+        topicData.filter(item =>
           item.pastRatings.length &&
           item.currentRating > Math.max(...item.pastRatings)
-        )
-        .map(item => escapeHtml(item.name))
-        .join("、") || "該当なし"
+        ),
+        "currentRating",
+        value => value.toFixed(2)
+      )
     },
     {
       label: "クラブ内最低レーティング更新",
-      value: topicData
-        .filter(item =>
+      value: getGroupedTopicText(
+        topicData.filter(item =>
           item.pastRatings.length &&
           item.currentRating < Math.min(...item.pastRatings)
-        )
-        .map(item => escapeHtml(item.name))
-        .join("、") || "該当なし"
+        ),
+        "currentRating",
+        value => value.toFixed(2)
+      )
     },
     {
       label: "クラブ内最高順位更新",
-      value: topicData
-        .filter(item =>
+      value: getGroupedTopicText(
+        topicData.filter(item =>
           item.pastRanks.length &&
           item.currentRank < Math.min(...item.pastRanks)
-        )
-        .map(item => escapeHtml(item.name))
-        .join("、") || "該当なし"
+        ),
+        "currentRank",
+        value => `${value}位`
+      )
     },
     {
       label: "クラブ内最低順位更新",
-      value: topicData
-        .filter(item =>
+      value: getGroupedTopicText(
+        topicData.filter(item =>
           item.pastRanks.length &&
           item.currentRank > Math.max(...item.pastRanks)
-        )
-        .map(item => escapeHtml(item.name))
-        .join("、") || "該当なし"
+        ),
+        "currentRank",
+        value => `${value}位`
+      )
     }
   ];
 
