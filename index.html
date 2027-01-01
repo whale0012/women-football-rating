@@ -2925,13 +2925,26 @@ async function sendFeedback() {
       : null;
   }
 
-  function getRank(ratings, teamId) {
+    function getRank(ratings, teamId, year) {
     if (!ratings || ratings[teamId] === undefined) return null;
 
-    const sorted = Object.entries(ratings)
-      .sort((a, b) => b[1] - a[1]);
+    const eligibleIds = [
+      ...new Set(
+        participationData
+          .filter(p => Number(p.season) === Number(year))
+          .map(p => p.teamId)
+      )
+    ];
 
-    const index = sorted.findIndex(item => item[0] === teamId);
+    const sorted = eligibleIds
+      .filter(id =>
+        ratings[id] !== undefined &&
+        Number.isFinite(Number(ratings[id]))
+      )
+      .sort((a, b) => Number(ratings[b]) - Number(ratings[a]));
+
+    const index = sorted.indexOf(teamId);
+
     return index >= 0 ? index + 1 : null;
   }
 
@@ -3320,7 +3333,17 @@ container.innerHTML = currentTeams.map(team => {
       ? previousSnapshot[team.id]
       : undefined;
 
-    const previousRank = getRank(previousSnapshot, team.id);
+    const previousYear = new Date(
+  latestDate.getFullYear(),
+  latestDate.getMonth() - 1,
+  1
+).getFullYear();
+
+const previousRank = getRank(
+  previousSnapshot,
+  team.id,
+  previousYear
+);
 
     const ratingChange = previousRating !== undefined
       ? currentRating - previousRating
@@ -3361,16 +3384,22 @@ container.innerHTML = currentTeams.map(team => {
       };
     });
 
-    const rankHistory = historyOffsets.map((offset, index) => {
+        const rankHistory = historyOffsets.map((offset, index) => {
       const snapshot = offset === 0
         ? calculatedRatings
         : getSnapshot(offset);
+
+      const targetYear = new Date(
+        latestDate.getFullYear(),
+        latestDate.getMonth() - offset,
+        1
+      ).getFullYear();
 
       return {
         label: historyLabels[index],
         value: offset === 0
           ? currentRank
-          : getRank(snapshot, team.id)
+          : getRank(snapshot, team.id, targetYear)
       };
     });
 
