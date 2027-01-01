@@ -2805,7 +2805,6 @@ async function sendFeedback() {
 }
   function renderAdminRatingAnalysis() {
   const container = document.getElementById("adminRatingAnalysisBody");
-
   if (!container) return;
 
   const seasons = participationData
@@ -2814,7 +2813,6 @@ async function sendFeedback() {
 
   if (!seasons.length) return;
 
-  // 最新シーズンに在籍しているクラブだけを対象にする
   const currentSeason = Math.max(...seasons);
 
   const currentTeams = teamData.filter(team =>
@@ -2842,7 +2840,6 @@ async function sendFeedback() {
 
   const latestDate = new Date(latestMatchDate + "T00:00:00");
 
-  // 指定した月以前で、最も新しい月末スナップショットを取得
   function getSnapshot(monthOffset) {
     const targetDate = new Date(latestDate);
     targetDate.setDate(1);
@@ -2868,7 +2865,6 @@ async function sendFeedback() {
       : null;
   }
 
-  // その時点の全クラブの順位を取得
   function getRank(ratings, teamId) {
     if (!ratings || ratings[teamId] === undefined) return null;
 
@@ -2876,7 +2872,6 @@ async function sendFeedback() {
       .sort((a, b) => b[1] - a[1]);
 
     const index = sorted.findIndex(item => item[0] === teamId);
-
     return index >= 0 ? index + 1 : null;
   }
 
@@ -2890,10 +2885,9 @@ async function sendFeedback() {
     })[char]);
   }
 
-  // 点付き折れ線グラフを作成
   function makeChart(values, isRank) {
     const width = 480;
-    const height = 140;
+    const height = 160;
     const left = 35;
     const right = 15;
     const top = 25;
@@ -2903,9 +2897,7 @@ async function sendFeedback() {
 
     const validValues = values.filter(v => v.value !== null);
 
-    if (!validValues.length) {
-      return "データなし";
-    }
+    if (!validValues.length) return "データなし";
 
     let min = Math.min(...validValues.map(v => v.value));
     let max = Math.max(...validValues.map(v => v.value));
@@ -2915,8 +2907,7 @@ async function sendFeedback() {
       max += 1;
     }
 
-    const x = index =>
-      left + (chartWidth / 4) * index;
+    const x = index => left + (chartWidth / 4) * index;
 
     const y = value => {
       const ratio = isRank
@@ -2943,8 +2934,8 @@ async function sendFeedback() {
       return `
         <circle cx="${x(index)}" cy="${y(v.value)}"
           r="4" fill="#2563eb" stroke="white" stroke-width="1.5"/>
-        <text x="${x(index)}" y="${y(v.value) - 9}"
-          text-anchor="middle" font-size="10" fill="currentColor">
+        <text x="${x(index)}" y="${y(v.value) - 10}"
+          text-anchor="middle" font-size="11" fill="currentColor">
           ${label}
         </text>
       `;
@@ -2952,14 +2943,14 @@ async function sendFeedback() {
 
     const labels = values.map((v, index) => `
       <text x="${x(index)}" y="${height - 7}"
-        text-anchor="middle" font-size="10" fill="currentColor">
+        text-anchor="middle" font-size="11" fill="currentColor">
         ${v.label}
       </text>
     `).join("");
 
     return `
       <svg viewBox="0 0 ${width} ${height}"
-        style="width:100%;max-width:480px;height:auto;display:block;">
+        style="width:100%;height:auto;display:block;">
         <polyline points="${linePoints}"
           fill="none" stroke="#2563eb"
           stroke-width="2.5"
@@ -2973,117 +2964,117 @@ async function sendFeedback() {
 
   const historyOffsets = [12, 6, 3, 1, 0];
   const historyLabels = [
-    "1年前",
-    "6か月前",
-    "3か月前",
-    "先月",
-    "現在"
+    "1年前", "6か月前", "3か月前", "先月", "現在"
   ];
 
-  // 現在の順位表
   const currentRankMap = {};
   currentTeams.forEach((team, index) => {
     currentRankMap[team.id] = index + 1;
   });
 
-  container.innerHTML = `
-    <div style="overflow-x:auto;">
-      <table style="width:100%;border-collapse:collapse;min-width:900px;">
-        <thead>
-          <tr>
-            <th>現在順位</th>
-            <th>クラブ</th>
-            <th>レーティング</th>
-            <th>先月比</th>
-            <th>順位変動</th>
-            <th>レーティング推移</th>
-            <th>順位推移</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${currentTeams.map(team => {
-            const currentRating = calculatedRatings[team.id] ?? 1500;
-            const currentRank = currentRankMap[team.id];
+  container.innerHTML = currentTeams.map(team => {
+    const currentRating = calculatedRatings[team.id] ?? 1500;
+    const currentRank = currentRankMap[team.id];
 
-            const previousSnapshot = getSnapshot(1);
-            const previousRating = previousSnapshot
-              ? previousSnapshot[team.id]
-              : undefined;
+    const previousSnapshot = getSnapshot(1);
+    const previousRating = previousSnapshot
+      ? previousSnapshot[team.id]
+      : undefined;
 
-            const previousRank = getRank(previousSnapshot, team.id);
+    const previousRank = getRank(previousSnapshot, team.id);
 
-            const ratingChange = previousRating !== undefined
-              ? currentRating - previousRating
-              : null;
+    const ratingChange = previousRating !== undefined
+      ? currentRating - previousRating
+      : null;
 
-            const rankChange = previousRank !== null
-              ? previousRank - currentRank
-              : null;
+    const rankChange = previousRank !== null
+      ? previousRank - currentRank
+      : null;
 
-            const ratingChangeText = ratingChange === null
-              ? "—"
-              : `${ratingChange > 0 ? "+" : ""}${ratingChange.toFixed(2)}`;
+    const ratingChangeText = ratingChange === null
+      ? "—"
+      : `${ratingChange > 0 ? "+" : ""}${ratingChange.toFixed(2)}`;
 
-            const rankChangeText = rankChange === null
-              ? "—"
-              : rankChange > 0
-                ? `↑${rankChange}`
-                : rankChange < 0
-                  ? `↓${Math.abs(rankChange)}`
-                  : "→";
+    const rankChangeText = rankChange === null
+      ? "—"
+      : rankChange > 0
+        ? `↑${rankChange}`
+        : rankChange < 0
+          ? `↓${Math.abs(rankChange)}`
+          : "→";
 
-            const latestName = teamNameData
-              .filter(n => n.teamId === team.id)
-              .sort((a, b) => Number(b.to) - Number(a.to))[0];
+    const latestName = teamNameData
+      .filter(n => n.teamId === team.id)
+      .sort((a, b) => Number(b.to) - Number(a.to))[0];
 
-            const teamName = latestName ? latestName.name : team.name;
+    const teamName = latestName ? latestName.name : team.name;
 
-            const ratingHistory = historyOffsets.map((offset, index) => {
-              const snapshot = offset === 0
-                ? calculatedRatings
-                : getSnapshot(offset);
+    const ratingHistory = historyOffsets.map((offset, index) => {
+      const snapshot = offset === 0
+        ? calculatedRatings
+        : getSnapshot(offset);
 
-              const value = snapshot && snapshot[team.id] !== undefined
-                ? snapshot[team.id]
-                : null;
+      return {
+        label: historyLabels[index],
+        value: snapshot && snapshot[team.id] !== undefined
+          ? snapshot[team.id]
+          : null
+      };
+    });
 
-              return {
-                label: historyLabels[index],
-                value
-              };
-            });
+    const rankHistory = historyOffsets.map((offset, index) => {
+      const snapshot = offset === 0
+        ? calculatedRatings
+        : getSnapshot(offset);
 
-            const rankHistory = historyOffsets.map((offset, index) => {
-              const snapshot = offset === 0
-                ? calculatedRatings
-                : getSnapshot(offset);
+      return {
+        label: historyLabels[index],
+        value: offset === 0
+          ? currentRank
+          : getRank(snapshot, team.id)
+      };
+    });
 
-              const value = offset === 0
-                ? currentRank
-                : getRank(snapshot, team.id);
+    return `
+      <div style="
+        border:1px solid #ddd;
+        border-radius:10px;
+        padding:12px;
+        margin-bottom:16px;
+        background:white;
+        color:#222;
+      ">
+        <div style="
+          display:flex;
+          flex-wrap:wrap;
+          align-items:center;
+          gap:8px;
+          font-size:14px;
+          font-weight:bold;
+        ">
+          <span>${currentRank}位</span>
+          <span>${escapeHtml(teamName)}</span>
+          <span>${currentRating.toFixed(2)}</span>
+          <span>先月比 ${ratingChangeText}</span>
+          <span>順位変動 ${rankChangeText}</span>
+        </div>
 
-              return {
-                label: historyLabels[index],
-                value
-              };
-            });
+        <div style="margin-top:16px;">
+          <div style="font-weight:bold;margin-bottom:4px;">
+            レーティング推移
+          </div>
+          ${makeChart(ratingHistory, false)}
+        </div>
 
-            return `
-              <tr style="border-top:1px solid #ddd;">
-                <td style="text-align:center;">${currentRank}位</td>
-                <td>${escapeHtml(teamName)}</td>
-                <td style="text-align:right;">${currentRating.toFixed(2)}</td>
-                <td style="text-align:right;">${ratingChangeText}</td>
-                <td style="text-align:center;">${rankChangeText}</td>
-                <td>${makeChart(ratingHistory, false)}</td>
-                <td>${makeChart(rankHistory, true)}</td>
-              </tr>
-            `;
-          }).join("")}
-        </tbody>
-      </table>
-    </div>
-  `;
+        <div style="margin-top:12px;">
+          <div style="font-weight:bold;margin-bottom:4px;">
+            順位推移
+          </div>
+          ${makeChart(rankHistory, true)}
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 </script>
 <section style="max-width:900px;margin:30px auto;padding:20px;background:white;border-radius:12px;">
