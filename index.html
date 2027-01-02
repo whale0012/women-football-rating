@@ -621,13 +621,27 @@ function showTeamDetail(teamId) {
     const monthlyRanks = Object.keys(monthlyRatingSnapshots)
     .map(month => {
       const ratings = monthlyRatingSnapshots[month];
+      const year = Number(month.split("-")[0]);
 
-      const ranking = Object.entries(ratings)
-        .sort((a, b) => b[1] - a[1]);
+      // その年度に在籍していたクラブだけを対象にする
+      const yearTeams = [...new Set(
+        participationData
+          .filter(p => Number(p.season) === year)
+          .map(p => p.teamId)
+      )];
 
-      const rank = ranking.findIndex(([id]) => id === teamId);
+      const ranking = yearTeams
+        .filter(id =>
+          ratings[id] !== undefined &&
+          Number.isFinite(Number(ratings[id]))
+        )
+        .sort((a, b) =>
+          Number(ratings[b]) - Number(ratings[a])
+        );
 
-            return {
+      const rank = ranking.indexOf(teamId);
+
+      return {
         month,
         rank: rank === -1 ? null : rank + 1,
         total: ranking.length,
