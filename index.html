@@ -656,7 +656,11 @@ function showTeamDetail(teamId) {
     ...participationData.map(p => Number(p.season))
   );
 
-    const currentTeams = teamData.map(team => team.id);
+  const currentTeams = [...new Set(
+  participationData
+    .filter(p => Number(p.season) === latestYear)
+    .map(p => p.teamId)
+)];
 
   console.log("現在順位の対象クラブ一覧", currentTeams);
     console.log("最新年度・所属クラブ一覧", latestYear, currentTeams);
